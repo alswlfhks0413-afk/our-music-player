@@ -869,11 +869,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 1fr 1fr;
 }
-.ac-mosaic-11 {
+.ac-mosaic-12 {
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, 1fr);
 }
-.ac-mosaic-11 img:last-of-type { grid-column: span 2; }
+.ac-mosaic-12 img { border-radius: 0; }
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -1267,7 +1267,7 @@ textarea.req-lyrics { min-height: 104px; }
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">우리 노래 여든다섯 곡</p>
+        <p class="brand-sub">우리 노래 아흔 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -1317,7 +1317,7 @@ textarea.req-lyrics { min-height: 104px; }
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 85</span>
+          <span class="now-idx" id="nowIdx">01 / 90</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1375,11 +1375,11 @@ textarea.req-lyrics { min-height: 104px; }
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">85곡</span>
+        <span class="panel-sub">90곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-11" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-12" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1391,7 +1391,8 @@ textarea.req-lyrics { min-height: 104px; }
             <img src="./assets/album-mars.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-minkyong.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-transfer.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">85곡</span>
+            <img src="./assets/album-fragile.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">90곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1475,6 +1476,13 @@ textarea.req-lyrics { min-height: 104px; }
             <span class="ac-badge album-n">5곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">환승 구간, 그루브</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="fragile" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-fragile.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">5곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">부서진 채로, 자정</span></span>
         </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
@@ -3708,6 +3716,111 @@ textarea.req-lyrics { min-height: 104px; }
     ] }
   ];
 
+  var FRAGILE_01_LYRICS = [
+    { sec: "가사", lines: [
+      "자정 넘긴 방에 불빛 하나 없고",
+      "꺼진 휴대폰만 손바닥에 얹혀",
+      "검은 유리 위에 내 얼굴이 비쳐",
+      "눈 밑이 조금 더 어두워 보여",
+      "꺼진 화면에 비친 나를 봐",
+      "말 한마디 못 건넨 채 굳어 있어",
+      "아무에게도 닿지 못한 오늘 밤",
+      "검은 거울 속에서 나만 흔들려",
+      "알림 하나 없어도 자꾸 확인하고",
+      "켜지 않는 화면을 몇 번이나 쓸어",
+      "하고 싶은 말은 다 지워 버리고",
+      "보낸 건 마침표 하나뿐이야",
+      "꺼진 화면에 비친 나를 봐",
+      "말 한마디 못 건넨 채 굳어 있어",
+      "아무에게도 닿지 못한 오늘 밤",
+      "검은 거울 속에서 나만 흔들려"
+    ] }
+  ];
+
+  var FRAGILE_02_LYRICS = [
+    { sec: "가사", lines: [
+      "갑자기 내린 비에 우산도 없어서",
+      "소매 끝을 꼭 쥔 채 걸어가",
+      "발밑에 번지는 가로등 불빛이",
+      "내 그림자를 길게 늘여 놔",
+      "삐진 구름이 하늘에 걸려 있어",
+      "꿈쩍도 않고 내 머리 위에 머물러",
+      "젖은 소매가 점점 무거워져도",
+      "집까지 아직 멀어, 그냥 걸어",
+      "버스 정류장 유리창에 비친",
+      "나는 왜 이렇게 작아 보일까",
+      "흘러내린 머리칼을 귀 뒤로 넘기고",
+      "아무 일도 아닌 척 고개를 돌려",
+      "삐진 구름이 하늘에 걸려 있어",
+      "꿈쩍도 않고 내 머리 위에 머물러",
+      "젖은 소매가 점점 무거워져도",
+      "집까지 아직 멀어, 그냥 걸어"
+    ] }
+  ];
+
+  var FRAGILE_03_LYRICS = [
+    { sec: "가사", lines: [
+      "하고 싶은 말은 목 끝에 걸려",
+      "삼키고 또 삼켜도 삼켜지질 않아",
+      "문자 입력창 깜빡이는 커서처럼",
+      "내 마음도 제자리에서 흔들려",
+      "사과하는 법을 잊어버렸어",
+      "미안하다는 말이 너무 무거워서",
+      "입술을 깨물고 고개만 숙여",
+      "오늘도 뒤늦게 혼자 남겨졌어",
+      "우리 사이에 쌓인 말하지 못한 밤",
+      "지울 수 없는 메시지처럼 남아",
+      "다음에라는 말이 또 거짓이 되어",
+      "이번에도 나는 도망치고 말았어",
+      "사과하는 법을 잊어버렸어",
+      "미안하다는 말이 너무 무거워서",
+      "입술을 깨물고 고개만 숙여",
+      "오늘도 뒤늦게 혼자 남겨졌어"
+    ] }
+  ];
+
+  var FRAGILE_04_LYRICS = [
+    { sec: "가사", lines: [
+      "찬물을 부을 때마다 작게 울리는",
+      "유리컵 한쪽에 실금이 갔어",
+      "밖으로 새지는 않는데 자꾸 눈에 밟혀",
+      "깨진 게 아닌데도 다 된 것 같아",
+      "유리컵에 금이 갔네 조용히 갔네",
+      "세게 부딪히지도 않았는데 말이야",
+      "내 마음도 저렇게 가는 게 보여",
+      "틀어막고 있어도 자꾸 번져 가",
+      "조심히 다뤄 봐도 금은 그대로",
+      "그렇다고 버리지도 못하고 있어",
+      "손끝에 걸린 미세한 흠집처럼",
+      "오늘도 나는 나를 조심스레 안아",
+      "유리컵에 금이 갔네 조용히 갔네",
+      "세게 부딪히지도 않았는데 말이야",
+      "내 마음도 저렇게 가는 게 보여",
+      "틀어막고 있어도 자꾸 번져 가"
+    ] }
+  ];
+
+  var FRAGILE_05_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 세 시 지난 창문을 열고",
+      "차가운 공기부터 목에 들여보내",
+      "괜찮지 않은 날이라 말해도",
+      "아무도 듣지 않는 시간이니까",
+      "새벽엔 괜찮은 척 안 해",
+      "아픈 것도 그냥 아프다고 말해",
+      "해가 뜨면 다시 웃어야 해도",
+      "지금 이 순간만은 나를 숨기지 않아",
+      "늘어놓은 걱정을 하나씩 셀 때마다",
+      "빛이 조금씩 밝아 오고 있어",
+      "끝내지 못한 일기를 덮으면서",
+      "오늘의 나를 그냥 안아 주기로 해",
+      "새벽엔 괜찮은 척 안 해",
+      "아픈 것도 그냥 아프다고 말해",
+      "해가 뜨면 다시 웃어야 해도",
+      "지금 이 순간만은 나를 숨기지 않아"
+    ] }
+  ];
+
   var TRANSFER_01_LYRICS = [
     { sec: "가사", lines: [
       "새벽 두 시 버스 창가에 이마를 대",
@@ -3826,7 +3939,8 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'rebel', label: '시험 끝난 날의 반란', desc: '마지막 종소리 울리자마자 터지는 신나는 하이프 트랩 랩 10곡.' },
     { key: 'mars', label: '화성에서 보낸 믹스테이프', desc: '우주와 별빛 사이 808이 울리는 SF 신스 힙합 랩 10곡.' },
     { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' },
-    { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' }
+    { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' },
+    { key: 'fragile', label: '부서진 채로, 자정', desc: '부서진 채로, 자정 — 자정의 방과 젖은 거리, 금 간 마음을 여리고 숨 딸리는 여성 보컬 다크 이모 랩 5곡.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -4681,6 +4795,56 @@ textarea.req-lyrics { min-height: 104px; }
       art: './assets/album-transfer.png',
       durText: '1:50', durFallback: 110, label: '#4ADE80',
       lyrCount: 16, lyrics: TRANSFER_05_LYRICS
+    },
+    {
+      id: 'fragile_01', num: '86', album: 'fragile',
+      title: '꺼진 화면에 비친 나', short: '꺼진 화면에 비친 나',
+      mood: '여성 다크 이모 랩',
+      desc: '"자정 넘긴 방에 불빛 하나 없고" — 부서진 채로, 자정 수록곡.',
+      src: './assets/fragile-emo-01.mp3',
+      art: './assets/album-fragile.png',
+      durText: '1:49', durFallback: 109, label: '#C084FC',
+      lyrCount: 16, lyrics: FRAGILE_01_LYRICS
+    },
+    {
+      id: 'fragile_02', num: '87', album: 'fragile',
+      title: '삐진 구름, 젖은 소매', short: '삐진 구름, 젖은 소매',
+      mood: '여성 다크 이모 랩',
+      desc: '"갑자기 내린 비에 우산도 없어서" — 부서진 채로, 자정 수록곡.',
+      src: './assets/fragile-emo-02.mp3',
+      art: './assets/album-fragile.png',
+      durText: '1:50', durFallback: 110, label: '#C084FC',
+      lyrCount: 16, lyrics: FRAGILE_02_LYRICS
+    },
+    {
+      id: 'fragile_03', num: '88', album: 'fragile',
+      title: '사과하는 법을 잊어서', short: '사과하는 법을 잊어서',
+      mood: '여성 다크 이모 랩',
+      desc: '"하고 싶은 말은 목 끝에 걸려" — 부서진 채로, 자정 수록곡.',
+      src: './assets/fragile-emo-03.mp3',
+      art: './assets/album-fragile.png',
+      durText: '1:50', durFallback: 110, label: '#C084FC',
+      lyrCount: 16, lyrics: FRAGILE_03_LYRICS
+    },
+    {
+      id: 'fragile_04', num: '89', album: 'fragile',
+      title: '유리컵에 금이 갔네', short: '유리컵에 금이 갔네',
+      mood: '여성 다크 이모 랩',
+      desc: '"찬물을 부을 때마다 작게 울리는" — 부서진 채로, 자정 수록곡.',
+      src: './assets/fragile-emo-04.mp3',
+      art: './assets/album-fragile.png',
+      durText: '1:47', durFallback: 107, label: '#C084FC',
+      lyrCount: 16, lyrics: FRAGILE_04_LYRICS
+    },
+    {
+      id: 'fragile_05', num: '90', album: 'fragile',
+      title: '새벽엔 괜찮은 척 안 해', short: '새벽엔 괜찮은 척 안 해',
+      mood: '여성 다크 이모 랩',
+      desc: '"새벽 세 시 지난 창문을 열고" — 부서진 채로, 자정 수록곡.',
+      src: './assets/fragile-emo-05.mp3',
+      art: './assets/album-fragile.png',
+      durText: '1:50', durFallback: 110, label: '#C084FC',
+      lyrCount: 16, lyrics: FRAGILE_05_LYRICS
     }
   ];
 
