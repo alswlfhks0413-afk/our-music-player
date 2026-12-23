@@ -6,7 +6,7 @@
  * - 페이지 이동은 network-first(온라인이면 최신, 오프라인이면 캐시된 셸).
  * - 정적 자산은 cache-first + 백그라운드 갱신.
  */
-var CACHE_NAME = 'wnp-shell-v10';
+var CACHE_NAME = 'wnp-shell-v11';
 var SHELL = [
   './',
   './index.html',
@@ -41,7 +41,8 @@ var SHELL = [
   './assets/album-arcade.png',
   './assets/album-subway.png',
   './assets/album-rebel.png',
-  './assets/album-mars.png'
+  './assets/album-mars.png',
+  './assets/album-minkyong.png'
 ];
 
 self.addEventListener('install', function (event) {

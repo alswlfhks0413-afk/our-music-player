@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 일흔 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="민지환의 우리 노래 여든 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -828,6 +828,10 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
 }
+.ac-mosaic-5 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr 1fr;
+}
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -1016,7 +1020,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 일흔 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 여든 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -1062,7 +1066,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 70</span>
+          <span class="now-idx" id="nowIdx">01 / 80</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1116,11 +1120,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">70곡</span>
+        <span class="panel-sub">80곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-3" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-5" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1130,7 +1134,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
             <img src="./assets/album-subway.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-rebel.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-mars.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">70곡</span>
+            <img src="./assets/album-minkyong.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">80곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1200,6 +1205,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
             <span class="ac-badge album-n">10곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">화성에서 보낸 믹스테이프</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="minkyong" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-minkyong.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">10곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">새벽 귀갓길 플레이리스트</span></span>
         </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
@@ -2975,6 +2987,426 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     ] }
   ];
 
+  var MINKYONG_01_LYRICS = [
+    { sec: "가사", lines: [
+      "눈이 차가운 이 계절",
+      "집으로 돌아가던 길",
+      "겨울 공기가 감싸오는",
+      "내 고등학교 하루의 끝",
+      "발걸음을 옮길수록",
+      "가벼워져 내 마음은",
+      "불안한 마음들은 공기 중에",
+      "옅게 흩어져",
+      "이불 속에 파고든 것처럼",
+      "다시 포근해져",
+      "따스함이 나를 반겨",
+      "집에 거의 다 왔나봐",
+      "가슴 한구석이 간질간질",
+      "집에 다 왔나봐",
+      "달이 유난히 밝던 밤",
+      "집으로 돌아가던 길",
+      "찬 공기 사이로 보이는",
+      "내 고등학교 하루의 끝",
+      "발걸음을 옮길수록",
+      "선명해져 내 마음은",
+      "새로운 일들이 공기 중에",
+      "옅게 스쳐가",
+      "설레는 마음을 담아",
+      "한 걸음씩 내디뎌",
+      "찬바람에 몸은 움츠려도",
+      "마음은 집을 향해",
+      "이불 속에 파고든 것처럼",
+      "다시 포근해져",
+      "따스함이 나를 반겨",
+      "집에 거의 다 왔나봐",
+      "가슴 한구석이 간질간질",
+      "집에 다 왔나봐"
+    ] }
+  ];
+
+  var MINKYONG_02_LYRICS = [
+    { sec: "가사", lines: [
+      "나만 빼고 다 자는 이 밤에",
+      "창문 너머로 푸른 빛이 스며드네",
+      "이제는 자야지 생각을 하네",
+      "잠들지 못하는 생각들이 너무 많아",
+      "I need a new dawn, oh",
+      "파란 새벽이 올 때까지",
+      "나는 기다려야만 해",
+      "창문 너머로 이 빛이",
+      "내 방 안을 가득 채울 때",
+      "파란 새벽이 올 때까지",
+      "나는 기다려야만 해",
+      "창문 너머로 이 빛이",
+      "내 방 안을 가득 채울 때",
+      "파란 새벽이 올 때까지",
+      "I'm awake, I'm awake",
+      "창문 너머로 이 빛이",
+      "I'm away, I'm away",
+      "내 방 안을 가득 채울 때",
+      "창문 너머로 푸른 빛이 스며드네",
+      "기분이 좋기도 나쁘기도 해",
+      "잠을 못 자는 이유는 수천 가지",
+      "오늘은 그저 그 수천 가지 중 하나",
+      "I need a new dawn, oh",
+      "파란 새벽이 올 때까지",
+      "나는 기다려야만 해",
+      "창문 너머로 이 빛이",
+      "내 방 안을 가득 채울 때",
+      "파란 새벽이 올 때까지",
+      "나는 기다려야만 해",
+      "창문 너머로 이 빛이",
+      "내 방 안을 가득 채울 때",
+      "파란 새벽이 올 때까지",
+      "I'm awake, I'm awake",
+      "창문 너머로 이 빛이",
+      "I'm away, I'm away",
+      "내 방 안을 가득 채울 때",
+      "생각의 꼬리에 꼬리를 물고",
+      "머릿속은 이리저리 뛰어다니네",
+      "이제 그만할 때도 됐잖아",
+      "내 마음이 좀 가라앉길 바래",
+      "생각의 꼬리에 꼬리를 물고",
+      "머릿속은 이리저리 뛰어다니네",
+      "이제 그만할 때도 됐잖아",
+      "내 마음이 좀 가라앉길 바래",
+      "I'm awake, I'm awake",
+      "I'm away, I'm away",
+      "머릿속은 이리저리 뛰어다니네",
+      "I'm awake, I'm awake",
+      "I'm away, I'm away",
+      "내 마음이 좀 가라앉길 바래"
+    ] }
+  ];
+
+  var MINKYONG_03_LYRICS = [
+    { sec: "가사", lines: [
+      "눈 깜빡할 새에 어두워진 저녁",
+      "아이스크림 반씩 나눠먹기 좋아",
+      "아직 저녁도 안된 시간인데",
+      "아이스크림 흘리지 않게 먹기 좋아",
+      "한가로운 오후와",
+      "너와 있는 이 지금이 좋아",
+      "그 뿐야",
+      "아무 일도 아냐",
+      "사실은 아무 일도 아닌",
+      "눈 깜빡하면 사라지는 작은 설렘인 걸",
+      "오랜만인가요",
+      "내 마음이",
+      "오늘따라 설레는 이 저녁은",
+      "손등에 흐르는 부드럽고 차가운",
+      "기억은 여름에 아이스크림 녹을라",
+      "앞에 편의점에서 사온 우린",
+      "먹던 건 먹던 거니까",
+      "끝난 일인 줄 알았던 일처럼",
+      "끝난 일인 줄 알았던 일처럼",
+      "너와 있는 이 지금이 좋아",
+      "그 뿐야",
+      "아무 일도 아냐",
+      "사실은 아무 일도 아닌",
+      "눈 깜빡하면 사라지는 작은 설렘인 걸",
+      "오랜만인가요",
+      "내 마음이",
+      "오늘따라 설레는 이 저녁은",
+      "별 것도 아닌데 그렇게 웃는 걸 보니",
+      "여름 저녁의 가벼운 공기가",
+      "편의점 앞에서 마주친 눈이",
+      "그냥 우린",
+      "둘이 함께",
+      "이제",
+      "같이 가",
+      "앞으로",
+      "앞으로"
+    ] }
+  ];
+
+  var MINKYONG_04_LYRICS = [
+    { sec: "가사", lines: [
+      "나만 없으면 완벽한",
+      "두 세계 사이에 있네",
+      "그림자 가득한 이 틈새에",
+      "난 너의 뒷모습을 보네",
+      "네가 없었던 그 밤에",
+      "난 더 깊이 생각하네",
+      "너의 맘은 어떤 색이었을까",
+      "난 더 멀리 서있을게",
+      "넌 가던 길 가주면 돼",
+      "어차피 난 안되는데",
+      "자꾸 욕심이 생겨버리네",
+      "새벽 산책을 하네",
+      "마스크를 좀 고쳐 쓰고",
+      "후드티에 반바지",
+      "폰은 주머니 속 켜둔 채로",
+      "자꾸만 마음 쓰이네",
+      "내가 이상한 거지",
+      "I know it's too difficult",
+      "여전히 1은 사라지지 않네",
+      "나 이제는 조금 무섭네",
+      "너가 이럴 때마다",
+      "상처받는 나는 어떡해",
+      "너는 웃고 떠들면서",
+      "지나가던 17의 복도에",
+      "너가 없을 때마다",
+      "무너지는 나는 어떡해",
+      "난 더 멀리 서있을게",
+      "넌 가던 길 가주면 돼",
+      "어차피 난 안되는데",
+      "자꾸 욕심이 생겨버리네",
+      "새벽 산책을 하네",
+      "마스크를 좀 고쳐 쓰고",
+      "후드티에 반바지",
+      "폰은 주머니 속 켜둔 채로",
+      "자꾸만 마음 쓰이네",
+      "내가 이상한 거지",
+      "I know it's too difficult",
+      "넌 어떨지 모르겠네",
+      "아직 내 맘은 여전한데",
+      "눈치 없이 툭 튀어나오는",
+      "이 진심은 여전한데",
+      "새벽 산책을 하네",
+      "마스크를 좀 고쳐 쓰고",
+      "후드티에 반바지",
+      "폰은 주머니 속 켜둔 채로",
+      "자꾸만 마음 쓰이네",
+      "내가 이상한 거지",
+      "I know it's too difficult",
+      "자꾸만 마음 쓰이네",
+      "내가 이상한 거지",
+      "I know it's too difficult"
+    ] }
+  ];
+
+  var MINKYONG_05_LYRICS = [
+    { sec: "가사", lines: [
+      "버스 정류장까지 가는데",
+      "해가 지고 있어",
+      "저 멀리서 해가",
+      "천천히 내려오고 있어",
+      "나는 걸음을 늦춰",
+      "이젠 서두를 필요가 없어",
+      "난 천천히 걸어가",
+      "버스 정류장에 버스가",
+      "도착했어",
+      "나는 천천히 걸어가",
+      "버스는 떠났어",
+      "아, 다음 걸 타면 되지 뭐",
+      "급한 건 아무것도 없어",
+      "버스는 놓쳐도 돼",
+      "어차피 내일은 올 거야",
+      "버스를 놓쳐도 돼",
+      "어차피 내일은 올 거야",
+      "서두를 이유는 없어",
+      "어차피 내일은 올 거야",
+      "서두를 필요가 없어",
+      "나도 잘 알아",
+      "난 서둘러야 하는데",
+      "근데 오늘은 서두르지 않을래",
+      "사실 언제나 그랬던 것 같아",
+      "왜 이렇게 서둘렀을까",
+      "아무것도 서두를 필요가 없는데",
+      "해가 지고 있어",
+      "저 멀리서 해가",
+      "천천히 내려오고 있어",
+      "서둘러 갈 이유는 없어",
+      "버스를 놓쳐도 돼",
+      "어차피 내일은 올 거야",
+      "버스를 놓쳐도 돼"
+    ] }
+  ];
+
+  var MINKYONG_06_LYRICS = [
+    { sec: "가사", lines: [
+      "눈을 감고 기억해 바람을 느꼈던 때",
+      "옥상에 올라와서 숨을 쉬던 날",
+      "마치 파도 같던 걸 매번 새롭고 시원해",
+      "그렇게 흘러가겠지",
+      "뒤돌아보면 다 반짝일 거래",
+      "그래서 열심히 공부하래",
+      "근데 있잖아 지금도 반짝여",
+      "이 순간이 지나가기 전에",
+      "우린 날아갈 거야 바람을 타고",
+      "저 파란 하늘 위로 높이 올라가",
+      "조금만 느리게 가줘 순간이 영원하길",
+      "이제 더 이상 숨지 마 부끄러워하지 마",
+      "이건 나의 일기야",
+      "학교 끝나고 올려다본 하늘",
+      "누구도 부럽지 않을 만큼 예뻐",
+      "친구들과 나눈 실없는 농담",
+      "내일도 이어지길 바라",
+      "가끔은 모든 게 무서울 때가 있어",
+      "공부도 관계도 다 흔들리니까",
+      "하지만 나만 그런 건 아니잖아",
+      "서로를 지탱하며 나아가자",
+      "우린 날아갈 거야 바람을 타고",
+      "저 파란 하늘 위로 높이 올라가",
+      "조금만 느리게 가줘 순간이 영원하길",
+      "이제 더 이상 숨지 마 부끄러워하지 마",
+      "이건 나의 일기야",
+      "혹시 넘어지더라도 괜찮아",
+      "잠깐 멈춰 숨을 고르면 돼",
+      "우리 노래는 아직 끝나지 않았어",
+      "함께라면 더 높이 날 수 있어",
+      "우린 날아갈 거야 바람을 타고",
+      "저 파란 하늘 위로 높이 올라가",
+      "조금만 느리게 가줘 순간이 영원하길",
+      "이제 더 이상 숨지 마 부끄러워하지 마",
+      "이건 나의 일기야"
+    ] }
+  ];
+
+  var MINKYONG_07_LYRICS = [
+    { sec: "가사", lines: [
+      "어떤 날에 비가 내리면",
+      "소리들은 조금 엉키지",
+      "이어폰을 타고 들리는",
+      "노래들도 조금 섞이지",
+      "어떤 날에 비가 내리면",
+      "내 머릿속 노래 소리와",
+      "이어폰을 타고 들리는",
+      "너의 목소리도 섞이지",
+      "비는 내게 그런 이야기를 하네",
+      "비는 내게 그런 이야기를 하네",
+      "비는 내게 그런 이야기를 하네",
+      "다시 내게 그런 이야기를 하네",
+      "다시 내게 그런 이야기를 하네",
+      "어떤 날에 비가 내리면",
+      "냄새들은 조금 엉키지",
+      "이어폰을 타고 들리는",
+      "노래들도 조금 섞이지",
+      "어떤 날에 비가 내리면",
+      "소리들은 조금 엉키지",
+      "이어폰을 타고 들리는",
+      "노래들도 조금 섞이지",
+      "비는 내게 그런 이야기를 하네",
+      "비는 내게 그런 이야기를 하네",
+      "비는 내게 그런 이야기를 하네",
+      "다시 내게 그런 이야기를 하네",
+      "다시 내게 그런 이야기를 하네",
+      "비가 내릴 때면",
+      "사람들의 머릿속엔",
+      "수많은 생각들과",
+      "그걸 말하지 못한 말들이",
+      "비와 섞여 흐르지",
+      "그 말들은 어느새 노래가 되어",
+      "나를 편히 잠들게 하네"
+    ] }
+  ];
+
+  var MINKYONG_08_LYRICS = [
+    { sec: "가사", lines: [
+      "운전할 때마다 네 생각이 나",
+      "길을 떠나며 가장 먼저 하는 일",
+      "네가 좋아하던 노래를 트는 일",
+      "넌 늘 같은 자리에 있었지",
+      "기억해 줘 내 사랑이 무언지",
+      "저 언덕을 넘으면 만날 수 있을까",
+      "내 음악 앱엔 네가 좋아하던 음악들이 남아있어",
+      "내비엔 네가 살던 집 주소도 남아있어",
+      "지금이라도 나 말할 수 있다면 좋겠어",
+      "너도 이 음악처럼 내 마음에 남아줘",
+      "창을 내리면 불어오는 바람",
+      "그건 마치 너의 숨결 같아",
+      "네가 보고 싶을 때마다 창을 내리면",
+      "나를 스쳐 가는 것만 같아",
+      "지금도 난 너에게 보낼 문자를 적다",
+      "지우다를 반복하네 나 어떡해",
+      "내 마음은 온통 You",
+      "내 음악 앱엔 네가 좋아하던 음악들이 남아있어",
+      "내비엔 네가 살던 집 주소도 남아있어",
+      "지금이라도 나 말할 수 있다면 좋겠어",
+      "너도 이 음악처럼 내 마음에 남아줘"
+    ] }
+  ];
+
+  var MINKYONG_09_LYRICS = [
+    { sec: "가사", lines: [
+      "학교가 끝나고 학원을 들려",
+      "돌아가는 길",
+      "지친 나의 어깨를 누른",
+      "가방의 무게",
+      "푸른 조명이 날 감싸며",
+      "이동수단 속에서",
+      "빠르게 이동되는 일상",
+      "가끔 생각한다",
+      "지금 어디에 서 있나",
+      "열 몇 개 노선을 거쳐",
+      "창밖의 풍경은 수시로 바뀌어가네",
+      "환승하고 또 환승하며",
+      "내 자리는 수없이 바뀌네",
+      "수많은 푸른 불빛이",
+      "나를 스쳐 지나간다",
+      "그 수많은 빛들이",
+      "수많은 별 같아",
+      "나는 눈을 뜨고 있는데",
+      "별이 보여서",
+      "그 별은 나를 향해 빛을 내줘서",
+      "오늘 하루도 버텨낸 내게",
+      "주는 작은 신남이 아닐까",
+      "오늘 하루도 그럭저럭 잘 보냈어",
+      "나름대로 힘껏 잘 살아보려 했어",
+      "그렇게 하루를 힘껏 살아내고",
+      "집으로 돌아가면서",
+      "오늘도 수고했다며",
+      "토닥토닥 두드리네",
+      "가끔 생각한다",
+      "지금 어디에 서 있나",
+      "상행선과 하행선",
+      "반대여도 목적진 같을 때가 있네",
+      "출근하며 퇴근하며",
+      "그들은 무엇을 생각할까",
+      "수많은 푸른 불빛이",
+      "나를 스쳐 지나간다",
+      "그 수많은 빛들이",
+      "수많은 별 같아",
+      "나는 눈을 뜨고 있는데",
+      "별이 보여서",
+      "그 별은 나를 향해 빛을 내줘서",
+      "오늘 하루도 버텨낸 내게",
+      "주는 작은 신남이 아닐까",
+      "작은 신남이 아닐까"
+    ] }
+  ];
+
+  var MINKYONG_10_LYRICS = [
+    { sec: "가사", lines: [
+      "눈만 뜨면 찾아오는 내일을 떠나서",
+      "잠깐 침대에 누워 쉬어보자",
+      "나쁜 생각 그만하고 자책도 하지마",
+      "너의 하루를 잘 견뎌냈잖아",
+      "달은 떠오르고 별들이 수놓고",
+      "차가운 공기가 내 코끝을 만지고",
+      "포근한 이불 위에 가만히 누우면",
+      "깊은 잠이 날 데리러 올 거야",
+      "너를 끌어안고 다독여주는",
+      "깊고 깊은 파란 밤의 품에",
+      "모든 걱정 떨쳐버리고",
+      "잘 자, 내일도 괜찮을 거야",
+      "새벽이 다가오고 아침이 오면",
+      "파란 밤은 가만히 물러가겠지",
+      "하지만 괜찮아, 내일도",
+      "깊고 푸른 파란 밤은 다시 올 거야",
+      "잘 자, 오늘도 수고했어",
+      "이 밤이 너를 지켜줄 거야",
+      "눈만 감으면 찾아오는 내일을 떠나서",
+      "잠깐 눈을 감고 쉬어보자",
+      "나쁜 생각 그만하고 자책도 하지마",
+      "너의 하루를 잘 보냈잖아",
+      "달은 지고 있고 별들은 사라져",
+      "따스한 이불 위에 가만히 누우면",
+      "깊은 잠이 날 데리러 올 거야",
+      "너를 끌어안고 다독여주는",
+      "깊고 깊은 파란 밤의 품에",
+      "모든 걱정 떨쳐버리고",
+      "잘 자, 내일도 괜찮을 거야",
+      "새벽이 다가오고 아침이 오면",
+      "파란 밤은 가만히 물러가겠지",
+      "하지만 괜찮아, 내일도",
+      "깊고 푸른 파란 밤은 다시 올 거야",
+      "잘 자, 오늘도 수고했어",
+      "이 밤이 너를 지켜줄 거야"
+    ] }
+  ];
+
   /* ---------- 앨범 ---------- */
   var ALBUMS = [
     { key: 'all', label: '전체', desc: '전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.' },
@@ -2986,7 +3418,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     { key: 'arcade', label: '오토튠 오락실 24시', desc: '코인 10개 풀충전하고 밤새 노는 장난스러운 오토튠 트랩 랩 10곡.' },
     { key: 'subway', label: '눈 오는 지하철 2호선', desc: '눈 내리는 서울 순환선을 따라 흐르는 로파이 칠 · 재즈 힙합 랩 10곡.' },
     { key: 'rebel', label: '시험 끝난 날의 반란', desc: '마지막 종소리 울리자마자 터지는 신나는 하이프 트랩 랩 10곡.' },
-    { key: 'mars', label: '화성에서 보낸 믹스테이프', desc: '우주와 별빛 사이 808이 울리는 SF 신스 힙합 랩 10곡.' }
+    { key: 'mars', label: '화성에서 보낸 믹스테이프', desc: '우주와 별빛 사이 808이 울리는 SF 신스 힙합 랩 10곡.' },
+    { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -3691,6 +4124,106 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       art: './assets/album-mars.png',
       durText: '1:49', durFallback: 109.94, label: '#9B72FF',
       lyrCount: 16, lyrics: MARS_10_LYRICS
+    },
+    {
+      id: 'minkyong_01', num: '71', album: 'minkyong',
+      title: '겨울밤 귀갓길', short: '겨울밤 귀갓길', artist: '민경 (Minkyong)',
+      mood: '어쿠스틱 인디 포크',
+      desc: '겨울 밤 집으로 돌아가는 귀갓길, 찬 공기 속 포근한 위로. 따뜻한 어쿠스틱 인디 포크 · 여성 보컬 · 통기타·피아노. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 01번 트랙.',
+      src: './assets/minkyong-01.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:30', durFallback: 150.096, label: '#E6B8C4',
+      lyrCount: 32, lyrics: MINKYONG_01_LYRICS
+    },
+    {
+      id: 'minkyong_02', num: '72', album: 'minkyong',
+      title: '창문 너머 푸른 새벽', short: '창문 너머 푸른 새벽', artist: '민경 (Minkyong)',
+      mood: '드림 팝 인디',
+      desc: '잠 못 드는 밤, 창문 너머로 번지는 푸른 새벽빛. 몽환적 드림 팝 인디 · 나른한 여성 보컬 · 리버브 일렉기타·신스. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 02번 트랙.',
+      src: './assets/minkyong-02.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:37', durFallback: 157.488, label: '#E6B8C4',
+      lyrCount: 50, lyrics: MINKYONG_02_LYRICS
+    },
+    {
+      id: 'minkyong_03', num: '73', album: 'minkyong',
+      title: '편의점 앞 아이스크림', short: '편의점 앞 아이스크림', artist: '민경 (Minkyong)',
+      mood: '인디 팝',
+      desc: '편의점 앞에서 나눠 먹은 아이스크림, 아무 일 아닌 듯한 작은 설렘. 산뜻한 인디 팝 · 밝은 남성 보컬 · 클린 기타·라이트 드럼. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 03번 트랙.',
+      src: './assets/minkyong-03.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:29', durFallback: 149.784, label: '#E6B8C4',
+      lyrCount: 36, lyrics: MINKYONG_03_LYRICS
+    },
+    {
+      id: 'minkyong_04', num: '74', album: 'minkyong',
+      title: '읽씹된 밤의 산책', short: '읽씹된 밤의 산책', artist: '민경 (Minkyong)',
+      mood: '베드룸 인디 팝',
+      desc: '답장 없는 핸드폰을 쥔 채 걷는 밤 산책, 괜찮은 척해도 마음 쓰이는 밤. 담담하고 쓸쓸한 베드룸 인디 팝 · 중저음 남성 보컬 · 일렉트릭 피아노·로파이 비트. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 04번 트랙.',
+      src: './assets/minkyong-04.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:40', durFallback: 160.224, label: '#E6B8C4',
+      lyrCount: 51, lyrics: MINKYONG_04_LYRICS
+    },
+    {
+      id: 'minkyong_05', num: '75', album: 'minkyong',
+      title: '버정까지 걸어가는 길', short: '버정까지 걸어가는 길', artist: '민경 (Minkyong)',
+      mood: '로파이 인디 발라드',
+      desc: '버스를 놓쳐도 괜찮은 저녁, 서두르지 않는 하루의 여유. 따뜻한 로파이 인디 발라드 · 허스키한 여성 보컬 · 재즈 코드 기타·브러시 드럼. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 05번 트랙.',
+      src: './assets/minkyong-05.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:40', durFallback: 160.536, label: '#E6B8C4',
+      lyrCount: 33, lyrics: MINKYONG_05_LYRICS
+    },
+    {
+      id: 'minkyong_06', num: '76', album: 'minkyong',
+      title: '학교 옥상 바람', short: '학교 옥상 바람', artist: '민경 (Minkyong)',
+      mood: '하이틴 인디 록',
+      desc: '학교 옥상에서 맞는 바람, 반짝이는 지금 이 순간과 친구들. 시원한 하이틴 인디 록 밴드 · 청량한 보컬 · 드라이브 기타·베이스·드럼. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 06번 트랙.',
+      src: './assets/minkyong-06.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:38', durFallback: 158.112, label: '#E6B8C4',
+      lyrCount: 35, lyrics: MINKYONG_06_LYRICS
+    },
+    {
+      id: 'minkyong_07', num: '77', album: 'minkyong',
+      title: '빗소리와 이어폰', short: '빗소리와 이어폰', artist: '민경 (Minkyong)',
+      mood: '포크 인디',
+      desc: '비 오는 날 이어폰으로 듣는 노래, 빗소리와 엉키는 생각들. 잔잔한 포크 인디 · 속삭이는 여성 보컬 · 핑거스타일 기타·첼로. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 07번 트랙.',
+      src: './assets/minkyong-07.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:39', durFallback: 159.0, label: '#E6B8C4',
+      lyrCount: 33, lyrics: MINKYONG_07_LYRICS
+    },
+    {
+      id: 'minkyong_08', num: '78', album: 'minkyong',
+      title: '네가 좋아하는 노래', short: '네가 좋아하는 노래', artist: '민경 (Minkyong)',
+      mood: '인디 R&B/소울',
+      desc: '좋아하는 노래를 틀 때마다 떠오르는 너, 이 노래처럼 마음에 남아줘. 설레는 인디 R&B/소울 · 부드러운 남성 보컬 · 웜 신스·그루비 베이스. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 08번 트랙.',
+      src: './assets/minkyong-08.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:39', durFallback: 159.744, label: '#E6B8C4',
+      lyrCount: 21, lyrics: MINKYONG_08_LYRICS
+    },
+    {
+      id: 'minkyong_09', num: '79', album: 'minkyong',
+      title: '학원 끝나고 지하철', short: '학원 끝나고 지하철', artist: '민경 (Minkyong)',
+      mood: '레트로 시티팝 인디',
+      desc: '학원 끝, 푸른 조명 아래 지하철에서 오늘을 버텨낸 나에게 주는 작은 신남. 레트로 시티팝 느낌 인디 · 경쾌한 여성 보컬 · 신스 브라스·펑키 기타. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 09번 트랙.',
+      src: './assets/minkyong-09.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:39', durFallback: 159.6, label: '#E6B8C4',
+      lyrCount: 44, lyrics: MINKYONG_09_LYRICS
+    },
+    {
+      id: 'minkyong_10', num: '80', album: 'minkyong',
+      title: '잘 자, 오늘도 수고했어', short: '잘 자, 오늘도 수고했어', artist: '민경 (Minkyong)',
+      mood: '자장가 어쿠스틱 인디',
+      desc: '하루를 잘 버텨낸 나에게 건네는 \'잘 자, 오늘도 수고했어\'. 포근한 자장가 느낌 어쿠스틱 인디 · 따뜻한 여성 보컬 · 우쿨렐레·피아노. 민경 (Minkyong)의 새벽 귀갓길 플레이리스트 10번 트랙.',
+      src: './assets/minkyong-10.mp3',
+      art: './assets/album-minkyong.png',
+      durText: '2:28', durFallback: 148.296, label: '#E6B8C4',
+      lyrCount: 35, lyrics: MINKYONG_10_LYRICS
     }
   ];
 
