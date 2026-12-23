@@ -1211,6 +1211,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 </div>
 
 <audio id="audio" preload="auto" playsinline></audio>
+<audio id="audioB" preload="auto" playsinline></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3699,7 +3700,10 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
   var appEl = $('app');
-  var audio = $('audio');
+  var audioA = $('audio');
+  var audioB = $('audioB');
+  var audio = audioA;      // 지금 소리를 내고 있는 활성 요소
+  var standby = audioB;    // 다음 곡을 미리 버퍼링해 두는 대기 요소
   var netBadge = $('netBadge');
   var installTop = $('installTop');
   var installBanner = $('installBanner');
@@ -3965,6 +3969,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     if (vis.length && vis.indexOf(current) === -1) {
       loadTrack(vis[0], false, 0);
     } else {
+      // 필터가 바뀌면 '다음 곡'도 달라진다 — 대기 요소에 미리 실어 둔 곡을 비운다
+      clearStandby();
       renderTrackStates();
     }
   }
@@ -4201,24 +4207,226 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     msUpdatePosition(true);
   }
 
-  function startPlay() {
-    if (audio.ended) {
-      try { audio.currentTime = 0; } catch (e) {}
+  /* ---------- 듀얼 <audio> 재생 제어 ----------
+   * 화면이 꺼진 안드로이드 크롬에서는 곡이 끝난 뒤 활성 요소의 src를 갈아끼우고
+   * load()로 초기화하면(그 순간 paused가 되고 MediaSession도 paused로 내려간다)
+   * 다음 곡 재생이 시작되지 않고 멈춘다.
+   * 그래서 곡이 끝나기 전에 다음 곡을 대기 요소(standby)에 미리 버퍼링해 두고,
+   * ended에서 대기 요소를 활성으로 곧바로 맞바꿔 동기 play()를 부른다.
+   * MediaSession.playbackState는 'paused'를 거치지 않고 'playing'을 유지한다.
+   */
+  var PRELOAD_LEAD = 15;    // 남은 시간 15초 이하이거나
+  var PRELOAD_RATIO = 0.7;  // 70% 이상 재생되면 다음 곡을 미리 버퍼링
+  var standbyIdx = -1;      // standby 요소에 미리 실어 둔 TRACKS 인덱스
+  var playRetryArmed = false;
+  var playFailCount = 0;
+  var playRetryTimer = 0;
+  var playPending = false;
+  var pendingPlayTimer = 0;
+  var fallbackUsed = false;
+
+  function resetPlayRecovery() {
+    playRetryArmed = false;
+    playFailCount = 0;
+    playPending = false;
+    fallbackUsed = false;
+    if (playRetryTimer) { clearTimeout(playRetryTimer); playRetryTimer = 0; }
+    if (pendingPlayTimer) { clearTimeout(pendingPlayTimer); pendingPlayTimer = 0; }
+  }
+
+  function startAudioPlay(recovery) {
+    var a = audio;
+    var p = null;
+    try { p = a.play(); }
+    catch (err) {
+      if (recovery) onPlayFailed(a);
+      return null;
     }
-    var p = audio.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function (err) {
+    if (p && typeof p.then === 'function') {
+      playPending = true;
+      if (recovery) watchPendingPlay(a);
+      p.then(function () {
+        if (a !== audio) return;
+        playPending = false;
+        resetPlayRecovery();
         syncPlayState();
-        if (!err || err.name !== 'AbortError') {
+      }).catch(function (err) {
+        if (a !== audio) return;
+        playPending = false;
+        if (err && err.name === 'AbortError') return;
+        if (recovery) {
+          onPlayFailed(a);
+        } else {
+          syncPlayState();
           toast('재생을 시작하지 못했어. 다시 눌러 줘!');
         }
       });
     }
+    return p;
+  }
+
+  // play()가 reject도 아니고 영영 '대기'만 하고 있으면(버퍼링·백그라운드 지연) 한 번 다시 시도한다
+  function watchPendingPlay(a) {
+    if (pendingPlayTimer) clearTimeout(pendingPlayTimer);
+    pendingPlayTimer = setTimeout(function () {
+      pendingPlayTimer = 0;
+      if (a !== audio || !playPending) return;
+      if (!audio.paused && audio.readyState >= 3) return;
+      playPending = false;
+      if (playFailCount === 0) {
+        playFailCount = 1;
+        armPlayRetry();
+      }
+    }, 1800);
+  }
+
+  function armPlayRetry() {
+    // 1차: canplay/loadeddata가 오거나 2.5초 뒤 한 번 더 재생을 시도
+    playRetryArmed = true;
+    if (audio.readyState >= 2) {
+      retryActivePlay();
+      return;
+    }
+    if (playRetryTimer) clearTimeout(playRetryTimer);
+    playRetryTimer = setTimeout(function () {
+      playRetryTimer = 0;
+      if (!playRetryArmed) return;
+      playRetryArmed = false;
+      if (!fallbackUsed) {
+        fallbackUsed = true;
+        reloadCurrentForPlay();
+      }
+    }, 2500);
+  }
+
+  function onPlayFailed(a) {
+    if (a !== audio) return;
+    playFailCount++;
+    if (playFailCount === 1) {
+      armPlayRetry();
+      return;
+    }
+    // 2차: 그래도 안 되면 기존 단일 요소처럼 현재 곡을 다시 불러 재생
+    if (!fallbackUsed) {
+      fallbackUsed = true;
+      playRetryArmed = false;
+      if (playRetryTimer) { clearTimeout(playRetryTimer); playRetryTimer = 0; }
+      reloadCurrentForPlay();
+      return;
+    }
+    resetPlayRecovery();
+    syncPlayState();
+  }
+
+  function retryActivePlay() {
+    if (!playRetryArmed) return;
+    playRetryArmed = false;
+    if (playRetryTimer) { clearTimeout(playRetryTimer); playRetryTimer = 0; }
+    startAudioPlay(true);
+  }
+
+  function reloadCurrentForPlay() {
+    try { audio.src = TRACKS[current].src; } catch (e) {}
+    try { audio.load(); } catch (e) {}
+    startAudioPlay(true);
+    syncPlayState();
+  }
+
+  function startPlay() {
+    if (audio.ended) {
+      try { audio.currentTime = 0; } catch (e) {}
+    }
+    startAudioPlay(false);
   }
 
   function togglePlay() {
     if (audio.paused || audio.ended) startPlay();
     else audio.pause();
+  }
+
+  function upcomingIndexForEnd() {
+    var vis = visibleIdxList();
+    if (!vis.length) return -1;
+    if (repeatMode === 'one') return current;
+    var pos = vis.indexOf(current);
+    if (pos === -1) pos = 0;
+    if (repeatMode === 'off' && pos === vis.length - 1) return -1;
+    return vis[(pos + 1) % vis.length];
+  }
+
+  function preloadUpcoming() {
+    var idx = upcomingIndexForEnd();
+    if (idx === -1 || idx === current) return false;
+    if (standbyIdx === idx) return true;
+    standbyIdx = idx;
+    try {
+      standby.src = TRACKS[idx].src;
+      try { standby.load(); } catch (e) {}
+    } catch (e) {
+      standbyIdx = -1;
+      return false;
+    }
+    return true;
+  }
+
+  function maybePreloadNext() {
+    if (audio.paused || audio.ended) return;
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) return;
+    var pos = audio.currentTime;
+    if (!isFinite(pos) || pos <= 0) return;
+    if (d - pos <= PRELOAD_LEAD || pos >= d * PRELOAD_RATIO) preloadUpcoming();
+  }
+
+  function clearStandby() {
+    standbyIdx = -1;
+    try { standby.removeAttribute('src'); } catch (e) {}
+    try { standby.load(); } catch (e) {}
+  }
+
+  function swapFromStandby(nextIdx) {
+    var old = audio;
+    var next = standby;
+    resetPlayRecovery();
+    // 활성 ↔ 대기 맞바꿈 — ended 핸들러 안에서 동기적으로 실행된다
+    audio = next;
+    standby = old;
+    standbyIdx = -1;
+    current = nextIdx;
+    pendingSeek = null;
+    pendingResume = false;
+    followPausedUntil = 0;
+    if (followBtn) followBtn.hidden = true;
+    try { old.pause(); } catch (e) {}
+    // 이미 버퍼링된 대기 요소를 곧바로 재생 — playbackState는 계속 'playing'
+    startAudioPlay(true);
+    try { old.removeAttribute('src'); old.load(); } catch (e) {}
+    applyTrackMeta();
+    syncPlayState();
+    saveState(0);
+  }
+
+  function handleTrackEnded(el) {
+    if (el !== audio) return;
+    if (repeatMode === 'one') {
+      try { audio.currentTime = 0; } catch (e) {}
+      resetPlayRecovery();
+      startAudioPlay(true);
+      return;
+    }
+    var nextIdx = upcomingIndexForEnd();
+    if (nextIdx === -1 || nextIdx === current) {
+      syncPlayState();
+      saveState(0);
+      return;
+    }
+    if (standbyIdx !== nextIdx) {
+      // 프리로드 타이밍을 놓쳤어도 대기 요소에 실어 바로 넘긴다
+      standbyIdx = nextIdx;
+      try { standby.src = TRACKS[nextIdx].src; } catch (e) {}
+      try { standby.load(); } catch (e) {}
+    }
+    swapFromStandby(nextIdx);
   }
 
   function loadTrack(index, autoplay, startAt) {
@@ -4228,12 +4436,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     pendingResume = !!autoplay;
     followPausedUntil = 0;
     if (followBtn) followBtn.hidden = true;
-    audio.src = TRACKS[current].src;
+    resetPlayRecovery();
+    clearStandby();
+    try { audio.src = TRACKS[current].src; } catch (e) {}
     try { audio.load(); } catch (e) {}
     applyTrackMeta();
-    syncPlayState();
+    if (autoplay) startAudioPlay(true);
+    else syncPlayState();
     saveState(pendingSeek !== null ? pendingSeek : 0);
-    if (autoplay) startPlay();
   }
 
   function stepTrack(delta, autoplay) {
@@ -4366,76 +4576,105 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     else loadTrack(idx, true, 0);
   });
 
-  audio.addEventListener('play', syncPlayState);
-  audio.addEventListener('pause', function () {
+  /* ---------- 이벤트: 활성/대기 <audio> 단일 바인딩 ----------
+   * 두 요소 모두 같은 핸들러를 달아 두고, 지금 활성(el === audio)일 때만 반응한다.
+   * 전환 직후 이전 요소에서 늦게 도착하는 pause/ended/error는 무시된다.
+   */
+  function onActiveCanPlay(el) {
+    if (el !== audio) return;
+    if (playRetryArmed) retryActivePlay();
     syncPlayState();
-    saveState();
-  });
-  audio.addEventListener('playing', syncPlayState);
-  audio.addEventListener('ended', function () {
-    if (repeatMode === 'one') {
-      try { audio.currentTime = 0; } catch (e) {}
-      startPlay();
-      return;
-    }
-    if (repeatMode === 'off') {
-      var vis = visibleIdxList();
-      if (vis[vis.length - 1] === current) {
-        syncPlayState();
-        saveState(0);
-        return;
-      }
-    }
-    stepTrack(1, true);
-  });
-  audio.addEventListener('loadedmetadata', function () {
-    buildLyricTiming(audio.duration);
-    if (pendingSeek !== null) {
-      var target = pendingSeek;
-      pendingSeek = null;
-      var d = audio.duration;
-      if (isFinite(d) && d > 0) target = Math.min(target, Math.max(0, d - 0.05));
-      try { audio.currentTime = target; } catch (e) {}
-      updateSeekUI();
-      updateActiveLyric(true);
-      if (pendingResume) {
-        pendingResume = false;
-        startPlay();
-      }
-    } else {
-      updateSeekUI();
-      updateActiveLyric(true);
-    }
-    msUpdatePosition(true);
-  });
-  audio.addEventListener('durationchange', function () {
-    updateSeekUI();
-    msUpdatePosition(true);
-  });
-  audio.addEventListener('timeupdate', function () {
-    if (!seekLock && pendingSeek === null) updateSeekUI();
-    updateActiveLyric(false);
-    msUpdatePosition(false);
-    var now = Date.now();
-    if (now - lastSaveAt > 5000) {
-      lastSaveAt = now;
+  }
+
+  function bindAudioElement(el) {
+    el.addEventListener('play', function () {
+      if (el !== audio) return;
+      syncPlayState();
+    });
+    el.addEventListener('playing', function () {
+      if (el !== audio) return;
+      resetPlayRecovery();
+      syncPlayState();
+    });
+    el.addEventListener('pause', function () {
+      // 대기 요소가 멈추는 건 전환 과정의 정상 동작 — MediaSession을 'paused'로 내리지 않는다
+      if (el !== audio) return;
+      syncPlayState();
       saveState();
-    }
-  });
-  audio.addEventListener('seeked', function () {
-    updateSeekUI();
-    updateActiveLyric(true);
-    msUpdatePosition(true);
-    saveState();
-  });
-  audio.addEventListener('error', function () {
-    if (!audio.src) return;
-    if (navigator.onLine === false) {
-      toast('오프라인이라 음원을 불러올 수 없어. 연결을 확인해 줘!');
-    } else {
-      toast('음원을 불러오지 못했어. 잠시 후 다시 눌러 봐!');
-    }
-  });
+    });
+    el.addEventListener('ended', function () {
+      if (el !== audio) return;
+      handleTrackEnded(el);
+    });
+    el.addEventListener('loadeddata', function () { onActiveCanPlay(el); });
+    el.addEventListener('canplay', function () { onActiveCanPlay(el); });
+    el.addEventListener('loadedmetadata', function () {
+      if (el !== audio) return;
+      buildLyricTiming(audio.duration);
+      if (pendingSeek !== null) {
+        var target = pendingSeek;
+        pendingSeek = null;
+        var d = audio.duration;
+        if (isFinite(d) && d > 0) target = Math.min(target, Math.max(0, d - 0.05));
+        try { audio.currentTime = target; } catch (e) {}
+        updateSeekUI();
+        updateActiveLyric(true);
+        if (pendingResume) {
+          pendingResume = false;
+          startPlay();
+        }
+      } else {
+        updateSeekUI();
+        updateActiveLyric(true);
+      }
+      msUpdatePosition(true);
+    });
+    el.addEventListener('durationchange', function () {
+      if (el !== audio) return;
+      updateSeekUI();
+      msUpdatePosition(true);
+    });
+    el.addEventListener('timeupdate', function () {
+      if (el !== audio) return;
+      if (!seekLock && pendingSeek === null) updateSeekUI();
+      updateActiveLyric(false);
+      msUpdatePosition(false);
+      var now = Date.now();
+      if (now - lastSaveAt > 5000) {
+        lastSaveAt = now;
+        saveState();
+      }
+      // 다음 곡 미리 버퍼링 (15초 이하 또는 70% 이상)
+      maybePreloadNext();
+      // 안전장치: ended 이벤트가 늦게 오거나 놓쳐도 끝자락에서 다음 곡으로 넘긴다
+      if (repeatMode !== 'one') {
+        var td = el.duration;
+        if (isFinite(td) && td > 0) {
+          var tp = el.currentTime;
+          if (tp > 0 && td - tp <= 0.12 && (el.ended || !el.paused)) handleTrackEnded(el);
+        }
+      }
+    });
+    el.addEventListener('seeked', function () {
+      if (el !== audio) return;
+      updateSeekUI();
+      updateActiveLyric(true);
+      msUpdatePosition(true);
+      saveState();
+      maybePreloadNext();
+    });
+    el.addEventListener('error', function () {
+      if (el !== audio) return;
+      if (!el.getAttribute('src')) return;
+      if (navigator.onLine === false) {
+        toast('오프라인이라 음원을 불러올 수 없어. 연결을 확인해 줘!');
+      } else {
+        toast('음원을 불러오지 못했어. 잠시 후 다시 눌러 봐!');
+      }
+    });
+  }
+  bindAudioElement(audioA);
+  bindAudioElement(audioB);
 
   /* ---------- 이벤트: 시크 바 ---------- */
   function applySeekFromSlider() {
@@ -4552,6 +4791,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     msSetupHandlers();
     setupInstall();
     setupServiceWorker();
+    // timeupdate가 뜸해도 곡 끝자락 전에 다음 곡 프리로드를 놓치지 않게 하는 보조 타이머
+    window.setInterval(function () { maybePreloadNext(); }, 1000);
     if (pendingSeek === null) updateActiveLyric(true);
   }
 
