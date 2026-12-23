@@ -714,6 +714,24 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   background: linear-gradient(135deg, rgba(242, 179, 102, .22), rgba(242, 179, 102, .09));
   color: var(--text);
 }
+.album-desc {
+  margin: 8px 0 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 179, 102, .24);
+  background: linear-gradient(135deg, rgba(242, 179, 102, .14), rgba(242, 179, 102, .03));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.album-desc.is-swap { animation: albumDescIn .26s var(--ease); }
+@keyframes albumDescIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
 .tracks { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .track { min-width: 0; }
 .t-main {
@@ -859,7 +877,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vinyl, .eq i, .t-eq i { animation: none !important; }
+  .vinyl, .eq i, .t-eq i, .album-desc.is-swap { animation: none !important; }
   .cover-wrap, .vinyl-wrap, .tbtn, .t-main, .rep, .install-btn, .album-chip { transition: none; }
 }
 </style>
@@ -981,6 +999,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
         <button type="button" class="album-chip" data-album="night" aria-pressed="false">사과가 떨어지던 길 <span class="album-n">4</span></button>
         <button type="button" class="album-chip" data-album="rewind" aria-pressed="false">되감기, 두 번째 계절 <span class="album-n">10</span></button>
       </div>
+      <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레까지, 계속 추가되는 우리 노래 전부.</p>
       <ol class="tracks" id="tracks"></ol>
     </section>
 
@@ -1600,11 +1619,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
   /* ---------- 앨범 ---------- */
   var ALBUMS = [
-    { key: 'all', label: '전체' },
-    { key: 'emo', label: '불 꺼진 방, 03:00' },
-    { key: 'autotune', label: '슬리퍼 신고 나감' },
-    { key: 'night', label: '사과가 떨어지던 길' },
-    { key: 'rewind', label: '되감기, 두 번째 계절' }
+    { key: 'all', label: '전체', desc: '전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레까지, 계속 추가되는 우리 노래 전부.' },
+    { key: 'emo', label: '불 꺼진 방, 03:00', desc: '불 꺼진 방, 03:00 — 늦은 밤 건조한 저음과 목 긁힘으로 눌러 담은 다크 이모 랩.' },
+    { key: 'autotune', label: '슬리퍼 신고 나감', desc: '슬리퍼 신고 나감 — 밤 두 시 걱정 접어 두고 웃으며 뛰는 장난스러운 오토튠 힙합 팝.' },
+    { key: 'night', label: '사과가 떨어지던 길', desc: '사과가 떨어지던 길 — 몽환 동화·밤 감성 발라드와 삿갓이의 로파이 인스트루멘탈.' },
+    { key: 'rewind', label: '되감기, 두 번째 계절', desc: '되감기, 두 번째 계절 — 낯선 부적응의 슬픔(1막)에서 서툰 적응(2막), 신나는 피날레(3막)까지 회귀 10부작.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -1846,6 +1865,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   var followBtn = $('followBtn');
   var tracksEl = $('tracks');
   var albumBarEl = $('albumBar');
+  var albumDescEl = $('albumDesc');
   var toastEl = $('toast');
 
   /* ---------- 상태 ---------- */
@@ -2045,17 +2065,33 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     }
     return '';
   }
+  function albumDescOf(key) {
+    for (var i = 0; i < ALBUMS.length; i++) {
+      if (ALBUMS[i].key === key) return ALBUMS[i].desc || '';
+    }
+    return '';
+  }
   function renderAlbumChips() {
-    if (!albumBarEl) return;
-    var chips = albumBarEl.querySelectorAll('.album-chip');
-    for (var i = 0; i < chips.length; i++) {
-      var b = chips[i];
-      var key = b.dataset.album;
-      var on = key === albumFilter;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var nEl = b.querySelector('.album-n');
-      if (nEl) nEl.textContent = String(albumCountOf(key));
+    if (albumBarEl) {
+      var chips = albumBarEl.querySelectorAll('.album-chip');
+      for (var i = 0; i < chips.length; i++) {
+        var b = chips[i];
+        var key = b.dataset.album;
+        var on = key === albumFilter;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var nEl = b.querySelector('.album-n');
+        if (nEl) nEl.textContent = String(albumCountOf(key));
+      }
+    }
+    if (albumDescEl) {
+      var d = albumDescOf(albumFilter);
+      if (albumDescEl.textContent !== d) {
+        albumDescEl.textContent = d;
+        albumDescEl.classList.remove('is-swap');
+        void albumDescEl.offsetWidth;
+        albumDescEl.classList.add('is-swap');
+      }
     }
   }
   function applyAlbumFilter() {
