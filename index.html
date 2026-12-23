@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 여섯 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="민지환의 우리 노래 열 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -675,6 +675,45 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 .follow-btn:active { transform: scale(.96); }
 
 /* ---------- Track list ---------- */
+/* 앨범 필터 칩 */
+.album-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+.album-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.album-chip:active { transform: scale(.97); }
+.album-chip .album-n {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.album-chip.is-on {
+  border-color: rgba(242, 179, 102, .68);
+  background: linear-gradient(135deg, rgba(242, 179, 102, .22), rgba(242, 179, 102, .09));
+  color: var(--text);
+}
 .tracks { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .track { min-width: 0; }
 .t-main {
@@ -821,7 +860,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
 @media (prefers-reduced-motion: reduce) {
   .vinyl, .eq i, .t-eq i { animation: none !important; }
-  .cover-wrap, .vinyl-wrap, .tbtn, .t-main, .rep, .install-btn { transition: none; }
+  .cover-wrap, .vinyl-wrap, .tbtn, .t-main, .rep, .install-btn, .album-chip { transition: none; }
 }
 </style>
 </head>
@@ -833,7 +872,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 여섯 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 열 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -879,7 +918,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 06</span>
+          <span class="now-idx" id="nowIdx">01 / 10</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -933,7 +972,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">6곡</span>
+        <span class="panel-sub">10곡</span>
+      </div>
+      <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
+        <button type="button" class="album-chip is-on" data-album="all" aria-pressed="true">전체 <span class="album-n">10</span></button>
+        <button type="button" class="album-chip" data-album="emo" aria-pressed="false">불 꺼진 방, 03:00 <span class="album-n">4</span></button>
+        <button type="button" class="album-chip" data-album="autotune" aria-pressed="false">슬리퍼 신고 나감 <span class="album-n">2</span></button>
+        <button type="button" class="album-chip" data-album="night" aria-pressed="false">사과가 떨어지던 길 <span class="album-n">4</span></button>
       </div>
       <ol class="tracks" id="tracks"></ol>
     </section>
@@ -1118,10 +1163,142 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     ] }
   ];
 
+  var EMPTY_CHAIR_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "책상 옆에 비워 둔 의자 하나",
+      "오늘도 아무도 앉지 않았어",
+      "이어폰 꽂고 멍하니 천장만 보다가",
+      "시계 초침 소리에 혼자 웃었어"
+    ] },
+    { sec: "Chorus", lines: [
+      "괜찮은 척하는 것도 이제 지쳐서",
+      "말없이 불을 끄고 눈을 감아 봐",
+      "아무 일 없던 것처럼 내일이 오겠지",
+      "그래도 오늘 밤은 좀 버거웠어"
+    ] },
+    { sec: "Verse 2", lines: [
+      "창문에 비친 내 얼굴이 낯설어",
+      "잘 지내냐는 말에 대답을 못 했어",
+      "다 지나간다는 말은 너무 쉽잖아",
+      "지금 이 순간이 제일 긴 건 나잖아"
+    ] },
+    { sec: "Chorus", lines: [
+      "괜찮은 척하는 것도 이제 지쳐서",
+      "말없이 불을 끄고 눈을 감아 봐",
+      "아무 일 없던 것처럼 내일이 오겠지",
+      "그래도 오늘 밤은 좀 버거웠어"
+    ] },
+    { sec: "Outro", lines: [
+      "비워 둔 의자 옆에 가방만 내려놓고",
+      "내일은 조금 덜 무거웠으면 해"
+    ] }
+  ];
+
+  var RAINY_WINDOW_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "창밖은 아까부터 계속 흐려",
+      "우산도 없는데 비가 올 것 같아",
+      "아무 말 안 해도 편한 사람이 있나",
+      "핸드폰만 켰다 껐다 반복하다가"
+    ] },
+    { sec: "Chorus", lines: [
+      "혼자 있는 시간이 좋은 줄 알았는데",
+      "가끔은 너무 조용해서 숨이 막혀",
+      "굳이 누구에게 기대고 싶진 않아",
+      "그냥 이 밤이 빨리 지나가면 돼"
+    ] },
+    { sec: "Verse 2", lines: [
+      "책상 위 식어 버린 물 한 잔처럼",
+      "내 맘도 온도가 다 식어 버렸어",
+      "남들 다 웃고 떠드는 사이에서",
+      "혼자 박자 놓친 것처럼 서 있었어"
+    ] },
+    { sec: "Chorus", lines: [
+      "혼자 있는 시간이 좋은 줄 알았는데",
+      "가끔은 너무 조용해서 숨이 막혀",
+      "굳이 누구에게 기대고 싶진 않아",
+      "그냥 이 밤이 빨리 지나가면 돼"
+    ] },
+    { sec: "Outro", lines: [
+      "창밖은 여전히 계속 흐리지만",
+      "내일 아침엔 조금 개어 있겠지"
+    ] }
+  ];
+
+  var CONVENIENCE_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "밤 두 시 배고파서 슬리퍼 끌고",
+      "지갑 하나 챙겨 들고 현관문 열어",
+      "이어폰에선 비트가 쿵쿵 튀고",
+      "가로등 밑 그림자가 춤을 춰"
+    ] },
+    { sec: "Chorus", lines: [
+      "새벽 편의점 런, 오늘 밤은 내 세상",
+      "컵라면 하나에 기분이 업돼",
+      "삼각김밥 고르는데 진지해져",
+      "원 플러스 원이면 인생 성공이지"
+    ] },
+    { sec: "Verse 2", lines: [
+      "달빛 아래 찬 공기 기분 좋아",
+      "냉장고 문 열면 얼굴이 환해져",
+      "달달한 음료수까지 딱 집으면",
+      "아무 고민 없는 슈퍼히어로 같아"
+    ] },
+    { sec: "Chorus", lines: [
+      "새벽 편의점 런, 오늘 밤은 내 세상",
+      "컵라면 하나에 기분이 업돼",
+      "삼각김밥 고르는데 진지해져",
+      "원 플러스 원이면 인생 성공이지"
+    ] },
+    { sec: "Outro", lines: [
+      "봉지 하나 흔들면서 집으로 가",
+      "내일 일은 내일 생각하기로 해"
+    ] }
+  ];
+
+  var TOMORROW_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "알람은 일부러 꺼 두고 웃어",
+      "오늘 할 일 리스트는 잠깐 접어",
+      "방 안에서 리듬 타며 발만 굴러",
+      "누가 뭐래도 지금이 최고야"
+    ] },
+    { sec: "Chorus", lines: [
+      "내일 걱정은 내일의 나에게 맡겨",
+      "오늘은 일단 신나게 즐겨 볼래",
+      "실수 좀 해도 웃어넘기면 그만",
+      "어차피 재미있으면 장땡이야"
+    ] },
+    { sec: "Verse 2", lines: [
+      "친구 단톡방엔 쓸데없는 짤만",
+      "그래도 그거 보면 배꼽 빠져",
+      "거울 앞에서 폼 잡다가 피식해",
+      "이런 게 진짜 완벽한 하루지"
+    ] },
+    { sec: "Chorus", lines: [
+      "내일 걱정은 내일의 나에게 맡겨",
+      "오늘은 일단 신나게 즐겨 볼래",
+      "실수 좀 해도 웃어넘기면 그만",
+      "어차피 재미있으면 장땡이야"
+    ] },
+    { sec: "Outro", lines: [
+      "손가락 튕기며 불을 꺼 버려",
+      "내일의 나야, 미리 미안해!"
+    ] }
+  ];
+
+  /* ---------- 앨범 ---------- */
+  var ALBUMS = [
+    { key: 'all', label: '전체' },
+    { key: 'emo', label: '불 꺼진 방, 03:00' },
+    { key: 'autotune', label: '슬리퍼 신고 나감' },
+    { key: 'night', label: '사과가 떨어지던 길' }
+  ];
+
   /* ---------- 트랙 목록 ---------- */
   var TRACKS = [
     {
-      id: 'calm', num: '01',
+      id: 'calm', num: '01', album: 'emo',
       title: '새벽 독백 (잔잔한 버전)', short: '새벽 독백',
       mood: '다크 이모 랩',
       desc: '힘을 뺀 잔잔한 목 긁힘. 샤우팅 없이 가만히 귓가에 속삭이듯 뱉는 버전.',
@@ -1131,7 +1308,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       lyrCount: 24, lyrics: VINCE_LYRICS
     },
     {
-      id: 'applecloud', num: '02',
+      id: 'applecloud', num: '02', album: 'night',
       title: '사과와 구름의 발자국', short: '사과와 구름',
       mood: '몽환 동화 왈츠',
       desc: '따뜻한 업라이트 피아노와 반짝이는 오르골, 어쿠스틱 기타 위로 은은한 스트링이 펼쳐지는 몽환적인 동화 왈츠. 사과가 떨어진 길을 따라 하늘과 구름을 만나러 걷는 이야기.',
@@ -1141,7 +1318,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       lyrCount: 26, lyrics: APPLE_LYRICS
     },
     {
-      id: 'nothing', num: '03',
+      id: 'nothing', num: '03', album: 'emo',
       title: '무로 돌아가는 인생', short: '무로 돌아가는 인생',
       mood: '다크 이모 랩',
       desc: '미니멀한 피아노 루프와 빗소리, 깊은 808 서브 베이스 위로 건조한 저음과 거친 목 긁힘이 번갈아 얹히는 다크 이모 랩. 인생은 결국 무로 돌아간다는 이야기.',
@@ -1151,7 +1328,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       lyrCount: 34, lyrics: NOTHING_LYRICS
     },
     {
-      id: 'applecloud_m', num: '04',
+      id: 'applecloud_m', num: '04', album: 'night',
       title: '사과와 구름의 발자국 (남자 버전)', short: '사과와 구름 (남자)',
       mood: '몽환 동화 왈츠',
       desc: '맑고 따뜻한 남자 보컬이 동화 화자처럼 다정하게 들려주는 몽환 동화 왈츠. 업라이트 피아노와 반짝이는 오르골, 어쿠스틱 기타 위로 은은한 스트링이 펼쳐지고, 한 글자씩 또박또박 다듬은 발음으로 부르는 버전.',
@@ -1161,7 +1338,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       lyrCount: 26, lyrics: APPLE_LYRICS
     },
     {
-      id: 'satgati_lofi', num: '05',
+      id: 'satgati_lofi', num: '05', album: 'night',
       title: '밤 감성 로파이', short: '밤 감성 로파이', artist: '삿갓이',
       mood: '로파이 인스트루멘탈',
       desc: '나는노래라는시를쓴다시속의나는웃는모습만을반증한다웃음은기쁨에서우러나오는가?눈물이나오는것과같이다른감정에서도나오는가?',
@@ -1172,7 +1349,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       instNote: '가사 없는 연주곡이야.'
     },
     {
-      id: 'crooked', num: '06',
+      id: 'crooked', num: '06', album: 'night',
       title: '삐뚤어진 채로', short: '삐뚤어진 채로',
       mood: '슬로우 로파이 발라드',
       desc: '느리고 잔잔한 기타 아르페지오 위로 나른하게 흘려 부르는 밤공기 슬로우코어 발라드.',
@@ -1180,6 +1357,46 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       art: './assets/art-06.png',
       durText: '2:58', durFallback: 178.56, label: '#C08497',
       lyrCount: 22, lyrics: CROOKED_LYRICS
+    },
+    {
+      id: 'empty_chair', num: '07', album: 'emo',
+      title: '비워 둔 의자', short: '비워 둔 의자',
+      mood: '다크 이모 랩',
+      desc: '책상 옆 비워 둔 의자와 늦은 밤 방 안의 고독을 눌러 담은 다크 이모 랩.',
+      src: './assets/empty-chair.mp3',
+      art: './assets/art-07.png',
+      durText: '2:27', durFallback: 147.6, label: '#C6B894',
+      lyrCount: 18, lyrics: EMPTY_CHAIR_LYRICS
+    },
+    {
+      id: 'rainy_window', num: '08', album: 'emo',
+      title: '창밖은 계속 흐려', short: '창밖은 계속 흐려',
+      mood: '다크 이모 랩',
+      desc: '흐린 밤 창밖과 빗소리 위에서 건조한 저음으로 토해내는 무디 기타 이모 랩.',
+      src: './assets/rainy-window-rap.mp3',
+      art: './assets/art-08.png',
+      durText: '2:30', durFallback: 150.216, label: '#98D6D0',
+      lyrCount: 18, lyrics: RAINY_WINDOW_LYRICS
+    },
+    {
+      id: 'convenience_run', num: '09', album: 'autotune',
+      title: '새벽 편의점 런', short: '새벽 편의점 런',
+      mood: '오토튠 힙합 팝',
+      desc: '밤 두 시 슬리퍼 끌고 컵라면 사러 가는 장난스러운 오토튠 트랩 팝.',
+      src: './assets/convenience-run.mp3',
+      art: './assets/art-09.png',
+      durText: '2:20', durFallback: 140.208, label: '#FFC46C',
+      lyrCount: 18, lyrics: CONVENIENCE_LYRICS
+    },
+    {
+      id: 'tomorrow_me', num: '10', album: 'autotune',
+      title: '내일 걱정은 내일의 나에게', short: '내일 걱정은 내일의 나에게',
+      mood: '오토튠 힙합 팝',
+      desc: '알람 꺼 두고 오늘을 즐기는 장난꾸러기 톤의 오토튠 힙합 팝.',
+      src: './assets/midnight-game-clear.mp3',
+      art: './assets/art-10.png',
+      durText: '2:22', durFallback: 142.872, label: '#FFD078',
+      lyrCount: 18, lyrics: TOMORROW_LYRICS
     }
   ];
 
@@ -1216,10 +1433,12 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   var lyricsEl = $('lyrics');
   var followBtn = $('followBtn');
   var tracksEl = $('tracks');
+  var albumBarEl = $('albumBar');
   var toastEl = $('toast');
 
   /* ---------- 상태 ---------- */
   var current = 0;
+  var albumFilter = 'all';
   var repeatMode = 'all'; // 'all' | 'one' | 'off'
   var pendingSeek = null;
   var pendingResume = false;
@@ -1390,6 +1609,66 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
         }
       });
     } catch (e) {}
+  }
+
+  /* ---------- 앨범 필터 ---------- */
+  function visibleIdxList() {
+    var out = [];
+    for (var i = 0; i < TRACKS.length; i++) {
+      if (albumFilter === 'all' || TRACKS[i].album === albumFilter) out.push(i);
+    }
+    return out;
+  }
+  function albumCountOf(key) {
+    if (key === 'all') return TRACKS.length;
+    var n = 0;
+    for (var i = 0; i < TRACKS.length; i++) {
+      if (TRACKS[i].album === key) n++;
+    }
+    return n;
+  }
+  function albumLabelOf(key) {
+    for (var i = 0; i < ALBUMS.length; i++) {
+      if (ALBUMS[i].key === key) return ALBUMS[i].label;
+    }
+    return '';
+  }
+  function renderAlbumChips() {
+    if (!albumBarEl) return;
+    var chips = albumBarEl.querySelectorAll('.album-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var b = chips[i];
+      var key = b.dataset.album;
+      var on = key === albumFilter;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var nEl = b.querySelector('.album-n');
+      if (nEl) nEl.textContent = String(albumCountOf(key));
+    }
+  }
+  function applyAlbumFilter() {
+    var vis = visibleIdxList();
+    var rows = tracksEl.querySelectorAll('.track');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].hidden = vis.indexOf(i) === -1;
+    }
+    if (vis.length && vis.indexOf(current) === -1) {
+      loadTrack(vis[0], false, 0);
+    } else {
+      renderTrackStates();
+    }
+  }
+  function setAlbum(key, announce) {
+    if (key === albumFilter) return;
+    var found = false;
+    for (var i = 0; i < ALBUMS.length; i++) {
+      if (ALBUMS[i].key === key) { found = true; break; }
+    }
+    if (!found) return;
+    albumFilter = key;
+    renderAlbumChips();
+    applyAlbumFilter();
+    if (announce) toast(albumLabelOf(key) + ' · ' + visibleIdxList().length + '곡');
   }
 
   /* ---------- 트랙 목록 ---------- */
@@ -1647,16 +1926,30 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     if (autoplay) startPlay();
   }
 
+  function stepTrack(delta, autoplay) {
+    var vis = visibleIdxList();
+    if (!vis.length) return;
+    var pos = vis.indexOf(current);
+    if (pos === -1) pos = delta > 0 ? -1 : 0;
+    var nextPos = ((pos + delta) % vis.length + vis.length) % vis.length;
+    var idx = vis[nextPos];
+    if (idx === current) {
+      if (autoplay) startPlay();
+      return;
+    }
+    loadTrack(idx, autoplay, 0);
+  }
+
   function prevTrack() {
     if (currentPos() > 3) {
       seekTo(0, !audio.paused && !audio.ended);
       return;
     }
-    loadTrack(current - 1, true, 0);
+    stepTrack(-1, true);
   }
 
   function nextTrack() {
-    loadTrack(current + 1, true, 0);
+    stepTrack(1, true);
   }
 
   function setRepeat(mode, announce) {
@@ -1746,6 +2039,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     setRepeat(REPEAT_ORDER[(i + 1) % REPEAT_ORDER.length], true);
   });
 
+  if (albumBarEl) {
+    albumBarEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.album-chip') : null;
+      if (!b) return;
+      setAlbum(b.dataset.album, true);
+    });
+  }
+
   tracksEl.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.t-main') : null;
     if (!btn) return;
@@ -1767,12 +2068,15 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       startPlay();
       return;
     }
-    if (repeatMode === 'off' && current === TRACKS.length - 1) {
-      syncPlayState();
-      saveState(0);
-      return;
+    if (repeatMode === 'off') {
+      var vis = visibleIdxList();
+      if (vis[vis.length - 1] === current) {
+        syncPlayState();
+        saveState(0);
+        return;
+      }
     }
-    loadTrack(current + 1, true, 0);
+    stepTrack(1, true);
   });
   audio.addEventListener('loadedmetadata', function () {
     buildLyricTiming(audio.duration);
@@ -1928,6 +2232,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   function init() {
     loadState();
     buildTrackList();
+    renderAlbumChips();
     setRepeat(repeatMode, false);
     audio.src = TRACKS[current].src;
     applyTrackMeta();
