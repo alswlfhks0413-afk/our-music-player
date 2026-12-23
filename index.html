@@ -675,44 +675,161 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 .follow-btn:active { transform: scale(.96); }
 
 /* ---------- Track list ---------- */
-/* 앨범 필터 칩 */
+/* 앨범 필터 — 비주얼 앨범 카드 (2열 그리드, 전체는 풀와이드 배너) */
 .album-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 10px 0 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  margin: 12px 0 2px;
   min-width: 0;
   max-width: 100%;
 }
 .album-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
-  padding: 8px 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  touch-action: manipulation;
+  transition: transform .14s var(--ease);
+}
+.album-chip:active { transform: scale(.975); }
+.ac-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel-3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .44), 0 0 0 1px rgba(255, 255, 255, .07);
+  transition: box-shadow .22s var(--ease), transform .22s var(--ease);
+}
+.ac-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 선택된 앨범: 빛나는 앰버 테두리 + 은은한 글로우 */
+.album-chip.is-on .ac-cover {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 5px rgba(242, 179, 102, .18),
+    0 12px 28px rgba(242, 179, 102, .30);
+  transform: translateY(-2px);
+}
+.ac-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--panel-2);
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(13, 11, 9, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.album-chip.is-on .ac-badge {
+  border-color: rgba(242, 179, 102, .9);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.ac-meta { display: block; min-width: 0; padding: 0 2px; }
+.ac-title {
+  display: block;
+  min-width: 0;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  touch-action: manipulation;
-  transition: background .15s, border-color .15s, color .15s, transform .1s;
-}
-.album-chip:active { transform: scale(.97); }
-.album-chip .album-n {
-  font-size: 12px;
   font-weight: 800;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+  line-height: 1.32;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  transition: color .18s;
 }
-.album-chip.is-on {
-  border-color: rgba(242, 179, 102, .68);
-  background: linear-gradient(135deg, rgba(242, 179, 102, .22), rgba(242, 179, 102, .09));
-  color: var(--text);
+.album-chip:not(.ac-all) .ac-title { min-height: 2.64em; }
+.album-chip.is-on .ac-title { color: var(--accent); }
+.ac-kicker {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ac-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+/* 전체 앨범 — 풀와이드 배너 + 2×2 모자이크 */
+.album-chip.ac-all {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(242, 179, 102, .16), transparent 55%),
+    linear-gradient(135deg, rgba(43, 36, 29, .92), rgba(24, 20, 17, .92));
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .30);
+  transition: border-color .2s, box-shadow .2s, transform .14s var(--ease);
+}
+.album-chip.ac-all.is-on {
+  border-color: rgba(242, 179, 102, .7);
+  box-shadow: 0 0 0 1px rgba(242, 179, 102, .35), 0 12px 30px rgba(242, 179, 102, .20), 0 10px 22px rgba(0, 0, 0, .34);
+}
+.ac-all .ac-cover {
+  flex: none;
+  width: 92px;
+  border-radius: 12px;
+  transform: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.ac-all.is-on .ac-cover {
+  transform: none;
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 18px rgba(242, 179, 102, .28);
+}
+.ac-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.5px;
+  background: rgba(0, 0, 0, .55);
+}
+.ac-mosaic img { min-width: 0; min-height: 0; }
+.ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
+.ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+.ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
+.ac-all.is-on .ac-title { color: var(--accent); }
+@media (hover: hover) {
+  .album-chip:not(.ac-all):hover .ac-cover { box-shadow: 0 0 0 1px rgba(242, 179, 102, .5), 0 13px 26px rgba(0, 0, 0, .5); transform: translateY(-2px); }
 }
 .album-desc {
   margin: 8px 0 2px;
@@ -867,6 +984,9 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   .tracks-panel { grid-area: tracks; }
   .foot-note { grid-area: foot; }
   .lyrics { max-height: 360px; }
+  .album-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ac-all .ac-cover { width: 104px; }
+  .ac-all .ac-title { font-size: 20px; }
 }
 
 @media (max-width: 359px) {
@@ -879,7 +999,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
 @media (prefers-reduced-motion: reduce) {
   .vinyl, .eq i, .t-eq i, .album-desc.is-swap { animation: none !important; }
-  .cover-wrap, .vinyl-wrap, .tbtn, .t-main, .rep, .install-btn, .album-chip { transition: none; }
+  .cover-wrap, .vinyl-wrap, .tbtn, .t-main, .rep, .install-btn, .album-chip,
+  .ac-cover, .ac-badge, .ac-title, .album-chip.ac-all { transition: none; }
 }
 </style>
 </head>
@@ -994,11 +1115,48 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
         <span class="panel-sub">20곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
-        <button type="button" class="album-chip is-on" data-album="all" aria-pressed="true">전체 <span class="album-n">20</span></button>
-        <button type="button" class="album-chip" data-album="emo" aria-pressed="false">불 꺼진 방, 03:00 <span class="album-n">4</span></button>
-        <button type="button" class="album-chip" data-album="autotune" aria-pressed="false">슬리퍼 신고 나감 <span class="album-n">2</span></button>
-        <button type="button" class="album-chip" data-album="night" aria-pressed="false">사과가 떨어지던 길 <span class="album-n">4</span></button>
-        <button type="button" class="album-chip" data-album="rewind" aria-pressed="false">되감기, 두 번째 계절 <span class="album-n">10</span></button>
+        <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
+          <span class="ac-cover ac-mosaic" aria-hidden="true">
+            <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-rewind.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">20곡</span>
+          </span>
+          <span class="ac-all-info">
+            <span class="ac-kicker">우리 노래 전부</span>
+            <span class="ac-title">전체 앨범</span>
+            <span class="ac-note">밤 독백부터 회귀 피날레까지, 계속 추가되는 우리 노래 전부.</span>
+          </span>
+        </button>
+        <button type="button" class="album-chip" data-album="emo" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">4곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">불 꺼진 방, 03:00</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="autotune" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">2곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">슬리퍼 신고 나감</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="night" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">4곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">사과가 떨어지던 길</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="rewind" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-rewind.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">10곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">되감기, 두 번째 계절</span></span>
+        </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레까지, 계속 추가되는 우리 노래 전부.</p>
       <ol class="tracks" id="tracks"></ol>
@@ -2082,7 +2240,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
         b.classList.toggle('is-on', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         var nEl = b.querySelector('.album-n');
-        if (nEl) nEl.textContent = String(albumCountOf(key));
+        if (nEl) nEl.textContent = albumCountOf(key) + '곡';
       }
     }
     if (albumDescEl) {
