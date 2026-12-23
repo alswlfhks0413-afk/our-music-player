@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 네 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="민지환의 우리 노래 다섯 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -361,12 +361,32 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   50% { transform: scaleY(1); }
 }
 
+.now-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 5px;
+  min-width: 0;
+}
 .now-title {
-  margin: 5px 0 0;
+  margin: 0;
   font-size: clamp(21px, 5.6vw, 26px);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
+}
+.now-artist {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 176, 255, .42);
+  background: rgba(126, 136, 214, .16);
+  color: #CDD4FF;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 .now-desc { margin: 5px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
 
@@ -556,6 +576,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 .lyrics::-webkit-scrollbar { width: 4px; }
 .lyrics::-webkit-scrollbar-thumb { background: rgba(242, 179, 102, .38); border-radius: 999px; }
 .lyrics::-webkit-scrollbar-track { background: transparent; }
+.ly-empty {
+  padding: 16px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
 .ly-sec { padding: 12px 0 5px; }
 .ly-sec:first-child { padding-top: 0; }
 .ly-label {
@@ -754,7 +782,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 네 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 다섯 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -800,11 +828,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 04</span>
+          <span class="now-idx" id="nowIdx">01 / 05</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <h2 class="now-title" id="nowTitle">새벽 독백 (잔잔한 버전)</h2>
+        <div class="now-title-row">
+          <h2 class="now-title" id="nowTitle">새벽 독백 (잔잔한 버전)</h2>
+          <span class="now-artist" id="nowArtist" hidden></span>
+        </div>
         <p class="now-desc" id="nowDesc">힘을 뺀 잔잔한 목 긁힘. 샤우팅 없이 가만히 귓가에 속삭이듯 뱉는 버전.</p>
       </div>
 
@@ -851,7 +882,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">4곡</span>
+        <span class="panel-sub">5곡</span>
       </div>
       <ol class="tracks" id="tracks"></ol>
     </section>
@@ -1040,6 +1071,17 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       art: './assets/art-04.png',
       durText: '3:30', durFallback: 209.8, label: '#BE6677',
       lyrCount: 26, lyrics: APPLE_LYRICS
+    },
+    {
+      id: 'satgati_lofi', num: '05',
+      title: '밤 감성 로파이', short: '밤 감성 로파이', artist: '삿갓이',
+      mood: '로파이 인스트루멘탈',
+      desc: '나는노래라는시를쓴다시속의나는웃는모습만을반증한다웃음은기쁨에서우러나오는가?눈물이나오는것과같이다른감정에서도나오는가?',
+      src: './assets/night-lofi-satgati.mp3',
+      art: './assets/art-05.png',
+      durText: '2:30', durFallback: 150.168, label: '#7E88D6',
+      lyrCount: 0, lyrics: null,
+      instNote: '가사 없는 연주곡이야.'
     }
   ];
 
@@ -1062,6 +1104,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   var nowIdx = $('nowIdx');
   var nowMood = $('nowMood');
   var nowTitle = $('nowTitle');
+  var nowArtist = $('nowArtist');
   var nowDesc = $('nowDesc');
   var seek = $('seek');
   var tCur = $('tCur');
@@ -1165,7 +1208,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       var t = TRACKS[current];
       navigator.mediaSession.metadata = new MediaMetadata({
         title: t.title,
-        artist: '민지환 · 우리 노래 스튜디오',
+        artist: (t.artist ? t.artist : '민지환') + ' · 우리 노래 스튜디오',
         album: '우리 노래 플레이어',
         artwork: [
           { src: absUrl(t.art), sizes: '512x512', type: 'image/png' },
@@ -1286,7 +1329,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       name.textContent = t.title;
       var meta = document.createElement('span');
       meta.className = 't-meta';
-      meta.textContent = t.mood + ' · ' + t.lyrCount + '줄 가사';
+      meta.textContent = (t.artist ? t.artist + ' · ' : '') + t.mood + (t.lyrics && t.lyrics.length ? ' · ' + t.lyrCount + '줄 가사' : ' · 연주곡');
       body.appendChild(name);
       body.appendChild(meta);
 
@@ -1356,6 +1399,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     lyricsEl.textContent = '';
     lyricLines = [];
     activeLine = -1;
+    if (!t.lyrics || !t.lyrics.length) {
+      var note = document.createElement('div');
+      note.className = 'ly-empty';
+      note.textContent = t.instNote || '가사 없는 연주곡이야.';
+      lyricsEl.appendChild(note);
+      try { lyricsEl.scrollTop = 0; } catch (e) {}
+      return;
+    }
     t.lyrics.forEach(function (sec) {
       var secEl = document.createElement('section');
       secEl.className = 'ly-sec';
@@ -1424,12 +1475,16 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     nowIdx.textContent = t.num + ' / ' + pad2(TRACKS.length);
     nowMood.textContent = t.mood;
     nowTitle.textContent = t.title;
+    if (nowArtist) {
+      nowArtist.textContent = t.artist || '';
+      nowArtist.hidden = !t.artist;
+    }
     nowDesc.textContent = t.desc;
     tDur.textContent = t.durText;
     vinylLabel.textContent = t.num;
     setVar(vinylLabel, '--label', t.label);
     vinylLabel.style.background = t.label;
-    lyrSub.textContent = t.title + ' · ' + t.lyrCount + '줄';
+    lyrSub.textContent = t.title + (t.lyrics && t.lyrics.length ? ' · ' + t.lyrCount + '줄' : ' · 연주곡');
     renderTrackStates();
     renderLyrics(t);
     msSyncMetadata();
