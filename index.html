@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 다섯 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="민지환의 우리 노래 여섯 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -833,7 +833,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 다섯 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 여섯 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -879,7 +879,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 05</span>
+          <span class="now-idx" id="nowIdx">01 / 06</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -933,7 +933,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">5곡</span>
+        <span class="panel-sub">6곡</span>
       </div>
       <ol class="tracks" id="tracks"></ol>
     </section>
@@ -1081,6 +1081,43 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     ] }
   ];
 
+  var CROOKED_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "괜찮다는 말이 제일 쉬워서",
+      "오늘도 그냥 웃어넘겼어",
+      "신발 끈이 자꾸 풀리는데도",
+      "묶기 귀찮아서 질질 끌었어"
+    ] },
+    { sec: "Chorus", lines: [
+      "다정해지는 게 왜 이렇게 어려워",
+      "솔직해지는 건 더 목에 걸려",
+      "우리 좀 서툴고 삐뚤어져도",
+      "그냥 이대로 오래오래 버티자"
+    ] },
+    { sec: "Verse 2", lines: [
+      "창문 열어 두면 밤공기가 차서",
+      "일부러 이불 끝까지 덮었어",
+      "할 말은 잔뜩 쌓여 있는데",
+      "막상 눈 마주치면 바보처럼 웃어"
+    ] },
+    { sec: "Chorus", lines: [
+      "다정해지는 게 왜 이렇게 어려워",
+      "솔직해지는 건 더 목에 걸려",
+      "우리 좀 서툴고 삐뚤어져도",
+      "그냥 이대로 오래오래 버티자"
+    ] },
+    { sec: "Bridge", lines: [
+      "완벽한 사람은 되고 싶지 않아",
+      "조금 망가져도 네 옆에 있을래",
+      "오늘도 내 맘을 들키기 싫어서",
+      "아무렇지 않게 흥얼거릴 뿐이야"
+    ] },
+    { sec: "Outro", lines: [
+      "내일도 조금 삐뚤어져 있겠지만",
+      "그래도 나쁘지 않을 거야"
+    ] }
+  ];
+
   /* ---------- 트랙 목록 ---------- */
   var TRACKS = [
     {
@@ -1133,6 +1170,16 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       durText: '2:30', durFallback: 150.168, label: '#7E88D6',
       lyrCount: 0, lyrics: null,
       instNote: '가사 없는 연주곡이야.'
+    },
+    {
+      id: 'crooked', num: '06',
+      title: '삐뚤어진 채로', short: '삐뚤어진 채로',
+      mood: '슬로우 로파이 발라드',
+      desc: '느리고 잔잔한 기타 아르페지오 위로 나른하게 흘려 부르는 밤공기 슬로우코어 발라드.',
+      src: './assets/crooked-as-we-are.mp3',
+      art: './assets/art-06.png',
+      durText: '2:58', durFallback: 178.56, label: '#C08497',
+      lyrCount: 22, lyrics: CROOKED_LYRICS
     }
   ];
 
