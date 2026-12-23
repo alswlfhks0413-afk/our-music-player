@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 열 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="민지환의 우리 노래 스무 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -872,7 +872,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 열 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 스무 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -918,7 +918,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 10</span>
+          <span class="now-idx" id="nowIdx">01 / 20</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -972,13 +972,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">10곡</span>
+        <span class="panel-sub">20곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
-        <button type="button" class="album-chip is-on" data-album="all" aria-pressed="true">전체 <span class="album-n">10</span></button>
+        <button type="button" class="album-chip is-on" data-album="all" aria-pressed="true">전체 <span class="album-n">20</span></button>
         <button type="button" class="album-chip" data-album="emo" aria-pressed="false">불 꺼진 방, 03:00 <span class="album-n">4</span></button>
         <button type="button" class="album-chip" data-album="autotune" aria-pressed="false">슬리퍼 신고 나감 <span class="album-n">2</span></button>
         <button type="button" class="album-chip" data-album="night" aria-pressed="false">사과가 떨어지던 길 <span class="album-n">4</span></button>
+        <button type="button" class="album-chip" data-album="rewind" aria-pressed="false">되감기, 두 번째 계절 <span class="album-n">10</span></button>
       </div>
       <ol class="tracks" id="tracks"></ol>
     </section>
@@ -1287,12 +1288,323 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     ] }
   ];
 
+  var REWIND_01_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "눈을 떴는데 천장이 너무 낯설어",
+      "손 뻗으면 닿던 벽지가 여기 있어",
+      "책상 위 달력을 몇 번이나 확인했어",
+      "지나간 날짜가 오늘이라니 말이 돼?"
+    ] },
+    { sec: "Chorus", lines: [
+      "나만 미래에서 혼자 떨어진 것 같아",
+      "다들 웃고 있는데 숨이 막혀 와",
+      "이게 꿈이면 제발 빨리 깨고 싶어",
+      "익숙한 어제가 왜 이렇게 무섭지"
+    ] },
+    { sec: "Verse 2", lines: [
+      "주머니 속 핸드폰은 너무 낡았고",
+      "저장된 번호들도 조금씩 달라",
+      "거울 앞에 서서 멍하니 눈을 비벼",
+      "분명 내 방인데 나만 이방인 같아"
+    ] },
+    { sec: "Chorus", lines: [
+      "나만 미래에서 혼자 떨어진 것 같아",
+      "다들 웃고 있는데 숨이 막혀 와",
+      "이게 꿈이면 제발 빨리 깨고 싶어",
+      "익숙한 어제가 왜 이렇게 무섭지"
+    ] },
+    { sec: "Outro", lines: [
+      "달력 한 장을 천천히 접어 두며",
+      "조용히 창밖만 바라봤어"
+    ] }
+  ];
+
+  var REWIND_02_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "복도에서 누군가 내 이름을 불렀어",
+      "돌아보는데 한 박자 늦어 버렸어",
+      "교복 소매가 어색하게 팔을 덮고",
+      "웃는 친구들 얼굴이 자꾸 겹쳐 보여"
+    ] },
+    { sec: "Chorus", lines: [
+      "내 이름인데 왜 이렇게 낯설어",
+      "내가 알던 나는 어디로 간 걸까",
+      "어떻게 말하고 어떻게 걸어야 해",
+      "모르는 사람 흉내만 내는 것 같아"
+    ] },
+    { sec: "Verse 2", lines: [
+      "점심시간 종소리가 유난히 크게 울려",
+      "다들 떠드는 틈에서 나만 조용해",
+      "익숙했던 농담에도 억지로 웃다가",
+      "화장실 거울 앞에서 한참 숨을 골랐어"
+    ] },
+    { sec: "Chorus", lines: [
+      "내 이름인데 왜 이렇게 낯설어",
+      "내가 알던 나는 어디로 간 걸까",
+      "어떻게 말하고 어떻게 걸어야 해",
+      "모르는 사람 흉내만 내는 것 같아"
+    ] },
+    { sec: "Outro", lines: [
+      "명찰 위에 적힌 세 글자를 만지다가",
+      "작게 한숨을 내쉬었어"
+    ] }
+  ];
+
+  var REWIND_03_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "알고 있는 척하다가 또 틀려 버렸어",
+      "하지 말았어야 할 말이 입 밖으로 샜어",
+      "굳어진 표정을 보면서도 멈추지 못해",
+      "어색한 정적만 둘 사이에 남아 버렸어"
+    ] },
+    { sec: "Chorus", lines: [
+      "두 번째 기회면 잘할 줄 알았는데",
+      "여전히 서툴고 바보 같기만 해",
+      "이럴 거면 왜 날 여기로 보낸 거야",
+      "오늘 밤도 혼자 이불 속에서 후회해"
+    ] },
+    { sec: "Verse 2", lines: [
+      "집으로 가는 골목길이 왜 이렇게 길지",
+      "가로등 밑에서 괜히 발끝만 차고",
+      "미안하단 문자는 썼다 지웠다만 해",
+      "보내지도 못한 채 화면만 어두워져"
+    ] },
+    { sec: "Chorus", lines: [
+      "두 번째 기회면 잘할 줄 알았는데",
+      "여전히 서툴고 바보 같기만 해",
+      "이럴 거면 왜 날 여기로 보낸 거야",
+      "오늘 밤도 혼자 이불 속에서 후회해"
+    ] },
+    { sec: "Outro", lines: [
+      "내일은 조금 다를 수 있을까",
+      "떨리는 손으로 불을 껐어"
+    ] }
+  ];
+
+  var REWIND_04_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "어제까진 고개만 푹 숙이고 걸었는데",
+      "오늘은 거울 보며 입꼬리 좀 올려 봤어",
+      "교실 문 앞에서 잠깐 숨 한 번 쉬고",
+      "아무렇지 않은 척 조심스레 손을 들어"
+    ] },
+    { sec: "Chorus", lines: [
+      "이번엔 내가 먼저 인사해 볼래",
+      "서툴고 어색해도 도망치지 않을래",
+      "달라진 건 아직 아주 작은 것뿐이지만",
+      "왠지 오늘 하루는 조금 괜찮을 것 같아"
+    ] },
+    { sec: "Verse 2", lines: [
+      "짝꿍이 건넨 사탕 하나에 마음이 풀려",
+      "별일 아닌 농담에도 진심으로 웃어 버렸어",
+      "예전엔 몰랐던 교실 창가의 햇살이",
+      "오늘은 유난히 따뜻하게 번져 와"
+    ] },
+    { sec: "Chorus", lines: [
+      "이번엔 내가 먼저 인사해 볼래",
+      "서툴고 어색해도 도망치지 않을래",
+      "달라진 건 아직 아주 작은 것뿐이지만",
+      "왠지 오늘 하루는 조금 괜찮을 것 같아"
+    ] },
+    { sec: "Outro", lines: [
+      "작게 건넨 안녕 한마디가",
+      "이렇게 반가울 줄은 몰랐어"
+    ] }
+  ];
+
+  var REWIND_05_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "책상 위에 시험지가 딱 놓였는데",
+      "잠깐만 이거 어디서 많이 본 문제야",
+      "맨 뒤 서술형 괄호 안 숫자까지",
+      "머릿속에 번쩍 하고 떠올라 버렸어"
+    ] },
+    { sec: "Chorus", lines: [
+      "회귀하면 이런 꿀잼이 있었구나",
+      "기억나는 시험 문제 다 맞춰 버려",
+      "선생님 표정이 살짝 놀란 것 같아",
+      "나도 괜히 모른 척 턱만 긁적여"
+    ] },
+    { sec: "Verse 2", lines: [
+      "친구들이 물어보네 오늘 무슨 날이냐고",
+      "찍은 건데 다 맞았다고 능청 떨어 봐",
+      "사실 조금 치사한 것 같긴 해도",
+      "인생 2회차 특권쯤은 써도 되잖아"
+    ] },
+    { sec: "Chorus", lines: [
+      "회귀하면 이런 꿀잼이 있었구나",
+      "기억나는 시험 문제 다 맞춰 버려",
+      "선생님 표정이 살짝 놀란 것 같아",
+      "나도 괜히 모른 척 턱만 긁적여"
+    ] },
+    { sec: "Outro", lines: [
+      "다음엔 공부도 진짜 해 보려고",
+      "일단 오늘은 이 점수에 웃어 볼래"
+    ] }
+  ];
+
+  var REWIND_06_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "일기예보 보기도 전에 이미 알고 있었어",
+      "오후 세 시쯤 소나기가 쏟아질 걸",
+      "현관 앞에서 괜히 피식 웃음 짓다가",
+      "가방 속에 우산 하나 더 쑤셔 넣었어"
+    ] },
+    { sec: "Chorus", lines: [
+      "우산 두 개 챙긴 아침이 이렇게 설렐 줄이야",
+      "젖은 어깨로 돌아가던 어제와는 달라",
+      "빗방울이 떨어지면 자연스럽게 건네줄게",
+      "이번엔 나랑 같이 웃으며 걸어 가자"
+    ] },
+    { sec: "Verse 2", lines: [
+      "점심 지나 먹구름이 천천히 몰려와",
+      "다들 창밖 보며 아 망했다 외치는데",
+      "나만 혼자 조용히 지퍼를 열면서",
+      "속으로 카운트다운을 세어 보고 있어"
+    ] },
+    { sec: "Chorus", lines: [
+      "우산 두 개 챙긴 아침이 이렇게 설렐 줄이야",
+      "젖은 어깨로 돌아가던 어제와는 달라",
+      "빗방울이 떨어지면 자연스럽게 건네줄게",
+      "이번엔 나랑 같이 웃으며 걸어 가자"
+    ] },
+    { sec: "Outro", lines: [
+      "투명한 우산 아래 나란히 선 오늘",
+      "비를 기다리는 게 처음 좋아졌어"
+    ] }
+  ];
+
+  var REWIND_07_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "몇 주 전만 해도 이 길이 무서웠는데",
+      "이젠 모퉁이 돌면 반가운 간판이 보여",
+      "예전엔 그냥 스쳐 지나갔던 순간들이",
+      "지금은 하나하나 선명하게 남아 있어"
+    ] },
+    { sec: "Chorus", lines: [
+      "조금 다른 오늘을 살고 있는 게 좋아",
+      "후회하던 어제가 나를 여기까지 데려왔어",
+      "완벽하진 않아도 계속 앞으로 가 볼래",
+      "이제는 두 번째 계절도 내 편인 것 같아"
+    ] },
+    { sec: "Verse 2", lines: [
+      "실수하면 어때 다시 웃으면 되지",
+      "미리 알고 있어서가 아니라 내 맘대로 해",
+      "낯설기만 했던 교실과 이름들이",
+      "어느새 제일 소중한 이야기가 됐어"
+    ] },
+    { sec: "Chorus", lines: [
+      "조금 다른 오늘을 살고 있는 게 좋아",
+      "후회하던 어제가 나를 여기까지 데려왔어",
+      "완벽하진 않아도 계속 앞으로 가 볼래",
+      "이제는 두 번째 계절도 내 편인 것 같아"
+    ] },
+    { sec: "Outro", lines: [
+      "바람이 불어와도 이젠 피하지 않아",
+      "신발 끈 꽉 묶고 달려 나갈 거야"
+    ] }
+  ];
+
+  var REWIND_08_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "어제까진 조심스럽게 걷기만 했는데",
+      "이젠 신호 바뀌자마자 시원하게 뛰어 봐",
+      "낯설기만 했던 시간의 퍼즐 조각들이",
+      "내 손 안에서 딱 맞게 돌아가고 있어"
+    ] },
+    { sec: "Chorus", lines: [
+      "두 번째 인생, 이번엔 제대로 즐겨 보자",
+      "아깝게 흘려보낼 하루 따윈 없잖아",
+      "눈치 볼 것도 후회할 것도 없이",
+      "지금 이 순간을 크게 외쳐 버려"
+    ] },
+    { sec: "Verse 2", lines: [
+      "실수하면 그게 또 웃긴 에피소드지",
+      "완벽한 각본보다 오늘이 훨씬 더 재밌어",
+      "친구들 어깨에 팔을 툭 걸치고서",
+      "하늘 위로 손을 번쩍 들어 올려 봐"
+    ] },
+    { sec: "Chorus", lines: [
+      "두 번째 인생, 이번엔 제대로 즐겨 보자",
+      "아깝게 흘려보낼 하루 따윈 없잖아",
+      "눈치 볼 것도 후회할 것도 없이",
+      "지금 이 순간을 크게 외쳐 버려"
+    ] },
+    { sec: "Outro", lines: [
+      "리플레이 버튼은 이제 필요 없어",
+      "지금부터가 진짜 내 무대니까"
+    ] }
+  ];
+
+  var REWIND_09_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "저녁노을 아래 운동장을 가로질러",
+      "숨이 차도록 웃으면서 달려 왔어",
+      "전엔 혼자서만 버티던 계절이었는데",
+      "이제는 네가 있어서 전혀 두렵지 않아"
+    ] },
+    { sec: "Chorus", lines: [
+      "어제와 다른 우리가 여기 서 있어",
+      "바뀐 건 시간만이 아니었나 봐",
+      "서로 손을 잡고 같이 부르는 이 노래가",
+      "오늘 밤 하늘 끝까지 닿았으면 해"
+    ] },
+    { sec: "Verse 2", lines: [
+      "기억 속에만 있던 이 반짝이는 순간을",
+      "이번엔 두 눈 똑바로 뜨고 지켜 낼 거야",
+      "어떤 내일이 찾아와도 괜찮을 것 같아",
+      "우리에겐 잊지 못할 오늘이 있잖아"
+    ] },
+    { sec: "Chorus", lines: [
+      "어제와 다른 우리가 여기 서 있어",
+      "바뀐 건 시간만이 아니었나 봐",
+      "서로 손을 잡고 같이 부르는 이 노래가",
+      "오늘 밤 하늘 끝까지 닿았으면 해"
+    ] },
+    { sec: "Outro", lines: [
+      "소리쳐 불러 보는 우리의 이름들",
+      "이 계절은 절대 끝나지 않을 거야"
+    ] }
+  ];
+
+  var REWIND_10_LYRICS = [
+    { sec: "Verse 1", lines: [
+      "되감기 버튼을 이제는 조용히 놔 줘",
+      "어제에 머물지 않아도 난 이미 괜찮아",
+      "서툴렀던 첫날의 나에게 말해 줄래",
+      "네가 울었던 밤이 전부 선물이 됐다고"
+    ] },
+    { sec: "Chorus", lines: [
+      "이제는 내일로 달려, Fast Forward!",
+      "두 번째 계절을 지나 진짜 시작이야",
+      "바람을 가르고 힘차게 뛰어올라",
+      "빛나는 다음 페이지를 내가 써 갈게"
+    ] },
+    { sec: "Verse 2", lines: [
+      "달력을 찢지 않아도 시간이 흘러도",
+      "웃으며 인사할 수 있을 것만 같아",
+      "고마워 낯설었던 그때의 모든 순간",
+      "덕분에 오늘의 나는 여기까지 왔어"
+    ] },
+    { sec: "Chorus", lines: [
+      "이제는 내일로 달려, Fast Forward!",
+      "두 번째 계절을 지나 진짜 시작이야",
+      "바람을 가르고 힘차게 뛰어올라",
+      "빛나는 다음 페이지를 내가 써 갈게"
+    ] },
+    { sec: "Outro", lines: [
+      "안녕 어제야, 반가워 내일아!",
+      "끝나지 않을 노래를 크게 틀어 줘"
+    ] }
+  ];
+
   /* ---------- 앨범 ---------- */
   var ALBUMS = [
     { key: 'all', label: '전체' },
     { key: 'emo', label: '불 꺼진 방, 03:00' },
     { key: 'autotune', label: '슬리퍼 신고 나감' },
-    { key: 'night', label: '사과가 떨어지던 길' }
+    { key: 'night', label: '사과가 떨어지던 길' },
+    { key: 'rewind', label: '되감기, 두 번째 계절' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -1397,6 +1709,106 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       art: './assets/art-10.png',
       durText: '2:22', durFallback: 142.872, label: '#FFD078',
       lyrCount: 18, lyrics: TOMORROW_LYRICS
+    },
+    {
+      id: 'rewind_01', num: '11', album: 'rewind',
+      title: '낯선 천장, 익숙한 달력', short: '낯선 천장, 익숙한 달력',
+      mood: '피아노 발라드',
+      desc: '1막 · 낯선 어제 — 지나간 날짜로 돌아온 첫날의 먹먹한 혼란.',
+      src: './assets/rewind-01-calendar.mp3',
+      art: './assets/art-11.png',
+      durText: '2:34', durFallback: 154.848, label: '#7C8CB8',
+      lyrCount: 18, lyrics: REWIND_01_LYRICS
+    },
+    {
+      id: 'rewind_02', num: '12', album: 'rewind',
+      title: '내 이름인데 낯설어', short: '내 이름인데 낯설어',
+      mood: '슬로우 로파이',
+      desc: '1막 · 낯선 어제 — 교복과 거울 속 얼굴이 낯선 이방인의 하루.',
+      src: './assets/rewind-02-stranger-name.mp3',
+      art: './assets/art-12.png',
+      durText: '2:33', durFallback: 153.744, label: '#98A4BC',
+      lyrCount: 18, lyrics: REWIND_02_LYRICS
+    },
+    {
+      id: 'rewind_03', num: '13', album: 'rewind',
+      title: '말 실수한 그날 밤', short: '말 실수한 그날 밤',
+      mood: '어쿠스틱 이모',
+      desc: '1막 · 낯선 어제 — 두 번째 기회에도 또 서툴게 엇갈린 밤.',
+      src: './assets/rewind-03-wrong-words.mp3',
+      art: './assets/art-13.png',
+      durText: '2:30', durFallback: 150.024, label: '#A6AEC4',
+      lyrCount: 18, lyrics: REWIND_03_LYRICS
+    },
+    {
+      id: 'rewind_04', num: '14', album: 'rewind',
+      title: '이번엔 먼저 인사해', short: '이번엔 먼저 인사해',
+      mood: '인디 미디엄 팝',
+      desc: '2막 · 서툰 적응 — 도망치지 않고 조심스레 먼저 건넨 안녕.',
+      src: './assets/rewind-04-first-hello.mp3',
+      art: './assets/art-14.png',
+      durText: '2:30', durFallback: 150.168, label: '#F2B366',
+      lyrCount: 18, lyrics: REWIND_04_LYRICS
+    },
+    {
+      id: 'rewind_05', num: '15', album: 'rewind',
+      title: '기억나는 시험 문제', short: '기억나는 시험 문제',
+      mood: '오토튠 트랩 팝',
+      desc: '2막 · 서툰 적응 — 인생 2회차 특권으로 웃음 터지는 반전 트랙.',
+      src: './assets/rewind-05-exam-memory.mp3',
+      art: './assets/art-15.png',
+      durText: '2:20', durFallback: 140.04, label: '#FFC46C',
+      lyrCount: 18, lyrics: REWIND_05_LYRICS
+    },
+    {
+      id: 'rewind_06', num: '16', album: 'rewind',
+      title: '우산 두 개 챙긴 아침', short: '우산 두 개 챙긴 아침',
+      mood: '청춘 기타 팝',
+      desc: '2막 · 서툰 적응 — 소나기 올 걸 미리 알고 하나 더 챙긴 설렘.',
+      src: './assets/rewind-06-two-umbrellas.mp3',
+      art: './assets/art-16.png',
+      durText: '2:30', durFallback: 150.048, label: '#8EC9E8',
+      lyrCount: 18, lyrics: REWIND_06_LYRICS
+    },
+    {
+      id: 'rewind_07', num: '17', album: 'rewind',
+      title: '조금 다른 오늘', short: '조금 다른 오늘',
+      mood: '청춘 팝록 밴드',
+      desc: '2막 · 서툰 적응 — 어색함을 깨고 드디어 내 편이 된 두 번째 계절.',
+      src: './assets/rewind-07-different-today.mp3',
+      art: './assets/art-17.png',
+      durText: '2:30', durFallback: 150.024, label: '#F6A45C',
+      lyrCount: 18, lyrics: REWIND_07_LYRICS
+    },
+    {
+      id: 'rewind_08', num: '18', album: 'rewind',
+      title: '두 번째 인생, 즐겨 보자', short: '두 번째 인생, 즐겨 보자',
+      mood: '업비트 신스·팝록',
+      desc: '3막 · 내 시간 — 리플레이 없이 지금을 제대로 즐기는 질주.',
+      src: './assets/rewind-08-second-life.mp3',
+      art: './assets/art-18.png',
+      durText: '2:30', durFallback: 150.096, label: '#FF8A5C',
+      lyrCount: 18, lyrics: REWIND_08_LYRICS
+    },
+    {
+      id: 'rewind_09', num: '19', album: 'rewind',
+      title: '어제와 다른 우리', short: '어제와 다른 우리',
+      mood: '떼창 청춘 록',
+      desc: '3막 · 내 시간 — 서로 손잡고 하늘 끝까지 외치는 여름밤.',
+      src: './assets/rewind-09-different-us.mp3',
+      art: './assets/art-19.png',
+      durText: '2:30', durFallback: 150.336, label: '#FFB454',
+      lyrCount: 18, lyrics: REWIND_09_LYRICS
+    },
+    {
+      id: 'rewind_10', num: '20', album: 'rewind',
+      title: '내일로 달려 (Fast Forward)', short: '내일로 달려',
+      mood: '피날레 록 앤섬',
+      desc: '3막 · 내 시간 — 어제를 놓아주고 내일로 뛰는 벅찬 엔딩.',
+      src: './assets/rewind-10-fast-forward.mp3',
+      art: './assets/art-20.png',
+      durText: '2:43', durFallback: 163.584, label: '#FFD078',
+      lyrCount: 18, lyrics: REWIND_10_LYRICS
     }
   ];
 
