@@ -1,0 +1,97 @@
+/* 우리 노래 플레이어 — 가벼운 오프라인 캐시 Service Worker
+ *
+ * - 앱 셸(html, manifest, 아이콘, 커버 아트)만 미리 캐시한다.
+ * - MP3(약 17MB, Range 요청이 오고 가는 대용량 파일)는 Service Worker가 가로채지 않고
+ *   브라우저 기본 처리에 그대로 맡긴다. (오프라인에서도 앱 화면은 열린다)
+ * - 페이지 이동은 network-first(온라인이면 최신, 오프라인이면 캐시된 셸).
+ * - 정적 자산은 cache-first + 백그라운드 갱신.
+ */
+var CACHE_NAME = 'wnp-shell-v1';
+var SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './assets/art-01.png',
+  './assets/art-02.png',
+  './assets/art-03.png',
+  './assets/art-04.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(SHELL);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (key) {
+        if (key !== CACHE_NAME) return caches.delete(key);
+        return null;
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;
+
+  // 오디오/대용량 미디어는 그대로 통과 (Range 요청·부분 다운로드 안전)
+  var isAudio = /\.mp3$/i.test(url.pathname) ||
+    req.destination === 'audio' ||
+    req.headers.has('range');
+  if (isAudio) return;
+
+  // 페이지 이동: network-first, 오프라인이면 캐시된 셸
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put('./index.html', copy);
+          });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (cached) {
+          if (cached) return cached;
+          return caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
+  // 정적 자산: cache-first + 백그라운드 갱신
+  event.respondWith(
+    caches.match(req).then(function (cached) {
+      var network = fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(req, copy);
+          });
+        }
+        return res;
+      }).catch(function () {
+        return cached;
+      });
+      return cached || network;
+    })
+  );
+});
