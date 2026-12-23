@@ -6,7 +6,7 @@
  * - 페이지 이동은 network-first(온라인이면 최신, 오프라인이면 캐시된 셸).
  * - 정적 자산은 cache-first + 백그라운드 갱신.
  */
-var CACHE_NAME = 'wnp-shell-v11';
+var CACHE_NAME = 'wnp-shell-v12';
 var SHELL = [
   './',
   './index.html',
@@ -42,7 +42,9 @@ var SHELL = [
   './assets/album-subway.png',
   './assets/album-rebel.png',
   './assets/album-mars.png',
-  './assets/album-minkyong.png'
+  './assets/album-minkyong.png',
+  './assets/album-transfer.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', function (event) {
@@ -86,7 +88,8 @@ self.addEventListener('fetch', function (event) {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') {
+        // 곡 공유용 OG 스텁(t/<id>/)은 앱 셸 캐시를 덮어쓰지 않는다
+        if (res && res.ok && res.type === 'basic' && !/\/t\/[^\/]+\/?$/.test(url.pathname)) {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) {
             cache.put('./index.html', copy);

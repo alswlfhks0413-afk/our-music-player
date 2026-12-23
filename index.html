@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0D0B09">
-<meta name="description" content="민지환의 우리 노래 여든 곡을 화면이 꺼지거나 다른 앱을 써도 이어 들을 수 있는 웹 플레이어">
+<meta name="description" content="화면 꺼도 이어지는 우리만의 플레이리스트">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리 노래">
+<meta property="og:title" content="우리 노래">
+<meta property="og:description" content="화면 꺼도 이어지는 우리만의 플레이리스트">
+<meta property="og:url" content="https://alswlfhks0413-afk.github.io/our-music-player/">
+<meta property="og:image" content="https://alswlfhks0413-afk.github.io/our-music-player/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="우리 노래">
+<meta name="twitter:description" content="화면 꺼도 이어지는 우리만의 플레이리스트">
+<meta name="twitter:image" content="https://alswlfhks0413-afk.github.io/our-music-player/assets/icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="우리 노래">
-<title>우리 노래 플레이어</title>
+<title>우리 노래</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -121,8 +131,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 }
 
 /* ---------- Header ---------- */
-.top { margin-bottom: 14px; }
-.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 14px; }
+.brand { flex: 1 1 230px; display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-icon {
   flex: none;
   width: 42px;
@@ -531,6 +541,33 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 #btnPlay.is-playing .ic-play { display: none; }
 #btnPlay.is-playing .ic-pause { display: block; }
 
+.sh-now {
+  grid-column: 5;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: none;
+  color: #4ADE80;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: transform .1s, background .15s;
+}
+.sh-now:active { transform: scale(.94); }
+.sh-now .ic { width: 21px; height: 21px; }
+@media (hover: hover) {
+  .sh-now:hover { background: rgba(74, 222, 128, .10); }
+}
+
 .rep {
   grid-column: 1;
   justify-self: start;
@@ -832,6 +869,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 1fr 1fr;
 }
+.ac-mosaic-11 {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+.ac-mosaic-11 img:last-of-type { grid-column: span 2; }
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -859,12 +901,14 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   to { opacity: 1; transform: none; }
 }
 .tracks { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.track { min-width: 0; }
+.track { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .t-main {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
   min-height: 64px;
   padding: 7px 9px;
   border-radius: 14px;
@@ -913,6 +957,23 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 }
 .t-side { flex: none; display: flex; align-items: center; gap: 7px; color: var(--muted); }
 .t-dur { font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.t-share {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--faint);
+  transition: color .15s, background .15s, transform .1s;
+}
+.t-share .ic { width: 19px; height: 19px; }
+.t-share:active { transform: scale(.92); background: rgba(74, 222, 128, .12); color: #4ADE80; }
+@media (hover: hover) {
+  .t-share:hover { color: #4ADE80; background: rgba(74, 222, 128, .10); }
+}
 .t-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
 .track.is-current .t-eq { display: flex; }
 .t-eq i {
@@ -938,6 +999,192 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   font-size: 12px;
   line-height: 1.6;
 }
+
+/* ---------- 곡 추가 요청 ---------- */
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.req-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, .48);
+  background: rgba(74, 222, 128, .10);
+  color: #86EFAC;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: transform .1s, background .15s, border-color .15s;
+}
+.req-btn .req-plus { font-size: 16px; line-height: 1; color: #4ADE80; font-weight: 900; transform: translateY(-1px); }
+.req-btn:active { transform: scale(.96); }
+@media (hover: hover) {
+  .req-btn:hover { background: rgba(74, 222, 128, .18); border-color: rgba(74, 222, 128, .72); }
+}
+.site-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 179, 102, .48);
+  background: rgba(242, 179, 102, .10);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: transform .1s, background .15s, border-color .15s;
+}
+.site-btn .ic { width: 16px; height: 16px; }
+.site-btn:active { transform: scale(.96); }
+@media (hover: hover) {
+  .site-btn:hover { background: rgba(242, 179, 102, .18); border-color: rgba(242, 179, 102, .72); }
+}
+.req-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(5, 4, 3, .74);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.req-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 16px 16px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #221C17, #17130F);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .62), 0 0 0 1px rgba(74, 222, 128, .10);
+  color: var(--text);
+  text-align: left;
+}
+.req-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.req-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.req-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 10px rgba(74, 222, 128, .8); flex: none; }
+.req-x {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+.req-x:active { background: rgba(255, 255, 255, .06); }
+.req-help {
+  margin: 6px 0 12px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(74, 222, 128, .26);
+  background: rgba(74, 222, 128, .08);
+  color: #CFE9D2;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.req-field { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; min-width: 0; }
+.req-field label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.req-field label em { font-style: normal; color: #4ADE80; margin-left: 3px; font-weight: 800; }
+.req-field label span { font-weight: 600; color: var(--faint); }
+.req-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(13, 11, 9, .62);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+select.req-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.req-input::placeholder { color: var(--faint); opacity: .85; }
+.req-input:focus-visible, .req-input:focus { outline: 2px solid #4ADE80; outline-offset: 1px; border-color: rgba(74, 222, 128, .6); }
+.req-input[aria-invalid="true"] { border-color: var(--danger); outline-color: var(--danger); }
+textarea.req-input { resize: vertical; min-height: 64px; }
+textarea.req-lyrics { min-height: 104px; }
+.req-sub { margin-top: 2px; }
+.req-err { margin: 0; color: var(--danger); font-size: 12px; font-weight: 700; }
+.req-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.req-copy {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  transition: transform .1s;
+}
+.req-copy:active { transform: scale(.98); }
+.req-close {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+}
+.req-close:active { background: rgba(255, 255, 255, .05); }
+.req-note {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.req-note.is-ok { border: 1px solid rgba(74, 222, 128, .42); background: rgba(74, 222, 128, .12); color: #B9F5CB; }
+.req-note.is-fail { border: 1px solid rgba(255, 158, 147, .42); background: rgba(255, 158, 147, .10); color: var(--danger); }
+.req-preview { margin-top: 8px; min-height: 120px; font-size: 13px; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -1020,12 +1267,16 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">민지환 · 우리 노래 여든 곡</p>
+        <p class="brand-sub">민지환 · 우리 노래 여든다섯 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5h2v8.1l3-3 1.4 1.4L12 15.4 6.6 10l1.4-1.4 3 3V3.5zM4.5 18h15v2h-15z"/></svg>
       </button>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="req-btn" id="reqOpen" aria-haspopup="dialog" aria-controls="reqModal"><span class="req-plus" aria-hidden="true">+</span> 곡 추가 요청</button>
+      <button type="button" class="site-btn" id="siteShare" aria-label="우리 노래 사이트 공유"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg><span>사이트 공유</span></button>
     </div>
   </header>
 
@@ -1066,7 +1317,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 80</span>
+          <span class="now-idx" id="nowIdx">01 / 85</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1102,6 +1353,10 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
           <button type="button" class="tbtn" id="btnNext" aria-label="다음 곡">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16.6" y="5.5" width="2.4" height="13" rx="1"/><path d="M5 5.6v12.8L15.4 12 5 5.6z"/></svg>
           </button>
+          <button type="button" class="sh-now" id="btnShareNow" aria-label="지금 듣는 곡 공유 링크">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            <span>공유</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1120,11 +1375,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">80곡</span>
+        <span class="panel-sub">85곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-5" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-11" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1135,7 +1390,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
             <img src="./assets/album-rebel.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-mars.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-minkyong.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">80곡</span>
+            <img src="./assets/album-transfer.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">85곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1213,6 +1469,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
           </span>
           <span class="ac-meta"><span class="ac-title">새벽 귀갓길 플레이리스트</span></span>
         </button>
+        <button type="button" class="album-chip" data-album="transfer" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-transfer.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">5곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">환승 구간, 그루브</span></span>
+        </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
       <ol class="tracks" id="tracks"></ol>
@@ -1225,6 +1488,44 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
 <audio id="audio" preload="auto" playsinline></audio>
 <audio id="audioB" preload="auto" playsinline></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="req-modal" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqHead" hidden>
+  <div class="req-card" role="document">
+    <div class="req-head">
+      <h2 id="reqHead"><span class="req-dot" aria-hidden="true"></span>곡 추가 요청</h2>
+      <button type="button" class="req-x" id="reqX" aria-label="닫기">✕</button>
+    </div>
+    <p class="req-help">여기 적고 복사해서 MP3 파일이랑 같이 피클 채팅에 보내면 레오가 바로 웹 플레이어에 올려 줘!</p>
+    <div class="req-field">
+      <label for="reqTitleInput">곡 제목 <em>필수</em></label>
+      <input type="text" id="reqTitleInput" class="req-input" maxlength="80" autocomplete="off" placeholder="예: 환승 구간 그루브">
+      <p class="req-err" id="reqTitleErr" hidden>곡 제목을 적어 줘!</p>
+    </div>
+    <div class="req-field">
+      <label for="reqArtistInput">아티스트 <span>(선택)</span></label>
+      <input type="text" id="reqArtistInput" class="req-input" maxlength="40" autocomplete="off" placeholder="아티스트명 (예: 닉네임)">
+    </div>
+    <div class="req-field">
+      <label for="reqAlbumSelect">앨범</label>
+      <select id="reqAlbumSelect" class="req-input"></select>
+      <input type="text" id="reqAlbumNew" class="req-input req-sub" maxlength="60" autocomplete="off" placeholder="새 앨범 이름을 적어 줘" hidden>
+    </div>
+    <div class="req-field">
+      <label for="reqMemoInput">분위기 · 요청 메모 <span>(선택)</span></label>
+      <textarea id="reqMemoInput" class="req-input" rows="2" maxlength="300" placeholder="예: 새벽 감성 로파이 재즈 랩, 남자 랩 보컬, 1분 50초"></textarea>
+    </div>
+    <div class="req-field">
+      <label for="reqLyricsInput">가사 <span>(선택)</span></label>
+      <textarea id="reqLyricsInput" class="req-input req-lyrics" rows="5" maxlength="4000" placeholder="가사가 있으면 여기에 적어 줘 (없으면 비워 둬도 돼)"></textarea>
+    </div>
+    <div class="req-actions">
+      <button type="button" class="req-copy" id="reqCopy">요청 내용 복사하기</button>
+      <button type="button" class="req-close" id="reqClose">닫기</button>
+    </div>
+    <p class="req-note" id="reqNote" role="status" aria-live="polite" hidden></p>
+    <textarea id="reqPreview" class="req-input req-preview" readonly hidden aria-label="복사할 요청 내용"></textarea>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -3407,6 +3708,111 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     ] }
   ];
 
+  var TRANSFER_01_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 두 시 버스 창가에 이마를 대",
+      "빗물 맺힌 유리 위로 불빛이 번져",
+      "간판 하나둘 꺼져 가는 거리 위로",
+      "내 이어폰 속 로즈가 천천히 퍼져",
+      "환승 구간 정류장에 불이 켜지면",
+      "기사님 라디오 소리에 고개를 끄덕여",
+      "환승 구간, 밤의 버스는 천천히",
+      "헤드라이트 두 줄기로 길을 데워",
+      "내릴 곳을 아직 몰라도 괜찮아",
+      "이 리듬을 타고 있으면 어디든 닿아",
+      "뒤편 좌석에 기대어 숨을 고르면",
+      "도시 전체가 느린 필름처럼 흐르네",
+      "정류장 번호 하나씩 지나갈 때마다",
+      "오늘의 고민도 조금씩 내려놓아",
+      "다음 버스가 오면 또 갈아타야지",
+      "새벽의 환승 구간, 이 밤은 아직 길어"
+    ] }
+  ];
+
+  var TRANSFER_02_LYRICS = [
+    { sec: "가사", lines: [
+      "을지로 네온이 젖은 골목을 밝혀",
+      "인쇄소 셔터는 벌써 내려져 있고",
+      "철제 계단 위로 바람이 스쳐 가면",
+      "낡은 간판들이 조용히 노래해",
+      "오래된 난로처럼 따뜻한 불빛 아래",
+      "내 그림자가 길게 늘어져 춤을 춰",
+      "네온 골목, 초록 불빛 따라 걸어",
+      "밤의 을지로는 잠들지 않는 무대",
+      "형형색색 간판이 박자를 맞추면",
+      "내 발걸음도 저절로 그루브를 타",
+      "골목 끝자락에 커피 자판기 하나",
+      "동전을 넣으면 김이 피어오르네",
+      "한 모금 마시고 어깨를 흔들면",
+      "낡은 벽돌 사이로 재즈가 흘러와",
+      "집으로 가는 길이 아쉬워지는 밤",
+      "을지로 네온 아래 오늘도 한 소절"
+    ] }
+  ];
+
+  var TRANSFER_03_LYRICS = [
+    { sec: "가사", lines: [
+      "잠실 호수 위로 타워 불빛이 번져",
+      "물결 하나하나 금빛으로 반짝여",
+      "산책로 벤치엔 아무도 없어서",
+      "내 발걸음 소리마저 리듬이 돼",
+      "바람이 코끝을 살짝 스치고 가면",
+      "도시의 소음도 멀리서 숨 쉬네",
+      "잠실의 밤, 타워가 호수에 잠겨",
+      "반짝이는 물결 따라 걸어가",
+      "느긋하게 박자를 타는 이 길 위에",
+      "내 랩은 조용히 밤하늘을 밝혀",
+      "이어폰 속 베이스가 가슴을 울려",
+      "한 걸음 내디딜 때마다 그루브가 돼",
+      "멀리 빌딩 숲엔 불이 하나둘 켜져",
+      "내 그림자는 호수 위로 길게 늘어",
+      "집에 가기 아쉬운 이 밤을 접어 두고",
+      "잠실의 야경을 이 랩에 담아 둬"
+    ] }
+  ];
+
+  var TRANSFER_04_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 다섯 시, 노량진 역 앞에 서서",
+      "편의점 종이컵에 김이 뿌옇게 서려",
+      "첫차 시간표를 손가락으로 짚어",
+      "아직 어두운 하늘에 별 하나 남아",
+      "트랙 위로 바람이 차갑게 불어와도",
+      "종이컵 온기가 손끝을 데워 줘",
+      "첫차 오기 전에 한 소절만 더",
+      "노량진 밤을 랩으로 데워 둬",
+      "해가 뜨면 또 다른 하루가 와도",
+      "지금 이 박자는 나를 일으켜",
+      "개찰구 불이 하나둘 켜지기 시작해",
+      "지쳐 보였던 얼굴들도 조금씩 웃어",
+      "계단 위로 새벽 공기가 밀려오면",
+      "나는 어깨를 흔들며 박자를 세",
+      "첫차가 들어오는 소리가 들릴 때",
+      "노량진의 아침을 랩으로 열어 둬"
+    ] }
+  ];
+
+  var TRANSFER_05_LYRICS = [
+    { sec: "가사", lines: [
+      "여의도 공원 밤길을 발로 굴려",
+      "이어폰 볼륨을 조금 더 올려",
+      "바람이 귓가를 스쳐 지나가면",
+      "내 리듬도 점점 빨라져 가",
+      "환하게 켜진 빌딩 숲 옆으로",
+      "자전거 바퀴가 박자를 그려",
+      "여의도 밤바퀴, 신나게 돌려",
+      "공원의 불빛이 길을 밝혀 줘",
+      "이 밤이 끝나기 전에 한 바퀴 더",
+      "내 랩은 멈추지 않고 달려",
+      "다리 위에 올라 바람을 맞으면",
+      "한강의 불빛이 물결에 흔들려",
+      "숨이 차올라도 웃음이 터져",
+      "이 순간이 제일 좋아 지금 이대로",
+      "라스트 소절을 크게 외치면",
+      "여의도의 밤이 나와 함께 뛰어"
+    ] }
+  ];
+
   /* ---------- 앨범 ---------- */
   var ALBUMS = [
     { key: 'all', label: '전체', desc: '전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.' },
@@ -3419,7 +3825,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     { key: 'subway', label: '눈 오는 지하철 2호선', desc: '눈 내리는 서울 순환선을 따라 흐르는 로파이 칠 · 재즈 힙합 랩 10곡.' },
     { key: 'rebel', label: '시험 끝난 날의 반란', desc: '마지막 종소리 울리자마자 터지는 신나는 하이프 트랩 랩 10곡.' },
     { key: 'mars', label: '화성에서 보낸 믹스테이프', desc: '우주와 별빛 사이 808이 울리는 SF 신스 힙합 랩 10곡.' },
-    { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' }
+    { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' },
+    { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -4224,6 +4631,56 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       art: './assets/album-minkyong.png',
       durText: '2:28', durFallback: 148.296, label: '#E6B8C4',
       lyrCount: 35, lyrics: MINKYONG_10_LYRICS
+    },
+    {
+      id: 'transfer_01', num: '81', album: 'transfer',
+      title: '새벽 버스 환승 구간', short: '새벽 버스 환승 구간',
+      mood: '재즈·로파이 랩',
+      desc: '"새벽 두 시 버스 창가에 이마를 대" — 환승 구간, 그루브 수록곡.',
+      src: './assets/transfer-groove-01.mp3',
+      art: './assets/album-transfer.png',
+      durText: '1:45', durFallback: 105, label: '#4ADE80',
+      lyrCount: 16, lyrics: TRANSFER_01_LYRICS
+    },
+    {
+      id: 'transfer_02', num: '82', album: 'transfer',
+      title: '을지로 네온 골목', short: '을지로 네온 골목',
+      mood: '재즈·로파이 랩',
+      desc: '"을지로 네온이 젖은 골목을 밝혀" — 환승 구간, 그루브 수록곡.',
+      src: './assets/transfer-groove-02.mp3',
+      art: './assets/album-transfer.png',
+      durText: '1:49', durFallback: 109, label: '#4ADE80',
+      lyrCount: 16, lyrics: TRANSFER_02_LYRICS
+    },
+    {
+      id: 'transfer_03', num: '83', album: 'transfer',
+      title: '잠실 타워 야경 산책', short: '잠실 타워 야경 산책',
+      mood: '재즈·로파이 랩',
+      desc: '"잠실 호수 위로 타워 불빛이 번져" — 환승 구간, 그루브 수록곡.',
+      src: './assets/transfer-groove-03.mp3',
+      art: './assets/album-transfer.png',
+      durText: '1:45', durFallback: 105, label: '#4ADE80',
+      lyrCount: 16, lyrics: TRANSFER_03_LYRICS
+    },
+    {
+      id: 'transfer_04', num: '84', album: 'transfer',
+      title: '노량진 첫차 기다리며', short: '노량진 첫차 기다리며',
+      mood: '재즈·로파이 랩',
+      desc: '"새벽 다섯 시, 노량진 역 앞에 서서" — 환승 구간, 그루브 수록곡.',
+      src: './assets/transfer-groove-04.mp3',
+      art: './assets/album-transfer.png',
+      durText: '1:50', durFallback: 110, label: '#4ADE80',
+      lyrCount: 16, lyrics: TRANSFER_04_LYRICS
+    },
+    {
+      id: 'transfer_05', num: '85', album: 'transfer',
+      title: '여의도 공원 밤바퀴', short: '여의도 공원 밤바퀴',
+      mood: '재즈·로파이 랩',
+      desc: '"여의도 공원 밤길을 발로 굴려" — 환승 구간, 그루브 수록곡.',
+      src: './assets/transfer-groove-05.mp3',
+      art: './assets/album-transfer.png',
+      durText: '1:50', durFallback: 110, label: '#4ADE80',
+      lyrCount: 16, lyrics: TRANSFER_05_LYRICS
     }
   ];
 
@@ -4259,6 +4716,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   var btnPrev = $('btnPrev');
   var btnPlay = $('btnPlay');
   var btnNext = $('btnNext');
+  var btnShareNow = $('btnShareNow');
   var lyrSub = $('lyrSub');
   var lyricsEl = $('lyrics');
   var followBtn = $('followBtn');
@@ -4266,6 +4724,20 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   var albumBarEl = $('albumBar');
   var albumDescEl = $('albumDesc');
   var toastEl = $('toast');
+  var reqOpen = $('reqOpen');
+  var reqModal = $('reqModal');
+  var reqX = $('reqX');
+  var reqClose = $('reqClose');
+  var reqTitleInput = $('reqTitleInput');
+  var reqArtistInput = $('reqArtistInput');
+  var reqAlbumSelect = $('reqAlbumSelect');
+  var reqAlbumNew = $('reqAlbumNew');
+  var reqMemoInput = $('reqMemoInput');
+  var reqLyricsInput = $('reqLyricsInput');
+  var reqCopy = $('reqCopy');
+  var reqNote = $('reqNote');
+  var reqPreview = $('reqPreview');
+  var reqTitleErr = $('reqTitleErr');
 
   /* ---------- 상태 ---------- */
   var current = 0;
@@ -4577,7 +5049,16 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
       btn.appendChild(art);
       btn.appendChild(body);
       btn.appendChild(side);
+
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 't-share';
+      shareBtn.setAttribute('data-share', String(idx));
+      shareBtn.setAttribute('aria-label', t.title + ' 공유 링크');
+      shareBtn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>';
+
       li.appendChild(btn);
+      li.appendChild(shareBtn);
       tracksEl.appendChild(li);
     });
   }
@@ -5256,6 +5737,246 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     if (activeLine >= 0 && lyricLines[activeLine]) scrollLyricIntoView(lyricLines[activeLine].el);
   });
 
+  /* ---------- 곡 공유 · 딥링크 ---------- */
+  function trackIndexById(id) {
+    if (!id) return -1;
+    var want = String(id).trim().toLowerCase();
+    for (var i = 0; i < TRACKS.length; i++) {
+      if (String(TRACKS[i].id).toLowerCase() === want) return i;
+    }
+    return -1;
+  }
+  function readDeepLinkId() {
+    try {
+      var q = new URLSearchParams(location.search || '');
+      var id = q.get('track');
+      if (!id && location.hash) {
+        var m = /(?:^#|&)track=([^&]+)/.exec(location.hash);
+        if (m) id = decodeURIComponent(m[1]);
+      }
+      return id ? String(id).trim() : '';
+    } catch (e) {
+      var m2 = /[?&]track=([^&#]+)/.exec(location.search || '');
+      if (!m2) return '';
+      try { return decodeURIComponent(m2[1].replace(/\+/g, ' ')).trim(); } catch (e2) { return m2[1]; }
+    }
+  }
+  function shareBasePath() {
+    var p = location.pathname || '/';
+    p = p.replace(/index\.html?$/i, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    return p;
+  }
+  function trackShareUrl(t) {
+    return location.origin + shareBasePath() + 't/' + encodeURIComponent(t.id) + '/';
+  }
+  function shareTrack(t) {
+    if (!t) return;
+    var url = trackShareUrl(t);
+    var text = t.title + ' — 우리 노래 플레이어에서 듣기';
+    if (navigator.share) {
+      try {
+        navigator.share({ title: t.title, text: text, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareUrl(url);
+        });
+        return;
+      } catch (e) {}
+    }
+    copyShareUrl(url);
+  }
+  function copyShareUrl(url, okMsg) {
+    var msg = okMsg || '공유 링크 복사됐어! 🎵';
+    function ok() { toast(msg); }
+    function fb() {
+      if (legacyCopyText(url)) ok();
+      else toast('링크 복사가 안 됐어. 주소창의 링크를 복사해 줘!');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok).catch(fb);
+    } else {
+      fb();
+    }
+  }
+  var SITE_SHARE_URL = 'https://alswlfhks0413-afk.github.io/our-music-player/';
+  function shareSite() {
+    var payload = {
+      title: '우리 노래',
+      text: '화면 꺼도 이어지는 우리만의 플레이리스트',
+      url: SITE_SHARE_URL
+    };
+    if (navigator.share) {
+      try {
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyShareUrl(SITE_SHARE_URL, '사이트 링크 복사됐어! 🎵');
+        });
+        return;
+      } catch (e) {}
+    }
+    copyShareUrl(SITE_SHARE_URL, '사이트 링크 복사됐어! 🎵');
+  }
+  var siteShareBtn = $('siteShare');
+  if (siteShareBtn) siteShareBtn.addEventListener('click', shareSite);
+  function openDeepLink(silent) {
+    var id = readDeepLinkId();
+    if (!id) return false;
+    var idx = trackIndexById(id);
+    if (idx < 0) return false;
+    current = idx;
+    pendingSeek = null;
+    pendingResume = false;
+    var al = TRACKS[idx].album;
+    albumFilter = 'all';
+    for (var i = 0; i < ALBUMS.length; i++) {
+      if (ALBUMS[i].key === al) { albumFilter = al; break; }
+    }
+    renderAlbumChips();
+    applyAlbumFilter();
+    try { audio.src = TRACKS[current].src; if (audio.load) audio.load(); } catch (e) {}
+    applyTrackMeta();
+    syncPlayState();
+    updateSeekUI();
+    saveState(0);
+    setTimeout(function () {
+      var rows = tracksEl.querySelectorAll('.track');
+      var row = rows[current];
+      if (row && !row.hidden && row.scrollIntoView) {
+        try { row.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) {}
+      }
+    }, 60);
+    if (!silent) toast('공유 링크로 열었어 — ' + TRACKS[current].title + ' 🎵');
+    return true;
+  }
+  if (btnShareNow) btnShareNow.addEventListener('click', function () { shareTrack(getTrack()); });
+  tracksEl.addEventListener('click', function (e) {
+    var sh = e.target && e.target.closest ? e.target.closest('.t-share') : null;
+    if (!sh) return;
+    e.stopPropagation();
+    var si = parseInt(sh.getAttribute('data-share'), 10);
+    if (!isNaN(si) && TRACKS[si]) shareTrack(TRACKS[si]);
+  });
+  window.addEventListener('hashchange', function () { openDeepLink(false); });
+
+  /* ---------- 이벤트: 곡 추가 요청 ---------- */
+  function fillReqAlbums() {
+    if (!reqAlbumSelect) return;
+    var html = '<option value="">앨범 선택 안 함</option>';
+    for (var i = 0; i < ALBUMS.length; i++) {
+      if (ALBUMS[i].key === 'all') continue;
+      var lab = String(ALBUMS[i].label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      html += '<option value="' + lab + '">' + lab + '</option>';
+    }
+    html += '<option value="__new__">+ 새 앨범 직접 입력</option>';
+    reqAlbumSelect.innerHTML = html;
+  }
+  function reqMessage() {
+    var title = reqTitleInput.value.trim();
+    var artist = reqArtistInput.value.trim() || '미입력';
+    var album = reqAlbumSelect.value === '__new__'
+      ? (reqAlbumNew.value.trim() || '새 앨범')
+      : (reqAlbumSelect.value || '(안 골랐어 — 정해 줘)');
+    var memo = reqMemoInput.value.trim() || '없음';
+    var lyrics = reqLyricsInput.value.trim();
+    var out = '[웹 플레이어 곡 추가 요청]';
+    out += '\n제목: ' + title;
+    out += '\n아티스트: ' + artist;
+    out += '\n앨범: ' + album;
+    out += '\n메모: ' + memo;
+    out += '\n가사:\n' + (lyrics || '없음');
+    return out;
+  }
+  function legacyCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function reqShowResult(ok, text) {
+    if (ok) {
+      reqNote.textContent = '복사됐어! 피클 채팅에 MP3 파일이랑 같이 보내 줘 🎵';
+      reqNote.className = 'req-note is-ok';
+      reqNote.hidden = false;
+      reqPreview.hidden = true;
+      toast('복사됐어! 피클 채팅에 MP3 파일이랑 같이 보내 줘 🎵');
+    } else {
+      reqNote.textContent = '자동 복사가 안 됐어. 아래 상자의 내용을 길게 눌러서 직접 복사해 줘!';
+      reqNote.className = 'req-note is-fail';
+      reqNote.hidden = false;
+      reqPreview.value = text;
+      reqPreview.hidden = false;
+      try { reqPreview.focus(); reqPreview.select(); } catch (e) {}
+    }
+  }
+  function copyReqText() {
+    var title = reqTitleInput.value.trim();
+    if (!title) {
+      reqTitleErr.hidden = false;
+      reqTitleInput.setAttribute('aria-invalid', 'true');
+      reqTitleInput.focus();
+      return;
+    }
+    reqTitleErr.hidden = true;
+    reqTitleInput.removeAttribute('aria-invalid');
+    var text = reqMessage();
+    reqNote.hidden = true;
+    reqPreview.hidden = true;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        reqShowResult(true, text);
+      }).catch(function () {
+        reqShowResult(legacyCopyText(text), text);
+      });
+    } else {
+      reqShowResult(legacyCopyText(text), text);
+    }
+  }
+  function openReqModal() {
+    if (!reqModal) return;
+    reqNote.hidden = true;
+    reqPreview.hidden = true;
+    reqTitleErr.hidden = true;
+    reqModal.hidden = false;
+    setTimeout(function () { try { reqTitleInput.focus(); } catch (e) {} }, 30);
+  }
+  function closeReqModal() {
+    if (!reqModal || reqModal.hidden) return;
+    reqModal.hidden = true;
+  }
+  fillReqAlbums();
+  reqOpen.addEventListener('click', openReqModal);
+  reqX.addEventListener('click', closeReqModal);
+  reqClose.addEventListener('click', closeReqModal);
+  reqModal.addEventListener('click', function (e) { if (e.target === reqModal) closeReqModal(); });
+  reqAlbumSelect.addEventListener('change', function () {
+    var isNew = reqAlbumSelect.value === '__new__';
+    reqAlbumNew.hidden = !isNew;
+    if (isNew) { try { reqAlbumNew.focus(); } catch (e) {} }
+  });
+  reqTitleInput.addEventListener('input', function () {
+    if (reqTitleInput.value.trim()) {
+      reqTitleErr.hidden = true;
+      reqTitleInput.removeAttribute('aria-invalid');
+    }
+  });
+  reqCopy.addEventListener('click', copyReqText);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && reqModal && !reqModal.hidden) closeReqModal();
+  });
+
   /* ---------- 이벤트: 설치 ---------- */
   installTop.addEventListener('click', triggerInstall);
   installBtn.addEventListener('click', triggerInstall);
@@ -5318,6 +6039,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
     setRepeat(repeatMode, false);
     audio.src = TRACKS[current].src;
     applyTrackMeta();
+    openDeepLink(false);
     syncPlayState();
     updateNetBadge();
     updateSeekUI();
