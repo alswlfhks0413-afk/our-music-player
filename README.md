@@ -18,7 +18,7 @@
 | --- | --- |
 | `index.html` | 플레이어 화면 (외부 CDN 없음, 시스템 한글 산세리프) |
 | `manifest.json` | PWA 매니페스트 (`start_url: "./"`, `display: "standalone"`) |
-| `sw.js` | 오프라인 앱 셸 캐시용 Service Worker (`wnp-shell-v17`) |
+| `sw.js` | 오프라인 앱 셸 캐시용 Service Worker (`wnp-shell-v18`) |
 
 화면이 꺼진 채 ‘전체 반복’으로 듣다가 한 곡이 끝나도 다음 곡으로 넘어가지 않고 멈추던 문제를 고쳤습니다(캐시 `wnp-shell-v10`). 곡이 끝나기 전에 다음 곡을 대기 `<audio>`에 미리 버퍼링해 두고, 곡이 끝나는 순간 대기 요소를 활성으로 맞바꿔 곧바로 재생합니다. MediaSession 재생 상태는 끊기지 않고 ‘재생 중’을 유지합니다.
 | `icon-192.png`, `icon-512.png` | 다크 앰버 바이닐/음표 앱 아이콘 |
@@ -52,4 +52,6 @@
 
 앨범 분리 업데이트 — 「기니의 공책」(아티스트: 기니, 4곡: 02 「사과와 구름의 발자국」 · 03 「무로 돌아가는 인생」 · 04 「사과와 구름의 발자국 (남자 버전)」 · 111 「따듯한 메리 크리스마스」)과 「밤 감성 로파이 (Single)」(아티스트: 삿갓이, 1곡: 05 「밤 감성 로파이」)을 각각 독립 앨범으로 나눴습니다. 공식 자켓 `album-gini`(따뜻한 앰버 필기 공책) · `album-satgati`(비 내리는 밤 창가 턴테이블)를 새로 넣어 앨범은 14장 → 16장, 전체 앨범 모자이크는 16장 4×4 빈칸 없는 정사각(`ac-mosaic-16`)이 됐습니다. 옮겨 간 곡 때문에 1집 「불 꺼진 방, 03:00」은 3곡, 「사과가 떨어지던 길」은 1곡(6번 「삐뚤어진 채로」), 13집 「크리스마스 이브 808」은 10곡이 됐습니다. 곡 제목·아티스트·가사·MP3·곡별 표지는 그대로이고, 옮긴 5곡의 공유 OG 스텁(`t/applecloud/` · `t/nothing/` · `t/applecloud_m/` · `t/warm_xmas/` · `t/satgati_lofi/`)도 새 앨범 이름으로 다시 만들었습니다. 이 업데이트와 함께 앱 셸 캐시를 `wnp-shell-v17`로 올렸습니다.
 
-모든 경로는 상대 경로(`./assets/...`)라서 GitHub Pages의 프로젝트 페이지(`https://<계정>.github.io/our-music-player/`)에서 그대로 동작합니다.
+링크 교체 업데이트 — 저장소 계정이 `nini-music`으로 바뀌어, 사이트 공유 미리보기(`og:url`·`og:image`)·공유 주소(`SITE_SHARE_URL`)·곡 공유 OG 스텁 111장의 모든 링크를 `https://nini-music.github.io/our-music-player/`로 일괄 교체했습니다. 곡·앨범·재생 기능은 그대로이고, 이 업데이트와 함께 앱 셸 캐시를 `wnp-shell-v18`로 올렸습니다.
+
+모든 경로는 상대 경로(`./assets/...`)라서 GitHub Pages의 프로젝트 페이지(`https://nini-music.github.io/our-music-player/`)에서 그대로 동작합니다.
