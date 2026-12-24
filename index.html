@@ -869,11 +869,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 1fr 1fr;
 }
-.ac-mosaic-12 {
+.ac-mosaic-14 {
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
 }
-.ac-mosaic-12 img { border-radius: 0; }
+.ac-mosaic-14 img { border-radius: 0; }
+.ac-mosaic-14 img:nth-last-child(2),
+.ac-mosaic-14 img:nth-last-child(3) { grid-column: span 2; }
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -1267,7 +1269,7 @@ textarea.req-lyrics { min-height: 104px; }
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">우리 노래 아흔 곡</p>
+        <p class="brand-sub">우리 노래 백열 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -1317,7 +1319,7 @@ textarea.req-lyrics { min-height: 104px; }
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 90</span>
+          <span class="now-idx" id="nowIdx">01 / 110</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1375,11 +1377,11 @@ textarea.req-lyrics { min-height: 104px; }
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">90곡</span>
+        <span class="panel-sub">110곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-12" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-14" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1392,7 +1394,9 @@ textarea.req-lyrics { min-height: 104px; }
             <img src="./assets/album-minkyong.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-transfer.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-fragile.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">90곡</span>
+            <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-mirror2am.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">110곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1483,6 +1487,20 @@ textarea.req-lyrics { min-height: 104px; }
             <span class="ac-badge album-n">5곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">부서진 채로, 자정</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="eve808" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">10곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">크리스마스 이브 808</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="mirror2am" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-mirror2am.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">10곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">거울 속 새벽 2시</span></span>
         </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
@@ -3821,6 +3839,426 @@ textarea.req-lyrics { min-height: 104px; }
     ] }
   ];
 
+  var EVE808_01_LYRICS = [
+    { sec: "가사", lines: [
+      "눈송이가 가로등 아래로 흩날려",
+      "횡단보도 흰 줄 위에 발자국 남겨",
+      "신호 바뀌기 전에 숨을 고르고",
+      "파란 불 켜지면 세상이 다 열려",
+      "하얀 숨결 번지듯 길을 건너가",
+      "808 베이스가 심장을 울려",
+      "눈 내리는 이 밤이 멈춘 것 같아",
+      "그래도 발은 앞을 향해 움직여",
+      "마주 오는 차 라이트가 눈을 비춰",
+      "잠깐 눈 감고 이 리듬에 몸을 맡겨",
+      "빨간 불이 길게 나를 붙잡아도",
+      "기다리는 동안에도 리듬은 뛰어",
+      "하얀 숨결 번지듯 길을 건너가",
+      "808 베이스가 심장을 울려",
+      "눈 내리는 이 밤이 멈춘 것 같아",
+      "그래도 발은 앞을 향해 움직여"
+    ] }
+  ];
+
+  var EVE808_02_LYRICS = [
+    { sec: "가사", lines: [
+      "패딩 주머니에 손 넣고 이어폰을 꽂아",
+      "바람 소리보다 큰 비트를 먼저 틀어",
+      "오늘 하루 무거웠던 말들 다 접어 놓고",
+      "이 거리 위에 나만의 속도를 키워",
+      "주머니 속에서 맴도는 이 멜로디",
+      "귀를 타고 흘러 몸을 타고 번져",
+      "추운 밤일수록 더 크게 울려",
+      "내 겨울을 데워 주는 단 한 곡",
+      "노래를 따라 중얼거려 입김이 번져",
+      "가지 않았던 골목도 그냥 걸어 봐",
+      "케이블 줄이 스치 지나 차가운 공기",
+      "하지만 내 심장은 뜨끈하게 돌아",
+      "주머니 속에서 맴도는 이 멜로디",
+      "귀를 타고 흘러 몸을 타고 번져",
+      "추운 밤일수록 더 크게 울려",
+      "내 겨울을 데워 주는 단 한 곡"
+    ] }
+  ];
+
+  var EVE808_03_LYRICS = [
+    { sec: "가사", lines: [
+      "성탄절 이브 거리엔 불빛이 넘쳐나",
+      "네온사인이 눈꽃처럼 번쩍거려",
+      "산타 모자 쓴 사람들 웃고 지나가",
+      "나는 그 사이를 뚫고 걸어가",
+      "네온사인 아래 춤을 추는 밤",
+      "초록과 빨강이 길을 물들여",
+      "808 드럼이 울리는 이 밤",
+      "혼자여도 지지 않아 이 겨울 밤",
+      "쇼윈도 안에 켜진 작은 불빛들",
+      "유리 위로 내 입김이 동그랗게",
+      "노래가 흘러 나와 발끝을 리듬해",
+      "이 도시 전체가 내 무대가 돼",
+      "네온사인 아래 춤을 추는 밤",
+      "초록과 빨강이 길을 물들여",
+      "808 드럼이 울리는 이 밤",
+      "혼자여도 지지 않아 이 겨울 밤"
+    ] }
+  ];
+
+  var EVE808_04_LYRICS = [
+    { sec: "가사", lines: [
+      "붕어빵 한 봉지 손에 쥐고 걸어",
+      "종이봉투에서 하얀 김이 피어올라",
+      "뜨거워서 좌우로 손을 번갈아가며",
+      "한 입 베어 물면 달콤한 겨울이 와",
+      "붕어빵 들고 걷는 이 밤",
+      "거리엔 크리스마스 등이 켜지고",
+      "한 손엔 간식, 다른 손엔 리듬",
+      "이대로 밤이 길어졌으면 좋겠어",
+      "어묵 국물 냄새가 길 끝에서 번져",
+      "포장마차 불빛이 먼저 반겨 줘",
+      "발 밑엔 눈이 살짝 쌓이고 있어",
+      "발자국 따라 따라가 봐 겨울이야",
+      "붕어빵 들고 걷는 이 밤",
+      "거리엔 크리스마스 등이 켜지고",
+      "한 손엔 간식, 다른 손엔 리듬",
+      "이대로 밤이 길어졌으면 좋겠어"
+    ] }
+  ];
+
+  var EVE808_05_LYRICS = [
+    { sec: "가사", lines: [
+      "시청 앞에 거대한 트리가 서 있어",
+      "불빛 수천 개가 밤을 밝히고",
+      "사람들 사진을 찍고 소원을 빌어",
+      "나는 그 아래서 이 비트를 틀어",
+      "트리 아래에서 울려 퍼지는 808",
+      "초록 불빛이 베이스처럼 떨려",
+      "이 밤을 영원히 기억할 수 있게",
+      "크리스마스 이브에 내 이름을 걸어",
+      "스케이트장 위로 음악이 흘러나와",
+      "빙판 위에 비친 내 얼굴이 웃어",
+      "손을 호호 불며 하늘을 올려다봐",
+      "눈이 내릴 때면 소원을 빌어",
+      "트리 아래에서 울려 퍼지는 808",
+      "초록 불빛이 베이스처럼 떨려",
+      "이 밤을 영원히 기억할 수 있게",
+      "크리스마스 이브에 내 이름을 걸어"
+    ] }
+  ];
+
+  var EVE808_06_LYRICS = [
+    { sec: "가사", lines: [
+      "막차 시간표를 눈으로 좇아가며",
+      "입김 사이로 남은 시간을 읽어",
+      "10분 남았어 뛰지 않아도 돼",
+      "지하철 계단 위로 바람이 불어",
+      "막차가 오기 전 이 입김 사이로",
+      "가슴속 비트가 리듬을 그려",
+      "겨울 밤 공기마저 멜로디가 돼",
+      "이대로 집 가는 길이 노래가 돼",
+      "분홍색 안내판이 나를 불러 주고",
+      "노선도 위에 불빛이 하나씩 켜져",
+      "문이 닫히기 직전에 올라타면",
+      "차창에 비친 눈이 따라와",
+      "막차가 오기 전 이 입김 사이로",
+      "가슴속 비트가 리듬을 그려",
+      "겨울 밤 공기마저 멜로디가 돼",
+      "이대로 집 가는 길이 노래가 돼"
+    ] }
+  ];
+
+  var EVE808_07_LYRICS = [
+    { sec: "가사", lines: [
+      "붉은 신호등 아래 멈춰서 서 있어",
+      "초록 불이 오기를 카운트 세며",
+      "어디선가 울리면 징글 벨 멜로디",
+      "겨울밤 거리를 종소리로 채워",
+      "붉은 불 위로 떨어지는 눈송이",
+      "징글 벨 소리에 맞춰 발을 굴러",
+      "808과 종소리가 만나는 밤",
+      "신호 하나 바뀌어도 춤은 멈추지 않아",
+      "지나가는 차 경적 대신 비트가 울려",
+      "길 건너 편의점 불빛이 반짝이고",
+      "춥다고 웅크리진 않아 지금은",
+      "리듬이 날 데우는 중이니까",
+      "붉은 불 위로 떨어지는 눈송이",
+      "징글 벨 소리에 맞춰 발을 굴러",
+      "808과 종소리가 만나는 밤",
+      "신호 하나 바뀌어도 춤은 멈추지 않아"
+    ] }
+  ];
+
+  var EVE808_08_LYRICS = [
+    { sec: "가사", lines: [
+      "올해 마지막 플레이리스트를 열어",
+      "1월부터 지금까지 내가 걸어온 길",
+      "이어폰 안에서 다시 재생되는 밤",
+      "그 모든 순간이 박자가 돼",
+      "올해의 마지막 밤 이 노래와 함께",
+      "지나간 날들 다 리듬으로 품어",
+      "다음 해가 와도 이 비트는 남아",
+      "플레이리스트는 아직 끝나지 않아",
+      "스크롤을 내리면 쌓여 있는 추억",
+      "좋아했던 곡들이 하나둘 흐르고",
+      "마지막 트랙에 내일을 올려 놓아",
+      "새해 첫 비트는 아직 안 들었지",
+      "올해의 마지막 밤 이 노래와 함께",
+      "지나간 날들 다 리듬으로 품어",
+      "다음 해가 와도 이 비트는 남아",
+      "플레이리스트는 아직 끝나지 않아"
+    ] }
+  ];
+
+  var EVE808_09_LYRICS = [
+    { sec: "가사", lines: [
+      "눈밭에 찍힌 내 스니커즈 자국",
+      "하나둘 이어져서 길을 만들고",
+      "하얀 세상 위에 남는 내 발걸음",
+      "이 겨울 밤에 새긴 나의 서명",
+      "눈밭에 찍힌 스니커즈 발자국",
+      "차가운 길 위에도 내 비트는 뜨거워",
+      "발끝이 얼어도 멈추지 않아",
+      "새벽이 올 때까지 걸어갈 거야",
+      "어제와 다른 길로 접어들어 봐",
+      "가로등 그림자가 나를 따라와",
+      "발자국이 쌓여 하나의 이야기",
+      "지워질 듯 선명한 겨울의 선",
+      "눈밭에 찍힌 스니커즈 발자국",
+      "차가운 길 위에도 내 비트는 뜨거워",
+      "발끝이 얼어도 멈추지 않아",
+      "새벽이 올 때까지 걸어갈 거야"
+    ] }
+  ];
+
+  var EVE808_10_LYRICS = [
+    { sec: "가사", lines: [
+      "자정이 지나면 크리스마스가 시작돼",
+      "종이 울리고 거리가 숨 쉬어",
+      "12시 정각, 카운트다운이 끝나면",
+      "새로운 날의 비트가 울려 퍼져",
+      "자정 지나 크리스마스의 밤",
+      "하얀 눈이 우리 위로 내려와",
+      "808이 울리는 이 순간",
+      "올해 마지막 겨울을 노래해",
+      "성탄 종소리가 길 끝을 흔들고",
+      "집으로 가는 발걸음이 가벼워",
+      "내일의 눈은 아직 모르지만",
+      "지금 이 순간만은 내 것이야",
+      "자정 지나 크리스마스의 밤",
+      "하얀 눈이 우리 위로 내려와",
+      "808이 울리는 이 순간",
+      "올해 마지막 겨울을 노래해"
+    ] }
+  ];
+
+  var MIRROR2AM_01_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 두 시, 창에 입김을 불어",
+      "뿌옇게 번진 유리 위에 손끝으로",
+      "아무도 모르게 네 이름을 쓰고",
+      "금세 흐려져 사라지는 걸 봐",
+      "김 서린 거울에 쓴 이름",
+      "닦아 내면 다시 또 번져 와",
+      "내가 쓴 글씨인데도 낯설어",
+      "거울 속에 남은 건 내 얼굴뿐",
+      "한 글자씩 천천히 써 내려가다",
+      "마지막 글자에 손끝이 멈춰",
+      "숨을 내쉬면 다시 하얘지고",
+      "결국 아무것도 남지 않아",
+      "김 서린 거울에 쓴 이름",
+      "닦아 내면 다시 또 번져 와",
+      "내가 쓴 글씨인데도 낯설어",
+      "거울 속에 남은 건 내 얼굴뿐"
+    ] }
+  ];
+
+  var MIRROR2AM_02_LYRICS = [
+    { sec: "가사", lines: [
+      "메시지 창에 점 세 개가 떠",
+      "입력 중이라는 작은 표시 하나",
+      "몇 분을 기다려도 그대로 멈춰",
+      "읽음 표시도 없이 화면이 꺼져",
+      "답장 없는 점 세 개",
+      "깜빡이다 사라져 버린 마음",
+      "하고 싶은 말은 뭐였을까",
+      "이제 와서 내가 더 궁금해",
+      "점점 흐려지는 그 말풍선을",
+      "손바닥으로 자꾸 덮어 보아",
+      "차라리 아무 말도 안 했다면",
+      "지금처럼 기다리진 않았을 텐데",
+      "답장 없는 점 세 개",
+      "깜빡이다 사라져 버린 마음",
+      "하고 싶은 말은 뭐였을까",
+      "이제 와서 내가 더 궁금해"
+    ] }
+  ];
+
+  var MIRROR2AM_03_LYRICS = [
+    { sec: "가사", lines: [
+      "책상 위에 놓인 코코아 한 컵",
+      "김이 오르던 게 벌써 사라졌어",
+      "첫 모금도 못 하고 들여다만 봐",
+      "표면에 살짝 굳은 막이 생겨",
+      "식어 버린 코코아 컵",
+      "데우는 법도 까먹어 버렸어",
+      "한 모금 마셔 봐도 차가워",
+      "손끝까지 그대로 시려 와",
+      "전자레인지 앞에 서 있다가",
+      "결국 그냥 컵을 내려놓고",
+      "차가운 채로 두는 게 편해서",
+      "오늘도 아무것도 데우지 않아",
+      "식어 버린 코코아 컵",
+      "데우는 법도 까먹어 버렸어",
+      "한 모금 마셔 봐도 차가워",
+      "손끝까지 그대로 시려 와"
+    ] }
+  ];
+
+  var MIRROR2AM_04_LYRICS = [
+    { sec: "가사", lines: [
+      "한쪽만 들리는 이어폰을 끼고",
+      "세상이 반쯤만 들리는 것 같아",
+      "그래도 벗지 않고 그대로 걸어",
+      "들리지 않는 쪽을 자꾸 만져 봐",
+      "이어폰 한쪽이 안 들려",
+      "노래는 반만 내 안에 들어와",
+      "나머지 반은 공기 속에 떠돌아",
+      "따로 떨어진 내 마음 같아서",
+      "코드를 흔들어 봐도 그대로",
+      "한쪽은 계속 조용히 죽어 있어",
+      "꽂았다 뺐다 몇 번을 해 봐도",
+      "그저 귀에서 작게 웅웅대",
+      "이어폰 한쪽이 안 들려",
+      "노래는 반만 내 안에 들어와",
+      "나머지 반은 공기 속에 떠돌아",
+      "따로 떨어진 내 마음 같아서"
+    ] }
+  ];
+
+  var MIRROR2AM_05_LYRICS = [
+    { sec: "가사", lines: [
+      "불 끈 방에 나만 누워 있고",
+      "충전기 위에 작은 불빛 하나",
+      "켜질 듯 말 듯 초록으로 깜빡여",
+      "천장에 비친 그림자가 오르내려",
+      "불 끈 방, 깜빡이는 충전등",
+      "잠이 오지 않아 눈을 뜨고 있어",
+      "그 불빛 세다가 몇 번째인지",
+      "시간도 잊은 채 나는 그대로",
+      "폰은 거꾸로 뒤집어 두고",
+      "케이블에 발이 걸려도 그대로",
+      "꺼진 화면에 비친 그 불빛이",
+      "어쩐지 나를 조용히 보고 있어",
+      "불 끈 방, 깜빡이는 충전등",
+      "잠이 오지 않아 눈을 뜨고 있어",
+      "그 불빛 세다가 몇 번째인지",
+      "시간도 잊은 채 나는 그대로"
+    ] }
+  ];
+
+  var MIRROR2AM_06_LYRICS = [
+    { sec: "가사", lines: [
+      "저녁상 앞에 마주 앉아 있지만",
+      "하고 싶던 말은 다 목에 걸려",
+      "오늘은 어땠어, 그 한마디조차",
+      "꺼내지 못하고 밥만 먹어",
+      "말끝을 삼킨 저녁",
+      "공기만 차갑게 식어 가고",
+      "숟가락 놓는 소리마저 커서",
+      "우리는 아무 말도 못 했어",
+      "물 한 잔을 꿀꺽 넘기고 나서",
+      "입을 열려다가 다시 닫았어",
+      "그냥 조용히 일어나 그릇을 챙겨",
+      "다음에 말해야지, 또 다음에",
+      "말끝을 삼킨 저녁",
+      "공기만 차갑게 식어 가고",
+      "숟가락 놓는 소리마저 커서",
+      "우리는 아무 말도 못 했어"
+    ] }
+  ];
+
+  var MIRROR2AM_07_LYRICS = [
+    { sec: "가사", lines: [
+      "오래된 후드를 꺼내 입으면",
+      "소매 끝에서 겨울 냄새가 나",
+      "지난해의 찬 공기와 연기 냄새",
+      "빨아도 지워지지 않는 그 느낌",
+      "낡은 후드에 밴 겨울 냄새",
+      "얼굴을 파묻고 숨을 쉬어 봐",
+      "그때로 돌아갈 수는 없어도",
+      "잠깐은 그 겨울에 서 있어",
+      "보풀진 소매를 자꾸 만지작대",
+      "주머니 속엔 아무것도 없는데",
+      "혼자 집을 나서는 이 아침에도",
+      "그 냄새가 나를 데리고 가",
+      "낡은 후드에 밴 겨울 냄새",
+      "얼굴을 파묻고 숨을 쉬어 봐",
+      "그때로 돌아갈 수는 없어도",
+      "잠깐은 그 겨울에 서 있어"
+    ] }
+  ];
+
+  var MIRROR2AM_08_LYRICS = [
+    { sec: "가사", lines: [
+      "폰 알람을 손끝으로 밀어 꺼",
+      "내일의 나는 조금 늦어도 돼",
+      "벌써 몇 번째 꺼 버린 알람인지",
+      "이제는 숫자도 세지 않아",
+      "내일 알람은 일단 꺼 둬",
+      "깨어나지 않아도 괜찮다고",
+      "오늘 밤만은 아무도 안 깨워 줘",
+      "해가 늦게 뜨면 어때, 상관없어",
+      "아침이 오면 또 후회하겠지",
+      "그래도 지금은 자고 싶지 않아",
+      "이불 속에서 폰만 끌어안고",
+      "꺼진 알람을 또 확인해",
+      "내일 알람은 일단 꺼 둬",
+      "깨어나지 않아도 괜찮다고",
+      "오늘 밤만은 아무도 안 깨워 줘",
+      "해가 늦게 뜨면 어때, 상관없어"
+    ] }
+  ];
+
+  var MIRROR2AM_09_LYRICS = [
+    { sec: "가사", lines: [
+      "창틀 위에 하얗게 눈이 쌓여",
+      "소리 없이 내려앉은 밤의 먼지",
+      "손가락으로 유리를 짚어 보면",
+      "바깥은 나보다 더 차가워",
+      "창틀에 쌓인 밤눈",
+      "녹지 않고 그대로 남아 있어",
+      "내 마음 위에 얹힌 저 눈처럼",
+      "아무도 밟지 못한 채 쌓여 가",
+      "불을 끄면 눈이 더 밝아 보여",
+      "덮인 거리를 오래 바라봐",
+      "내일 아침엔 다 녹아 버리겠지",
+      "지금 이 하얀 밤이 아까워",
+      "창틀에 쌓인 밤눈",
+      "녹지 않고 그대로 남아 있어",
+      "내 마음 위에 얹힌 저 눈처럼",
+      "아무도 밟지 못한 채 쌓여 가"
+    ] }
+  ];
+
+  var MIRROR2AM_10_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 다섯 시, 창이 파랗게 밝아",
+      "나는 아무렇지 않은 얼굴을 해",
+      "깨진 마음을 손으로 감춘 채",
+      "오늘도 멀쩡한 척 웃어 보여",
+      "깨지지 않은 척, 새벽",
+      "소리 내지 않고 금만 번져 가",
+      "누가 봐도 멀쩡해 보이겠지만",
+      "나는 내 안에서 조금씩 무너져",
+      "빗자루로 조각을 쓸어 담고",
+      "아무 일 없었다는 듯 문을 닫아",
+      "해가 뜨면 다시 완벽한 내가 돼",
+      "이 새벽만은 나를 알아봐 줘",
+      "깨지지 않은 척, 새벽",
+      "소리 내지 않고 금만 번져 가",
+      "누가 봐도 멀쩡해 보이겠지만",
+      "나는 내 안에서 조금씩 무너져"
+    ] }
+  ];
+
   var TRANSFER_01_LYRICS = [
     { sec: "가사", lines: [
       "새벽 두 시 버스 창가에 이마를 대",
@@ -3940,7 +4378,9 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'mars', label: '화성에서 보낸 믹스테이프', desc: '우주와 별빛 사이 808이 울리는 SF 신스 힙합 랩 10곡.' },
     { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' },
     { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' },
-    { key: 'fragile', label: '부서진 채로, 자정', desc: '부서진 채로, 자정 — 자정의 방과 젖은 거리, 금 간 마음을 여리고 숨 딸리는 여성 보컬 다크 이모 랩 5곡.' }
+    { key: 'fragile', label: '부서진 채로, 자정', desc: '부서진 채로, 자정 — 자정의 방과 젖은 거리, 금 간 마음을 여리고 숨 딸리는 여성 보컬 다크 이모 랩 5곡.' },
+    { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 남성 겨울 808 트랩 랩 10곡.' },
+    { key: 'mirror2am', label: '거울 속 새벽 2시', desc: '거울 속 새벽 2시 — 김 서린 거울과 꺼진 방, 차가운 달빛 속에서 속삭이는 여성 다크 이모 랩 10곡.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -4845,6 +5285,206 @@ textarea.req-lyrics { min-height: 104px; }
       art: './assets/album-fragile.png',
       durText: '1:50', durFallback: 110, label: '#C084FC',
       lyrCount: 16, lyrics: FRAGILE_05_LYRICS
+    },
+    {
+      id: 'eve808_01', num: '91', album: 'eve808',
+      title: '눈 내리는 횡단보도', short: '눈 내리는 횡단보도',
+      mood: '남성 겨울 808 트랩',
+      desc: '"눈송이가 가로등 아래로 흩날려" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-01.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 110.21, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_01_LYRICS
+    },
+    {
+      id: 'eve808_02', num: '92', album: 'eve808',
+      title: '패딩 주머니 속 이어폰', short: '패딩 주머니 속 이어폰',
+      mood: '남성 겨울 808 트랩',
+      desc: '"패딩 주머니에 손 넣고 이어폰을 꽂아" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-02.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 110.18, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_02_LYRICS
+    },
+    {
+      id: 'eve808_03', num: '93', album: 'eve808',
+      title: '성탄절 이브, 네온사인', short: '성탄절 이브, 네온사인',
+      mood: '남성 겨울 808 트랩',
+      desc: '"성탄절 이브 거리엔 불빛이 넘쳐나" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-03.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 110.18, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_03_LYRICS
+    },
+    {
+      id: 'eve808_04', num: '94', album: 'eve808',
+      title: '붕어빵 들고 걷는 밤', short: '붕어빵 들고 걷는 밤',
+      mood: '남성 겨울 808 트랩',
+      desc: '"붕어빵 한 봉지 손에 쥐고 걸어" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-04.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:48', durFallback: 107.69, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_04_LYRICS
+    },
+    {
+      id: 'eve808_05', num: '95', album: 'eve808',
+      title: '시청 앞 트리 아래 808', short: '시청 앞 트리 아래 808',
+      mood: '남성 겨울 808 트랩',
+      desc: '"시청 앞에 거대한 트리가 서 있어" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-05.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 110.3, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_05_LYRICS
+    },
+    {
+      id: 'eve808_06', num: '96', album: 'eve808',
+      title: '막차 시간표, 입김 사이', short: '막차 시간표, 입김 사이',
+      mood: '남성 겨울 808 트랩',
+      desc: '"막차 시간표를 눈으로 좇아가며" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-06.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 110.26, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_06_LYRICS
+    },
+    {
+      id: 'eve808_07', num: '97', album: 'eve808',
+      title: '붉은 신호등과 징글 벨', short: '붉은 신호등과 징글 벨',
+      mood: '남성 겨울 808 트랩',
+      desc: '"붉은 신호등 아래 멈춰서 서 있어" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-07.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 109.51, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_07_LYRICS
+    },
+    {
+      id: 'eve808_08', num: '98', album: 'eve808',
+      title: '올해 마지막 플레이리스트', short: '올해 마지막 플레이리스트',
+      mood: '남성 겨울 808 트랩',
+      desc: '"올해 마지막 플레이리스트를 열어" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-08.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:46', durFallback: 106.34, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_08_LYRICS
+    },
+    {
+      id: 'eve808_09', num: '99', album: 'eve808',
+      title: '눈밭에 찍힌 스니커즈', short: '눈밭에 찍힌 스니커즈',
+      mood: '남성 겨울 808 트랩',
+      desc: '"눈밭에 찍힌 내 스니커즈 자국" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-09.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:50', durFallback: 109.7, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_09_LYRICS
+    },
+    {
+      id: 'eve808_10', num: '100', album: 'eve808',
+      title: '자정 지나 크리스마스', short: '자정 지나 크리스마스',
+      mood: '남성 겨울 808 트랩',
+      desc: '"자정이 지나면 크리스마스가 시작돼" — 크리스마스 이브 808 수록곡.',
+      src: './assets/eve808-10.mp3',
+      art: './assets/album-eve808.png',
+      durText: '1:44', durFallback: 103.68, label: '#F59E0B',
+      lyrCount: 16, lyrics: EVE808_10_LYRICS
+    },
+    {
+      id: 'mirror2am_01', num: '101', album: 'mirror2am',
+      title: '김 서린 거울에 쓴 이름', short: '김 서린 거울에 쓴 이름',
+      mood: '여성 다크 이모 랩',
+      desc: '"새벽 두 시, 창에 입김을 불어" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-01.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:49', durFallback: 108.55, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_01_LYRICS
+    },
+    {
+      id: 'mirror2am_02', num: '102', album: 'mirror2am',
+      title: '답장 없는 점 세 개', short: '답장 없는 점 세 개',
+      mood: '여성 다크 이모 랩',
+      desc: '"메시지 창에 점 세 개가 떠" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-02.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 110.02, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_02_LYRICS
+    },
+    {
+      id: 'mirror2am_03', num: '103', album: 'mirror2am',
+      title: '식어 버린 코코아 컵', short: '식어 버린 코코아 컵',
+      mood: '여성 다크 이모 랩',
+      desc: '"책상 위에 놓인 코코아 한 컵" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-03.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:49', durFallback: 108.65, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_03_LYRICS
+    },
+    {
+      id: 'mirror2am_04', num: '104', album: 'mirror2am',
+      title: '이어폰 한쪽이 안 들려', short: '이어폰 한쪽이 안 들려',
+      mood: '여성 다크 이모 랩',
+      desc: '"한쪽만 들리는 이어폰을 끼고" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-04.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 109.68, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_04_LYRICS
+    },
+    {
+      id: 'mirror2am_05', num: '105', album: 'mirror2am',
+      title: '불 끈 방, 깜빡이는 충전등', short: '불 끈 방, 깜빡이는 충전등',
+      mood: '여성 다크 이모 랩',
+      desc: '"불 끈 방에 나만 누워 있고" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-05.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 110.14, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_05_LYRICS
+    },
+    {
+      id: 'mirror2am_06', num: '106', album: 'mirror2am',
+      title: '말끝을 삼킨 저녁', short: '말끝을 삼킨 저녁',
+      mood: '여성 다크 이모 랩',
+      desc: '"저녁상 앞에 마주 앉아 있지만" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-06.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 110.42, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_06_LYRICS
+    },
+    {
+      id: 'mirror2am_07', num: '107', album: 'mirror2am',
+      title: '낡은 후드에 밴 겨울 냄새', short: '낡은 후드에 밴 겨울 냄새',
+      mood: '여성 다크 이모 랩',
+      desc: '"오래된 후드를 꺼내 입으면" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-07.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 110.26, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_07_LYRICS
+    },
+    {
+      id: 'mirror2am_08', num: '108', album: 'mirror2am',
+      title: '내일 알람은 일단 꺼 둬', short: '내일 알람은 일단 꺼 둬',
+      mood: '여성 다크 이모 랩',
+      desc: '"폰 알람을 손끝으로 밀어 꺼" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-08.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 109.94, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_08_LYRICS
+    },
+    {
+      id: 'mirror2am_09', num: '109', album: 'mirror2am',
+      title: '창틀에 쌓인 밤눈', short: '창틀에 쌓인 밤눈',
+      mood: '여성 다크 이모 랩',
+      desc: '"창틀 위에 하얗게 눈이 쌓여" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-09.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 109.85, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_09_LYRICS
+    },
+    {
+      id: 'mirror2am_10', num: '110', album: 'mirror2am',
+      title: '깨지지 않은 척, 새벽', short: '깨지지 않은 척, 새벽',
+      mood: '여성 다크 이모 랩',
+      desc: '"새벽 다섯 시, 창이 파랗게 밝아" — 거울 속 새벽 2시 수록곡.',
+      src: './assets/mirror2am-10.mp3',
+      art: './assets/album-mirror2am.png',
+      durText: '1:50', durFallback: 110.06, label: '#A5B4FC',
+      lyrCount: 16, lyrics: MIRROR2AM_10_LYRICS
     }
   ];
 
