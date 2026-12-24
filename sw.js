@@ -6,7 +6,7 @@
  * - 페이지 이동은 network-first(온라인이면 최신, 오프라인이면 캐시된 셸).
  * - 정적 자산은 cache-first + 백그라운드 갱신.
  */
-var CACHE_NAME = 'wnp-shell-v20';
+var CACHE_NAME = 'wnp-shell-v21';
 var SHELL = [
   './',
   './index.html',
@@ -55,6 +55,10 @@ var SHELL = [
   './assets/album-scream-overload.png',
   './assets/album-hype-spark.png',
   './assets/album-sharp-logic.png',
+  './assets/album-xmas-glow.png',
+  './assets/album-citypop.png',
+  './assets/album-hype-pop.png',
+  './assets/album-violet-dream.png',
   './assets/art-warm-xmas.png',
   './assets/icon-512.png'
 ];
