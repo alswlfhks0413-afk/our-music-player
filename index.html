@@ -874,6 +874,15 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-rows: repeat(4, 1fr);
 }
 .ac-mosaic-16 img { border-radius: 0; }
+/* 17장 모자이크 — 5×4 그리드, 1·8·17번째 앨범이 가로 2칸씩 펼쳐져 빈칸 없이 꽉 찬다 */
+.ac-mosaic-17 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+.ac-mosaic-17 img { border-radius: 0; }
+.ac-mosaic-17 img:nth-child(1),
+.ac-mosaic-17 img:nth-child(8),
+.ac-mosaic-17 img:nth-child(17) { grid-column: span 2; }
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -1267,7 +1276,7 @@ textarea.req-lyrics { min-height: 104px; }
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">우리 노래 백열한 곡</p>
+        <p class="brand-sub">우리 노래 백열두 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -1317,7 +1326,7 @@ textarea.req-lyrics { min-height: 104px; }
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 111</span>
+          <span class="now-idx" id="nowIdx">01 / 112</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1375,11 +1384,11 @@ textarea.req-lyrics { min-height: 104px; }
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">111곡</span>
+        <span class="panel-sub">112곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-16" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-17" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1396,7 +1405,8 @@ textarea.req-lyrics { min-height: 104px; }
             <img src="./assets/album-mirror2am.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-gini.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-satgati.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">111곡</span>
+            <img src="./assets/album-cold-alley.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">112곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1515,6 +1525,13 @@ textarea.req-lyrics { min-height: 104px; }
             <span class="ac-badge album-n">1곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">밤 감성 로파이 (Single)</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="cold_alley" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-cold-alley.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">5곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">차가운 골목, 808</span></span>
         </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
@@ -4404,6 +4421,231 @@ textarea.req-lyrics { min-height: 104px; }
     ] }
   ];
 
+  var COLD_ALLEY_01_LYRICS = [
+    { sec: "가사", lines: [
+      "입김이 먼저 번져 밤공기는 차갑고",
+      "가로등 아래 그림자는 길게 늘어져 있어",
+      "주머니 속에 찔러 넣은 손끝이 얼어도",
+      "머리속 리듬 하나만큼은 절대 안 식어",
+      "다들 바쁜 척해도 똑같은 길을 돌지",
+      "창문 너머 불빛들은 하나둘씩 꺼져가고",
+      "이어폰 볼륨 끝까지 올려 귀를 막은 채로",
+      "오늘 하루 쌓인 먼지 전부 털어내 버려",
+      "걸걸한 목으로 뱉어 이 밤의 속도대로",
+      "멈추지 않아 첫 박부터 마지막 줄까지",
+      "신호등이 바뀌어도 내 페이스는 그대로",
+      "차가운 도시 위로 찍어 두는 내 발자국",
+      "골목 끝 편의점 앞 김이 서린 유리창",
+      "식어가는 커피 한 캔 쥐고 올려다본 하늘",
+      "괜찮은 척 웃는 법은 이제 좀 지겹잖아",
+      "쓸데없는 말 대신 비트 위에 얹어놔",
+      "시간은 늘 앞서가고 발걸음은 무거워도",
+      "흔들릴 때마다 다시 템포를 올려 잡아",
+      "남들 시선 따윈 그냥 바람에 날려 보내고",
+      "오늘 밤 이 트랙 안에서 끝까지 달려가",
+      "걸걸한 목으로 뱉어 이 밤의 속도대로",
+      "멈추지 않아 첫 박부터 마지막 줄까지",
+      "신호등이 바뀌어도 내 페이스는 그대로",
+      "차가운 도시 위로 찍어 두는 내 발자국",
+      "숨 고를 틈 없이 밀어붙여 끝까지",
+      "식은 밤공기 가르고 울리는 내 목소리",
+      "다시 돌아올 내일도 같은 리듬 위로",
+      "여기서 멈추지 않아 계속 굴려 가자고"
+    ] }
+  ];
+
+  var COLD_ALLEY_02_LYRICS = [
+    { sec: "가사", lines: [
+      "깜빡이는 가로등 밑을 지나",
+      "그림자가 앞서가고 난 뒤따라가",
+      "주머니 속 손은 얼어붙어 있지만",
+      "어깨는 비트에 맞춰 흔들려 난",
+      "80 8이 가슴을 울려 대",
+      "발끝에 박자가 하나둘 붙어 와",
+      "인도 위 금 간 틈새를 밟으며",
+      "오늘의 무게를 가볍게 털어 내",
+      "검은 패딩 깃을 세워 올리고",
+      "숨결이 하얗게 불빛에 번져",
+      "아무도 모르는 길을 걷는 밤",
+      "내 리듬만은 나를 놓지 않아",
+      "가로등 아래 808이 울려",
+      "천천히 고개를 끄덕여 맞춰",
+      "발밑이 흔들려도 멈추지 않아",
+      "이 밤의 길은 내가 정해 가",
+      "가로등 아래 808이 울려",
+      "차가운 바람도 박자가 돼 줘",
+      "지나간 그림자 다 따라와도",
+      "난 내 속도로 계속 걸어가",
+      "신호가 바뀌기 전에 건너가",
+      "불빛이 번지는 아스팔트 위로",
+      "꺼진 가게 셔터 옆을 스칠 때",
+      "울림이 골목을 따라 번져 가",
+      "의미 없는 말은 바람에 흘리고",
+      "굳은 표정 대신 비트를 얹어",
+      "누가 봐도 나는 그냥 지나가",
+      "웃는 얼굴로 내 길만 봐",
+      "새벽 공기 목 안을 긁어도",
+      "목소리는 더 낮게 가라앉아",
+      "이 길 끝에 뭐가 있든 상관없어",
+      "걸음마다 내가 쌓아 가니까",
+      "가로등 아래 808이 울려",
+      "천천히 고개를 끄덕여 맞춰",
+      "발밑이 흔들려도 멈추지 않아",
+      "이 밤의 길은 내가 정해 가",
+      "가로등 아래 808이 울려",
+      "차가운 바람도 박자가 돼 줘",
+      "지나간 그림자 다 따라와도",
+      "난 내 속도로 계속 걸어가",
+      "가로등 하나씩 꺼져 가도",
+      "808은 아직 울리고 있어",
+      "내 걸음은 멈추지 않아",
+      "저 끝까지 이대로 걸어가"
+    ] }
+  ];
+
+  var COLD_ALLEY_03_LYRICS = [
+    { sec: "가사", lines: [
+      "새벽 세 시 편의점 유리문 앞",
+      "김 서린 창에 내 얼굴이 비쳐",
+      "캔커피 하나 손에 쥔 채로",
+      "따뜻함이 식어 가는 걸 지켜봐",
+      "입술을 데고 나니 조금 시려",
+      "그래도 한 모금 더 넘겨",
+      "삼 분 전 따뜻했던 것들도",
+      "금방 식어 버리는 게 다 똑같아",
+      "형광등 아래 서서 멍하니",
+      "지나간 기분을 괜히 정리해 봐",
+      "계산대 위 진열된 간식들",
+      "내 하루를 잠깐 접어 둔 다음",
+      "식은 캔커피, 새벽 3시",
+      "아무도 없는 거리를 등에 지고",
+      "한 모금에 삼켜 버린 오늘",
+      "식어도 괜찮아 난 계속 가",
+      "식은 캔커피, 새벽 3시",
+      "불빛만 남은 골목 끝에서",
+      "내일은 오지 않아도 좋아",
+      "이 밤이 끝날 때까지",
+      "봉투 안에 넣어 둔 작은 생각",
+      "꺼내 봐도 별거 아닌 것들",
+      "남들이 다 잘 살아라 해도",
+      "내 표정은 아직 무뎌져 있어",
+      "셔터 내린 가게 불빛 아래서",
+      "빈 캔을 주머니에 밀어 넣어",
+      "들고 있던 것보다 비게 된 손이",
+      "왠지 조금 더 가벼워 보여",
+      "이 시간만큼은 솔직해진다",
+      "포장마차 불빛이 흔들려도",
+      "내 목소리는 낮게 가라앉아",
+      "새벽 세 시의 나를 기록해 둬",
+      "식은 캔커피, 새벽 3시",
+      "아무도 없는 거리를 등에 지고",
+      "한 모금에 삼켜 버린 오늘",
+      "식어도 괜찮아 난 계속 가",
+      "식은 캔커피, 새벽 3시",
+      "불빛만 남은 골목 끝에서",
+      "내일은 오지 않아도 좋아",
+      "이 밤이 끝날 때까지",
+      "식은 캔커피, 새벽 3시",
+      "발걸음이 조금 무거워져도",
+      "이 밤 다 지나가면",
+      "그땐 웃으며 돌아보자"
+    ] }
+  ];
+
+  var COLD_ALLEY_04_LYRICS = [
+    { sec: "가사", lines: [
+      "십 분 전만 해도 숨이 차올랐지",
+      "지금은 박자가 발목을 끌고 가",
+      "하이햇이 스르륵 길을 열어 주면",
+      "어깨가 앞서 나가 고개를 끄덕여",
+      "뒤에서 뭐라 해도 들리지 않아",
+      "이어폰 안에 내 세상이 먼저야",
+      "가로등이 하나씩 뒤로 물러나",
+      "발자국이 아스팔트에 박혀 가",
+      "멈추지 않는 발자국",
+      "빠르게 굴러가는 이 리듬 위로",
+      "남들의 시선 따윈 뒤에 두고",
+      "계속 앞으로 앞으로 나가",
+      "멈추지 않는 발자국",
+      "차가운 길도 뜨겁게 달려",
+      "지친 숨결도 박자가 되면",
+      "내 걸음은 더 빨라져",
+      "돌아보면 어제의 나는 제자리",
+      "오늘은 한 걸음 더 앞에 서 있어",
+      "넘어질 뻔해도 무릎은 괜찮아",
+      "다시 일어나면 그만이잖아",
+      "길은 길게 이어져 보여도",
+      "끝은 아직 나도 몰라",
+      "그래서 더 가고 싶어 지금",
+      "멈추기엔 너무 멀리 와 버렸어",
+      "새벽 공기 폐 안까지 차도",
+      "속도를 줄일 생각은 없어",
+      "이 비트가 나를 밀어붙이니까",
+      "내 발자국 지워지지 마",
+      "멈추지 않는 발자국",
+      "빠르게 굴러가는 이 리듬 위로",
+      "남들의 시선 따윈 뒤에 두고",
+      "계속 앞으로 앞으로 나가",
+      "멈추지 않는 발자국",
+      "차가운 길도 뜨겁게 달려",
+      "지친 숨결도 박자가 되면",
+      "내 걸음은 더 빨라져",
+      "멈추지 않는 발자국",
+      "하나둘 길 위에 남아 가",
+      "내일도 이 길 위에서",
+      "같은 속도로 달려 가"
+    ] }
+  ];
+
+  var COLD_ALLEY_05_LYRICS = [
+    { sec: "가사", lines: [
+      "첫차 시간표를 손끝으로 훑어",
+      "아직 한참 남은 새벽의 끝",
+      "버스 정류장 유리벽에 기대어",
+      "희미한 불빛을 눈으로 좇아",
+      "라디오 소리처럼 낮게 퍼지는",
+      "로즈 건반 위에 내 목소리를 얹어",
+      "이 밤의 마지막 줄을 고르면서",
+      "주머니 속 빈 손을 쥐어 봐",
+      "쌓인 피로가 어깨를 누르지만",
+      "눈꺼풀은 쉽게 내려오지 않아",
+      "이 밤이 끝나면 다시 시작될",
+      "오늘을 먼저 생각해 봐",
+      "첫차 오기 전, 마지막 줄",
+      "이 밤의 끝을 나란히 밟고",
+      "무거운 베이스 위에 기대어",
+      "조용히 숨을 고르는 거야",
+      "첫차 오기 전, 마지막 줄",
+      "해가 뜨기 전까지만이라도",
+      "이 리듬 곁에 머물러 줘",
+      "이 밤을 조용히 접어 둘게",
+      "지나간 시간을 세어 보면",
+      "아쉬움보다는 조금 후련해",
+      "하지 못한 말들은 바람에 맡기고",
+      "오늘의 무게는 여기 내려놔",
+      "저 멀리 첫차 불빛이 보이면",
+      "조용히 자리에서 일어나",
+      "남은 잔상은 주머니에 넣고",
+      "한 줄만 더 읊조리고 가",
+      "이 밤이 아쉽다는 생각보다",
+      "내일이 기다려지는 이유 하나",
+      "새벽을 건너 만날 내 모습에",
+      "살짝 미소를 지어 보는 거야",
+      "첫차 오기 전, 마지막 줄",
+      "이 밤의 끝을 나란히 밟고",
+      "무거운 베이스 위에 기대어",
+      "조용히 숨을 고르는 거야",
+      "첫차 오기 전, 마지막 줄",
+      "해가 뜨기 전까지만이라도",
+      "이 리듬 곁에 머물러 줘",
+      "이 밤을 조용히 접어 둘게",
+      "첫차 오기 전, 마지막 줄",
+      "이 밤의 끝을 접어 두고",
+      "다음 밤이 오면 다시",
+      "같은 리듬으로 만나자"
+    ] }
+  ];
+
   /* ---------- 앨범 ---------- */
   var ALBUMS = [
     { key: 'all', label: '전체', desc: '전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.' },
@@ -4422,7 +4664,8 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 겨울 808 트랩 랩 10곡.' },
     { key: 'mirror2am', label: '거울 속 새벽 2시', desc: '거울 속 새벽 2시 — 김 서린 거울과 꺼진 방, 차가운 달빛 속에서 속삭이는 여성 다크 이모 랩 10곡.' },
     { key: 'gini', label: '기니의 공책', desc: '기니의 공책 — 손글씨 가사 노트 위에 피어난 몽환 동화 왈츠부터 다크 이모 랩, 크리스마스 재즈 힙합까지 담은 기니 오리지널 4곡.' },
-    { key: 'satgati', label: '밤 감성 로파이 (Single)', desc: '밤 감성 로파이 (Single) — 비 내리는 창가의 턴테이블 위로 흐르는 삿갓이의 로파이 인스트루멘탈 싱글.' }
+    { key: 'satgati', label: '밤 감성 로파이 (Single)', desc: '밤 감성 로파이 (Single) — 비 내리는 창가의 턴테이블 위로 흐르는 삿갓이의 로파이 인스트루멘탈 싱글.' },
+    { key: 'cold_alley', label: '차가운 골목, 808', desc: '차가운 골목, 808 — 입김 서린 겨울밤 서울 골목을 걷는 가남의 거친 허스키 랩 5곡. 묵직한 808 베이스와 붐뱁 트랩 비트 위로 밤의 속도를 담은 앨범.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -5537,6 +5780,56 @@ textarea.req-lyrics { min-height: 104px; }
       art: './assets/art-warm-xmas.png',
       durText: '1:43', durFallback: 103.13, label: '#F2B366',
       lyrCount: 21, lyrics: WARM_XMAS_LYRICS
+    },
+    {
+      id: 'cold_alley_01', num: '112', album: 'cold_alley',
+      title: '입김 섞인 밤', short: '입김 섞인 밤', artist: '가남',
+      mood: '겨울밤 808 랩',
+      desc: '입김마저 하얗게 번지는 겨울밤 골목, 얼어붙은 손끝 대신 리듬으로 밤을 밀고 나가는 가남의 거친 허스키 808 랩.',
+      src: './assets/cold-alley-01.mp3',
+      art: './assets/album-cold-alley.png',
+      durText: '1:25', durFallback: 85.37, label: '#FFB454',
+      lyrCount: 28, lyrics: COLD_ALLEY_01_LYRICS
+    },
+    {
+      id: 'cold_alley_02', num: '113', album: 'cold_alley',
+      title: '가로등 아래 808', short: '가로등 아래 808', artist: '가남',
+      mood: '808 붐뱁 트랩',
+      desc: '깜빡이는 가로등 밑을 따라 묵직한 808이 발걸음에 박자를 맞추는 다크 붐뱁 트랩.',
+      src: './assets/cold-alley-02.mp3',
+      art: './assets/album-cold-alley.png',
+      durText: '1:30', durFallback: 90.05, label: '#F6A45C',
+      lyrCount: 44, lyrics: COLD_ALLEY_02_LYRICS
+    },
+    {
+      id: 'cold_alley_03', num: '114', album: 'cold_alley',
+      title: '식은 캔커피, 새벽 3시', short: '식은 캔커피, 새벽 3시', artist: '가남',
+      mood: '새벽 붐뱁 트랩 랩',
+      desc: '새벽 세 시 편의점 앞, 식어 가는 캔커피 한 모금에 오늘을 삼키는 거친 성찰의 붐뱁 트랩 랩.',
+      src: './assets/cold-alley-03.mp3',
+      art: './assets/album-cold-alley.png',
+      durText: '1:35', durFallback: 95.5, label: '#A6AEC4',
+      lyrCount: 44, lyrics: COLD_ALLEY_03_LYRICS
+    },
+    {
+      id: 'cold_alley_04', num: '115', album: 'cold_alley',
+      title: '멈추지 않는 발자국', short: '멈추지 않는 발자국', artist: '가남',
+      mood: '업템포 트랩 랩',
+      desc: '촘촘한 하이햇과 빠른 템포 위로 남들의 시선 따윈 뒤에 두고 앞으로만 나가는 자신감 넘치는 랩.',
+      src: './assets/cold-alley-04.mp3',
+      art: './assets/album-cold-alley.png',
+      durText: '1:32', durFallback: 91.54, label: '#FF8A5C',
+      lyrCount: 40, lyrics: COLD_ALLEY_04_LYRICS
+    },
+    {
+      id: 'cold_alley_05', num: '116', album: 'cold_alley',
+      title: '첫차 전, 마지막 줄', short: '첫차 전, 마지막 줄', artist: '가남',
+      mood: '로즈 808 랩',
+      desc: '첫차가 오기 전 버스 정류장, 깊은 로즈 건반과 무거운 베이스 위에 밤의 마지막 줄을 얹는 마무리 트랙.',
+      src: './assets/cold-alley-05.mp3',
+      art: './assets/album-cold-alley.png',
+      durText: '1:35', durFallback: 95.42, label: '#7C8CB8',
+      lyrCount: 44, lyrics: COLD_ALLEY_05_LYRICS
     }
   ];
 
