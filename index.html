@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 /*
-  우리 노래 플레이어 — 스트리밍 리디자인 (wnp-shell-v23)
+  우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 (wnp-shell-v24)
   깊은 다크 서피스(#0b0d10 ~ #14171d) · 또렷한 화이트 타이포 · 에메랄드 그린(#1ed760) 포인트.
   모바일: 컴팩트 헤더 + 미니 플레이어 + 4탭 / 데스크톱: 좌측 사이드바 + 풀와이드 플레이어 바.
 */
@@ -816,6 +816,124 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
 .req-note.is-fail { color: var(--danger); }
 .req-preview { margin-top: 10px; min-height: 120px; font-size: 12.5px; }
 
+/* ---------- AI 무드 추천 플리 ---------- */
+.mood-card {
+  position: relative;
+  margin-top: 14px;
+  padding: 16px 14px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(30, 215, 96, .24);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(30, 215, 96, .14) 0%, rgba(30, 215, 96, 0) 54%),
+    linear-gradient(180deg, #141920 0%, #101319 100%);
+  overflow: hidden;
+}
+.mood-card.is-flash { animation: moodFlash 1.1s var(--ease); }
+@keyframes moodFlash {
+  0% { box-shadow: 0 0 0 0 rgba(30, 215, 96, .55); }
+  100% { box-shadow: 0 0 0 14px rgba(30, 215, 96, 0); }
+}
+.mood-head { padding: 0 2px; }
+.mood-kicker {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+}
+.mood-kicker .ic { width: 14px; height: 14px; }
+.mood-title { margin-top: 6px; font-size: 18px; line-height: 1.28; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+.mood-sub { margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.mood-form { display: flex; gap: 8px; margin-top: 12px; }
+.mood-box {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  height: 46px; padding: 0 6px 0 12px;
+  border-radius: 14px;
+  background: rgba(11, 13, 16, .74);
+  border: 1px solid var(--line-2);
+  transition: border-color .15s, box-shadow .15s;
+}
+.mood-box:focus-within { border-color: rgba(30, 215, 96, .6); box-shadow: 0 0 0 3px rgba(30, 215, 96, .14); }
+.mood-box > .ic { color: var(--accent); width: 18px; height: 18px; }
+.mood-box input {
+  flex: 1; min-width: 0; height: 100%;
+  background: transparent; border: 0; outline: none;
+  font-size: 14px; color: var(--text);
+}
+.mood-box input::placeholder { color: var(--dim); font-size: 12.5px; }
+.mood-box input::-webkit-search-cancel-button { display: none; }
+#moodClear { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
+#moodClear .ic { width: 16px; height: 16px; }
+#moodClear:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.mood-go { flex: none; height: 46px; padding: 0 15px; border-radius: 14px; }
+.mood-go .ic { width: 16px; height: 16px; }
+.mood-chips {
+  display: flex; flex-wrap: nowrap; gap: 7px;
+  margin: 10px -16px 0; padding: 0 16px 2px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.mood-chips::-webkit-scrollbar { display: none; }
+.mood-chip {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 34px; padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, .05);
+  font-size: 12px; font-weight: 700; color: var(--text);
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.mood-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .8; }
+.mood-chip:hover, .mood-chip:active { background: var(--accent-soft); border-color: rgba(30, 215, 96, .42); color: #fff; }
+.mood-result { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.mood-result:empty { display: none; }
+.mood-res-head { padding: 0 2px; }
+.mood-res-title { font-size: 14.5px; font-weight: 800; line-height: 1.42; letter-spacing: -0.02em; }
+.mood-res-title strong { color: var(--accent); }
+.mood-res-title .mood-q { color: #fff; }
+.mood-mix {
+  display: inline-block; margin-left: 4px; padding: 1px 7px;
+  border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0;
+  color: var(--accent); background: var(--accent-soft); vertical-align: 1px;
+}
+.mood-res-sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.mood-res-actions { display: flex; gap: 8px; margin-top: 10px; }
+.mood-res-actions .btn { flex: 1; }
+.mood-tracks { margin-top: 8px; }
+.mood-tracks .track { min-height: 54px; }
+.mood-tracks .t-num { font-size: 12px; }
+.mood-tracks .t-body { gap: 3px; }
+.mood-tags { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mood-tag { color: var(--accent); font-weight: 600; margin-right: 4px; }
+.mood-suggest { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+/* ---------- 검색 탭 상단: AI 무드 추천 바로가기 ---------- */
+.mood-entry {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; margin-bottom: 12px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(30, 215, 96, .24);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(30, 215, 96, .13) 0%, rgba(30, 215, 96, 0) 56%),
+    var(--surface);
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+.mood-entry:hover, .mood-entry:active { border-color: rgba(30, 215, 96, .48); }
+.mood-entry-ic {
+  flex: none; width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid rgba(30, 215, 96, .28);
+}
+.mood-entry-ic .ic { width: 20px; height: 20px; }
+.mood-entry-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mood-entry-txt strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
+.mood-entry-txt span { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mood-entry-chev { flex: none; color: var(--dim); width: 20px; height: 20px; }
+
 /* =========================================================
    데스크톱 (>= 960px) — 스포티파이 데스크톱 앱 결
    ========================================================= */
@@ -908,6 +1026,25 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   .hero-actions { flex: 0 0 auto; flex-wrap: nowrap; }
   .hero-actions .btn { flex: none; height: 46px; padding: 0 22px; font-size: 14px; }
   .hero-dots { flex: 0 0 100%; margin-top: -4px; }
+
+  /* AI 무드 추천 */
+  .mood-card { margin-top: 22px; padding: 22px 24px 18px; border-radius: 22px; }
+  .mood-title { font-size: 24px; }
+  .mood-sub { font-size: 13px; }
+  .mood-form { max-width: 760px; }
+  .mood-box { height: 48px; padding: 0 8px 0 14px; }
+  .mood-box input { font-size: 15px; }
+  .mood-box input::placeholder { font-size: 13.5px; }
+  .mood-go { height: 48px; padding: 0 22px; font-size: 13.5px; }
+  .mood-chips { margin: 12px 0 0; padding: 0; flex-wrap: wrap; }
+  .mood-chip { height: 36px; padding: 0 14px; font-size: 12.5px; }
+  .mood-result { margin-top: 18px; padding-top: 16px; }
+  .mood-res-title { font-size: 17px; }
+  .mood-res-sub { font-size: 12.5px; }
+  .mood-res-actions { justify-content: flex-start; }
+  .mood-res-actions .btn { flex: none; height: 40px; padding: 0 18px; }
+  .mood-tracks { margin-top: 10px; }
+  .mood-entry { max-width: 560px; }
 
   .section { margin-top: 30px; }
   .sec-head h2 { font-size: 22px; }
@@ -1065,6 +1202,9 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 5h16v2H4V5zm0 4h10v2H4V9zm0 4h16v2H4v-2zm0 4h10v2H4v-2z"/></symbol>
   <symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 6h13v2H3V6zm0 5h13v2H3v-2zm0 5h9v2H3v-2zm14-4.8V7h4V5h-6v8.2a3 3 0 1 0 2 2.8z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3 4.9 13.5A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 7.1 6.9L12 20.3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 2.8 12.9 9l6.2 1.9-6.2 1.9L11 19l-1.9-6.2L2.9 10.9 9.1 9 11 2.8zm7.6.4.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08a6 6 0 1 1-1.42-6.24L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9.3 5.3 8 6.7l5.3 5.3L8 17.3l1.3 1.4L15.7 12 9.3 5.3z"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -1105,6 +1245,36 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     <!-- 홈 -->
     <section class="view" id="view-home" data-view="home" aria-label="홈">
       <div class="hero" id="hero"></div>
+
+      <!-- AI 무드 추천 플리 -->
+      <section class="mood-card" id="moodCard" aria-labelledby="moodTitle">
+        <div class="mood-head">
+          <span class="mood-kicker"><svg class="ic" aria-hidden="true"><use href="#i-spark"></use></svg>AI 무드 추천</span>
+          <h2 class="mood-title" id="moodTitle">지금 기분 적으면 플리 짜 줄게</h2>
+          <p class="mood-sub">기분·날씨·상황을 한 줄로 적어 봐. 181곡의 무드·설명·가사까지 훑어서 딱 맞는 곡을 골라 줄게.</p>
+        </div>
+        <form class="mood-form" id="moodForm" role="search" aria-label="AI 무드 추천">
+          <div class="mood-box">
+            <svg class="ic" aria-hidden="true"><use href="#i-spark"></use></svg>
+            <input type="search" id="moodInput" placeholder="지금 기분이나 상황 적어 봐 (예: 비 오는 새벽 랩, 신나는 크리스마스)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="80" aria-label="기분이나 상황 적기">
+            <button type="button" id="moodClear" aria-label="입력 지우기" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+          </div>
+          <button type="submit" class="btn btn-primary mood-go" id="moodGo"><svg class="ic" aria-hidden="true"><use href="#i-spark"></use></svg>플리 뽑기</button>
+        </form>
+        <div class="mood-chips" id="moodChips" role="group" aria-label="원클릭 무드 칩">
+          <button type="button" class="mood-chip" data-mood-chip="새벽 감성 랩">새벽 감성 랩</button>
+          <button type="button" class="mood-chip" data-mood-chip="신나는 텐션">신나는 텐션</button>
+          <button type="button" class="mood-chip" data-mood-chip="크리스마스 이브">크리스마스 이브</button>
+          <button type="button" class="mood-chip" data-mood-chip="잔잔한 밤공기">잔잔한 밤공기</button>
+          <button type="button" class="mood-chip" data-mood-chip="이모·다크">이모·다크</button>
+          <button type="button" class="mood-chip" data-mood-chip="집중·로파이">집중·로파이</button>
+          <button type="button" class="mood-chip" data-mood-chip="겨울밤 산책">겨울밤 산책</button>
+          <button type="button" class="mood-chip" data-mood-chip="이별·슬픔">이별·슬픔</button>
+          <button type="button" class="mood-chip" data-mood-chip="우주 신스 랩">우주 신스 랩</button>
+        </div>
+        <div class="mood-result" id="moodResult" aria-live="polite"></div>
+      </section>
+
       <section class="section" aria-labelledby="railTitle">
         <div class="sec-head"><h2 id="railTitle">최신 앨범</h2><button type="button" class="sec-more" data-nav="albums">전체 보기</button></div>
         <div class="rail" id="homeRail" aria-label="앨범 모음"></div>
@@ -1160,6 +1330,11 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     <!-- 검색 -->
     <section class="view" id="view-search" data-view="search" aria-label="검색" hidden>
       <div class="page-head"><h1>검색</h1></div>
+      <button type="button" class="mood-entry" id="moodEntry" aria-controls="moodCard" aria-label="AI 무드 추천 열기 — 홈으로 이동">
+        <span class="mood-entry-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"></use></svg></span>
+        <span class="mood-entry-txt"><strong>AI 무드 추천</strong><span>지금 기분을 적으면 딱 맞는 플리를 짜 줘</span></span>
+        <svg class="ic mood-entry-chev" aria-hidden="true"><use href="#i-chev-right"></use></svg>
+      </button>
       <div class="search-box">
         <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
         <input type="search" id="searchInput" placeholder="곡, 아티스트, 앨범, 가사 검색" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="곡, 아티스트, 앨범, 가사 검색">
@@ -9016,7 +9191,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   ];
 
   /* ============================================================
-     우리 노래 플레이어 — 스트리밍 리디자인 앱 로직 (wnp-shell-v23)
+     우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 앱 로직 (wnp-shell-v24)
      위쪽 데이터 블록(VINCE_LYRICS … ALBUMS … TRACKS)은 그대로 보존된다.
      ============================================================ */
 
@@ -9762,6 +9937,441 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     renderTrackStates();
   }
 
+  /* ---------- AI 무드 추천 플리 (완전 로컬 무드 매칭 엔진 · 외부 API·키 0) ----------
+   * 지금 기분·상황을 한 줄 적으면 181곡 각각의 제목 + 무드 + 설명 + 앨범명 + 아티스트 + 가사까지
+   * 동의어 태그 사전과 문자 토큰으로 점수를 매겨, 매칭 이유 태그와 함께 상위 12곡 플리를 만들어 준다.
+   */
+  var MOOD_N = 12;
+  var MOOD_TAGS = [
+    { key: 'night', label: '새벽·밤',
+      q: ['새벽', '밤', '자정', '심야', '한밤', '달빛', '별빛', '잠', '불면', '잠들', '늦은밤', '2시', '3시', '4시', '5시', '두시', '세시', '네시', '다섯시', '꿈', '자장가', '취침', '야간', '올빼미', '달', '별'],
+      d: ['새벽', '밤', '자정', '심야', '한밤', '달빛', '별빛', '불면', '잠들', '잠 못', '자장가', '꿈속', '꿈결', '두 시', '세 시', '네 시', '다섯 시', '2시', '3시', '4시', '5시', '야간', '늦은', '올빼미', '별이', '별을', '별 아래', '달이', '달 아래'] },
+    { key: 'rain', label: '비',
+      q: ['비오는', '비가', '빗소리', '비내', '장마', '우산', '소나기', '젖은', '흐린', '흐려', '비'],
+      d: ['비가', '비 오', '비오는', '빗소리', '빗방울', '빗줄기', '우산', '소나기', '젖은', '젖어', '흐린', '흐려', '장마', '물기', '빗속'] },
+    { key: 'winter', label: '겨울·눈',
+      q: ['겨울', '겨울밤', '눈오는', '첫눈', '눈사람', '눈송이', '눈밭', '입김', '패딩', '코트', '목도리', '장갑', '붕어빵', '코코아', '핫초코', '얼음', '스케이트', '한파', '추위', '추운', '12월', '연말', '눈'],
+      d: ['겨울', '눈이', '눈 내', '눈내', '눈송', '눈발', '눈밭', '눈사람', '눈사', '첫눈', '하얗게', '하얀', '입김', '패딩', '목도리', '장갑', '붕어빵', '코코아', '핫초코', '얼음', '스케이트', '12월', '연말', '겨울밤', '겨울바다', '서리'] },
+    { key: 'xmas', label: '크리스마스',
+      q: ['크리스마스', '성탄', '성탄절', '캐롤', '트리', '산타', '루돌프', '썰매', '선물', '징글벨', '징글', '메리크리스마스', '이브', '12월', '연말'],
+      d: ['크리스마스', '성탄', '캐롤', '트리', '산타', '루돌프', '썰매', '선물', '징글', '메리', '이브', '12월', '연말'] },
+    { key: 'hype', label: '신나는',
+      q: ['신나는', '신나', '신남', '신난', '텐션', '흥', '업', '하이', '에너지', '파티', '달려', '질주', '뛰어', '뛰는', '놀자', '흥분', '짜릿', '들뜨', '들떠', '재밌', '기분좋', '출퇴근', '드라이브', '신바람', '펌핑', '설레는', '즐거', '축제'],
+      d: ['신나', '신남', '텐션', '하이프', '들뜨', '들떠', '짜릿', '질주', '달려', '달리', '뛰어', '뛰노', '에너지', '파티', '축제', '팡파르', '펌핑', '흥분', '즐거', '신바람', '드라이브', '업비트', '업템포', '펑키', '댄스', '디스코', '볼륨', '점프', '신나게', '들썩'] },
+    { key: 'calm', label: '잔잔한',
+      q: ['잔잔', '잔잔한', '조용', '조용한', '고요', '힐링', '편안', '포근', '따뜻', '나른', '여유', '쉬고', '휴식', '느긋', '평화', '온기', '차분'],
+      d: ['잔잔', '조용', '고요', '편안', '포근', '따뜻', '나른', '여유', '휴식', '평화', '온기', '느긋', '부드럽', '다정', '힐링', '차분'] },
+    { key: 'study', label: '집중·로파이',
+      q: ['공부', '집중', '로파이', '과제', '숙제', '시험', '책상', '밤샘', '카페', '독서', '책', '코딩', '작업', '학원', '필기', '노트북'],
+      d: ['로파이', '공부', '집중', '책상', '시험', '과제', '카페', '독서', '노트', '필기', '학원', '인스트루멘탈', '루프'] },
+    { key: 'sad', label: '슬픔·이별',
+      q: ['슬픔', '슬퍼', '슬픈', '슬프', '슬펐', '우울', '눈물', '울고', '울었', '울다', '울어', '울컥', '이별', '헤어', '외로움', '외로워', '외롭', '그리움', '그리워', '쓸쓸', '상실', '아픔', '아파', '멜랑콜리', '지쳐', '지친', '힘들', '위로', '다운', '공허', '허전', '외딴', '시린', '먹먹'],
+      d: ['슬픔', '슬퍼', '슬픈', '슬프', '슬펐', '우울', '눈물', '울었', '울고', '울다', '울게', '울어', '울컥', '이별', '헤어', '외로', '그리움', '그리워', '쓸쓸', '상실', '아픔', '아파', '멜랑', '지친', '지쳐', '지침', '위로', '공허', '허전', '고독', '텅', '멍하', '버텨', '버티', '힘들', '버거', '견디', '찢어', '부서', '무너', '괜찮', '아무도', '혼자', '외딴', '눈시울', '먹먹', '시린', '비어', '빈자리', '어둠', '이불', '메시지', '답장', '미안', '숨이', '서운', '허무', '한숨', '초침', '집착', '불면'] },
+    { key: 'dark', label: '다크·이모',
+      q: ['다크', '이모', '어두운', '어둠', '거친', '분노', '화나', '화가', '짜증', '멘헤라', '사이렌', '고함', '광기', '레이지', '불안', '집착', '메탈', '인더스트리얼'],
+      d: ['다크', '이모', '어둠', '어두', '거친', '분노', '고함', '사이렌', '멘헤라', '레이지', '불안', '집착', '인더스트리얼', '트랩메탈', '허스키', '목 긁힘', '건조한 저음', '고독', '멜랑콜리', '찢어'] },
+    { key: 'rap', label: '힙합·랩',
+      q: ['랩', '힙합', '비트', '트랩', '붐뱁', '808', '사이퍼', 'cypher', '라임', '플로우', '래퍼', '랩퍼', '디스', '믹스테이프'],
+      d: ['랩', '힙합', '트랩', '붐뱁', '808', '사이퍼', 'cypher', '라임', '플로우', '믹스테이프', '래퍼', '하이햇', '바운스'] },
+    { key: 'ballad', label: '발라드·감성',
+      q: ['발라드', '감성', '감성적인', '서정', '피아노', '기타', '어쿠스틱', '목소리', '보컬', '포크', '통기타', '우쿨렐레'],
+      d: ['발라드', '피아노', '기타', '어쿠스틱', '스트링', '보컬', '서정', '감성', '우쿨렐레'] },
+    { key: 'love', label: '설렘',
+      q: ['설레', '설렘', '설레는', '사랑', '좋아하는', '고백', '첫사랑', '연애', '썸', '심쿵', '두근', '귀여', '달콤', '행복', '행복한', '웃음', '미소'],
+      d: ['설렘', '설레', '사랑', '고백', '첫사랑', '두근', '달콤', '행복', '좋아하는', '반짝이', '미소', '웃음', '수줍'] },
+    { key: 'space', label: '우주',
+      q: ['우주', '화성', '은하', '은하수', '우주선', '행성', '토성', '혜성', '무중력', 'sf', '외계', '별빛'],
+      d: ['우주', '화성', '은하', '우주선', '행성', '토성', '혜성', '무중력', '은하수', '별빛', '별이', '별을', '달빛', '별 아래'] },
+    { key: 'city', label: '도시·야경',
+      q: ['도시', '네온', '야경', '시티팝', '거리', '횡단보도', '골목', '서울', '지하철', '버스', '환승', '야간', '밤거리', '한강', '네온사인', '정류장'],
+      d: ['도시', '네온', '야경', '시티팝', '거리', '횡단보도', '골목', '서울', '지하철', '버스', '환승', '한강', '네온사인', '정류장', '버스킹', '택시', '가로등'] },
+    { key: 'walk', label: '산책·귀갓길',
+      q: ['산책', '걷기', '걸어', '걷는', '귀갓길', '귀가', '퇴근길', '퇴근', '하굣길', '등굣길'],
+      d: ['산책', '걷', '귀갓길', '귀가', '퇴근', '하굣길', '등굣길', '걸어', '걸으', '발걸음'] },
+    { key: 'morning', label: '아침',
+      q: ['아침', '출근', '등교', '모닝', '기상', '일어나', '햇살', '일출'],
+      d: ['아침', '모닝', '출근', '등교', '햇살', '일출', '해가', '밝아'] },
+    { key: 'school', label: '학교·시험',
+      q: ['학교', '시험', '수업', '교실', '방학', '학원', '교복', '종소리', '교문', '친구들', '친구', '옥상', '중간고사', '기말고사', '숙제'],
+      d: ['학교', '시험', '수업', '교실', '방학', '학원', '교복', '종소리', '교문', '친구', '옥상', '시험지', '교과서', '책가방'] },
+    { key: 'summer', label: '여름',
+      q: ['여름', '여름밤', '바다', '탄산', '수영', '더운', '땀', '휴가'],
+      d: ['여름', '바다', '탄산', '수영', '햇살', '파도', '여름밤'] },
+    { key: 'retro', label: '레트로',
+      q: ['레트로', '카세트', '턴테이블', '레코드', '복고', '아날로그', '8비트', '칩튠', '보사노바'],
+      d: ['레트로', '카세트', '턴테이블', '레코드', '아날로그', '8비트', '칩튠', '신스웨이브', '보사노바'] },
+    { key: 'game', label: '게임·오락실',
+      q: ['게임', '오락실', '아케이드', 'pc방', '인형뽑기', '코인', '레벨업', '리듬게임'],
+      d: ['오락실', '게임', '아케이드', '코인', '인형뽑기', '레벨업', 'pc방', '칩튠', '리듬게임'] }
+  ];
+  var MOOD_TAG_MAP = {};
+  var MOOD_ALL_Q = {};
+  (function () {
+    for (var i = 0; i < MOOD_TAGS.length; i++) {
+      MOOD_TAG_MAP[MOOD_TAGS[i].key] = MOOD_TAGS[i];
+      for (var j = 0; j < MOOD_TAGS[i].q.length; j++) MOOD_ALL_Q[MOOD_TAGS[i].q[j]] = 1;
+    }
+  })();
+  // 부분 문자열로 찾으면 엉뚱한 단어에 걸리는 키워드 (드라이브의 '이브', 인더스트리얼의 '트리' 등)
+  var MOOD_BOUND = { '이브': 1, '트리': 1, '메리': 1 };
+  var MOOD_ONE_BAD = { '비교': 1, '비밀': 1, '비행기': 1, '비스킷': 1, '비타민': 1, '비용': 1, '비율': 1, '비슷': 1, '비추': 1 };
+  var MOOD_STOP = {};
+  (function () {
+    var words = '신스 신스팝 드럼 베이스 피아노 보컬 808 트랩 붐뱁 지금 기분 기분이나 상황 같은 노래 곡 듣고 싶어 때 분위기 느낌 추천 플리 플레이리스트 해줘 해 줘 봐 나 난 내 오늘 이런 저런 뭐 아무 거 것 더 좀 진짜 너무 완전 많이 넘 좋은 좋아 하는 하고 위한 거야 이거 그거 해서 라고 이나'.split(' ');
+    for (var i = 0; i < words.length; i++) MOOD_STOP[words[i]] = 1;
+  })();
+  var MOOD_JOSA = /(에서|으로|에게|한테|처럼|같이|까지|부터|이라|라도|이랑|하고|은|는|이|가|을|를|의|에|도|로|와|과|만|랑|아|야)$/;
+  var MOOD_FW = { title: 3.5, mood: 2.4, desc: 1.5, album: 2.0, lyr: 0.7, artist: 2.0 };
+  var MOOD_CAP = { title: 2, mood: 2, desc: 3, album: 2, lyr: 4, artist: 1 };
+  var MOOD_FIELDS = ['title', 'mood', 'desc', 'album', 'lyr', 'artist'];
+  var MOOD_LIT_FIELDS = [
+    ['title', 4.0, '제목일치'], ['artist', 3.0, '아티스트일치'], ['mood', 2.0, '무드일치'],
+    ['album', 2.0, '앨범일치'], ['desc', 1.0, '설명일치'], ['lyr', 0.7, '가사일치']
+  ];
+  var MOOD_SUGGEST = ['새벽 감성 랩', '신나는 텐션', '크리스마스 이브', '잔잔한 밤공기', '집중·로파이', '겨울밤 산책', '이별·슬픔', '우주 신스 랩'];
+
+  var _moodIndex = null;
+  var _moodTagCache = {};
+
+  function moodIndex() {
+    if (_moodIndex) return _moodIndex;
+    _moodIndex = [];
+    for (var i = 0; i < TOTAL; i++) {
+      var t = TRACKS[i];
+      var ly = '';
+      if (t.lyrics && t.lyrics.length) {
+        var parts = [];
+        for (var s = 0; s < t.lyrics.length; s++) {
+          var lines = t.lyrics[s].lines || [];
+          for (var l = 0; l < lines.length; l++) parts.push(lines[l]);
+        }
+        ly = parts.join(' ');
+      }
+      _moodIndex.push({
+        title: ((t.title || '') + ' ' + (t.short || '')).toLowerCase(),
+        mood: (t.mood || '').toLowerCase(),
+        desc: (t.desc || '').toLowerCase(),
+        album: (albumLabelOf(t.album) || '').toLowerCase(),
+        lyr: ly.toLowerCase(),
+        artist: (t.artist || '').toLowerCase()
+      });
+    }
+    return _moodIndex;
+  }
+  function moodHasKw(txt, kw) {
+    if (MOOD_BOUND[kw]) {
+      var at = txt.indexOf(kw);
+      while (at !== -1) {
+        var prev = at > 0 ? txt.charCodeAt(at - 1) : 0;
+        if (!(prev >= 44032 && prev <= 55203)) return true;
+        at = txt.indexOf(kw, at + 1);
+      }
+      return false;
+    }
+    return txt.indexOf(kw) !== -1;
+  }
+  function moodTagScores(tagKey) {
+    if (_moodTagCache[tagKey]) return _moodTagCache[tagKey];
+    var tag = MOOD_TAG_MAP[tagKey], idx = moodIndex(), out = new Array(TOTAL);
+    var d = tag.d || tag.q;
+    for (var i = 0; i < TOTAL; i++) {
+      var f = idx[i], sc = 0;
+      for (var fi = 0; fi < MOOD_FIELDS.length; fi++) {
+        var fk = MOOD_FIELDS[fi], txt = f[fk], c = 0;
+        for (var k = 0; k < d.length; k++) if (moodHasKw(txt, d[k])) c++;
+        if (c) {
+          if (c > MOOD_CAP[fk]) c = MOOD_CAP[fk];
+          sc += c * MOOD_FW[fk];
+        }
+      }
+      if (sc > 12) sc = 12;
+      out[i] = sc;
+    }
+    _moodTagCache[tagKey] = out;
+    return out;
+  }
+  function moodParse(q) {
+    var ql = String(q || '').toLowerCase();
+    var toks = ql.match(/[가-힣a-z0-9]+/g) || [];
+    var hitMap = {}, hits = [];
+    for (var ti = 0; ti < toks.length; ti++) {
+      var tok = toks[ti];
+      for (var k = 0; k < MOOD_TAGS.length; k++) {
+        var tag = MOOD_TAGS[k], qk = tag.q, found = null;
+        for (var j = 0; j < qk.length; j++) {
+          var kw = qk[j], ok;
+          if (MOOD_BOUND[kw]) ok = (tok === kw) || (tok.indexOf(kw) === 0 && tok.length <= kw.length + 2);
+          else if (kw.length === 1) ok = tok.indexOf(kw) === 0 && tok.length <= 3 && !MOOD_ONE_BAD[tok];
+          else ok = (tok === kw) || tok.indexOf(kw) !== -1;
+          if (ok) { found = kw; break; }
+        }
+        if (found) {
+          if (!hitMap[tag.key]) { hitMap[tag.key] = []; hits.push(tag.key); }
+          if (hitMap[tag.key].indexOf(found) === -1) hitMap[tag.key].push(found);
+        }
+      }
+    }
+    var lits = [];
+    for (var t2 = 0; t2 < toks.length; t2++) {
+      var tk = toks[t2];
+      if (tk.length < 2 || MOOD_STOP[tk]) continue;
+      var base = MOOD_ALL_Q[tk] ? tk : tk.replace(MOOD_JOSA, '');
+      if (base.length >= 2 && !MOOD_STOP[base] && lits.indexOf(base) === -1) lits.push(base);
+    }
+    return { q: q, hits: hits, hitMap: hitMap, lits: lits };
+  }
+  function moodAnalyze(q) {
+    var p = moodParse(q);
+    var n = p.hits.length;
+    var idx = moodIndex();
+    var tagScores = {};
+    for (var h = 0; h < p.hits.length; h++) tagScores[p.hits[h]] = moodTagScores(p.hits[h]);
+    var list = [];
+    for (var i = 0; i < TOTAL; i++) {
+      var raw = 0, cov = 0, rtags = [];
+      for (var h2 = 0; h2 < p.hits.length; h2++) {
+        var sc = tagScores[p.hits[h2]][i];
+        if (sc > 0) {
+          raw += sc; cov++;
+          rtags.push({ s: sc, label: MOOD_TAG_MAP[p.hits[h2]].label });
+        }
+      }
+      var lit = 0, litFlag = null;
+      if (p.lits.length) {
+        var f = idx[i];
+        for (var li = 0; li < p.lits.length; li++) {
+          var tok = p.lits[li];
+          for (var fj = 0; fj < MOOD_LIT_FIELDS.length; fj++) {
+            var fl = MOOD_LIT_FIELDS[fj];
+            if (f[fl[0]].indexOf(tok) !== -1) {
+              lit += fl[1];
+              if (!litFlag) litFlag = fl[2];
+              break;
+            }
+          }
+        }
+      }
+      if (raw === 0 && lit === 0) continue;
+      var coverage = n ? cov / n : 0;
+      var score = (raw + lit) * (0.5 + 0.5 * coverage) + ((n && cov === n) ? 3.0 : 0);
+      rtags.sort(function (a, b) { return b.s - a.s; });
+      var reasons = [];
+      for (var r = 0; r < rtags.length && reasons.length < (litFlag ? 2 : 3); r++) reasons.push(rtags[r].label);
+      if (litFlag) reasons.push(litFlag);
+      list.push({ i: i, score: score, album: TRACKS[i].album, reasons: reasons });
+    }
+    list.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+    if (list.length) {
+      var top = list[0].score;
+      var floor = Math.max(4.0, top * 0.28);
+      var kept = [];
+      for (var q2 = 0; q2 < list.length; q2++) if (list[q2].score >= floor) kept.push(list[q2]);
+      list = kept;
+    }
+    return { parsed: p, list: list };
+  }
+  function moodSelect(list, avoidMap, jitter) {
+    var pool = [];
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var v = c.score;
+      if (avoidMap && avoidMap[c.i]) v *= 0.42;
+      if (jitter) v *= (0.8 + Math.random() * 0.4);
+      pool.push({ i: c.i, album: c.album, reasons: c.reasons, v: v });
+    }
+    var sel = [], per = {};
+    while (sel.length < MOOD_N && pool.length) {
+      var bi = 0, bv = -1;
+      for (var k = 0; k < pool.length; k++) {
+        var eff = pool[k].v * Math.pow(0.97, per[pool[k].album] || 0);
+        if (eff > bv) { bv = eff; bi = k; }
+      }
+      var win = pool.splice(bi, 1)[0];
+      sel.push(win);
+      per[win.album] = (per[win.album] || 0) + 1;
+    }
+    return sel;
+  }
+  function moodRandomPick(avoidMap) {
+    var ids = allIndices.slice();
+    for (var j = ids.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = ids[j]; ids[j] = ids[k]; ids[k] = tmp;
+    }
+    var sel = [], per = {}, rest = [];
+    for (var a = 0; a < ids.length; a++) {
+      if (sel.length >= MOOD_N) break;
+      var idx = ids[a];
+      if (avoidMap && avoidMap[idx]) { rest.push(idx); continue; }
+      if (per[TRACKS[idx].album]) { rest.push(idx); continue; }
+      sel.push(idx); per[TRACKS[idx].album] = 1;
+    }
+    for (var b = 0; b < rest.length && sel.length < MOOD_N; b++) sel.push(rest[b]);
+    return sel;
+  }
+
+  var moodState = { q: '', mode: '', ids: [], reasons: [], list: null, hits: [], lits: [], shown: {} };
+  var moodInput = $('moodInput');
+  var moodForm = $('moodForm');
+  var moodChips = $('moodChips');
+  var moodResult = $('moodResult');
+  var moodClear = $('moodClear');
+  var moodCard = $('moodCard');
+  var moodEntry = $('moodEntry');
+
+  function moodLabelOfState() {
+    if (moodState.mode === 'random') return 'AI 무드 추천 · 랜덤 플리';
+    return 'AI 무드 추천 · ' + (moodState.q || '무드');
+  }
+  function moodDurText(ids) {
+    var s = 0;
+    for (var i = 0; i < ids.length; i++) s += (TRACKS[ids[i]].durFallback || 0);
+    s = Math.round(s);
+    var m = Math.floor(s / 60), sec = s % 60;
+    return m + '분' + (sec ? ' ' + sec + '초' : '');
+  }
+  function moodQueryTagsText() {
+    var out = [];
+    for (var i = 0; i < moodState.hits.length; i++) out.push('#' + MOOD_TAG_MAP[moodState.hits[i]].label);
+    if (!out.length) for (var j = 0; j < moodState.lits.length; j++) out.push('#' + moodState.lits[j]);
+    return out.join(' ');
+  }
+  function moodRowHTML(idx, n, reasons) {
+    var t = TRACKS[idx];
+    if (!t) return '';
+    var tags = '';
+    for (var r = 0; r < reasons.length; r++) tags += '<span class="mood-tag">#' + esc(reasons[r]) + '</span>';
+    return '<li class="track" data-idx="' + idx + '">'
+      + '<button type="button" class="t-main" data-select="' + idx + '" aria-label="' + esc(t.num + ' ' + t.title + ' 듣기') + '">'
+      + '<span class="t-num"><span class="t-num-txt">' + esc(pad2(n)) + '</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>'
+      + '<span class="t-art"><img src="' + esc(t.art) + '" alt="" width="46" height="46" loading="lazy" decoding="async"></span>'
+      + '<span class="t-body"><span class="t-name">' + esc(t.title) + '</span><span class="t-meta mood-tags">' + tags + '</span></span>'
+      + '<span class="t-side"><span class="t-dur">' + esc(t.durText) + '</span></span>'
+      + '</button>'
+      + '<button type="button" class="t-share" data-share="' + idx + '" aria-label="' + esc(t.title + ' 공유 링크') + '">' + icon('share') + '</button>'
+      + '</li>';
+  }
+  function moodRender(reshuffled) {
+    if (!moodResult) return;
+    if (!moodState.ids.length) { moodResult.innerHTML = ''; return; }
+    var html = '';
+    if (moodState.mode === 'random') {
+      html += '<div class="mood-res-head">'
+        + '<p class="mood-res-title"><strong>딱 맞는 곡을 못 찾았어</strong> — 대신 랜덤 플리 ' + moodState.ids.length + '곡을 골라 봤어</p>'
+        + '<p class="mood-res-sub">' + (moodState.q ? '“' + esc(moodState.q) + '”는 아직 없는 무드야. ' : '') + '아래 키워드로 다시 해 보거나 랜덤 플리를 들어 봐!</p>'
+        + '</div><div class="mood-suggest">';
+      for (var s = 0; s < MOOD_SUGGEST.length; s++) {
+        html += '<button type="button" class="mood-chip" data-mood-chip="' + esc(MOOD_SUGGEST[s]) + '">' + esc(MOOD_SUGGEST[s]) + '</button>';
+      }
+      html += '</div>';
+    } else {
+      var tagsTxt = moodQueryTagsText();
+      html += '<div class="mood-res-head">'
+        + '<p class="mood-res-title"><span class="mood-q">“' + esc(moodState.q) + '”</span> 무드로 <strong>' + moodState.ids.length + '곡</strong> 골랐어' + (reshuffled ? '<span class="mood-mix">다른 곡 섞음</span>' : '') + '</p>'
+        + '<p class="mood-res-sub">' + (tagsTxt ? esc(tagsTxt) + ' · ' : '') + '총 ' + moodDurText(moodState.ids) + '</p>'
+        + '</div>';
+    }
+    html += '<div class="mood-res-actions">'
+      + '<button type="button" class="btn btn-primary btn-sm" data-mood-play>' + icon('play') + '추천 플리 전체 재생</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-mood-reshuffle>' + icon('refresh') + '다시 뽑기</button>'
+      + '</div>';
+    var rows = '';
+    for (var i = 0; i < moodState.ids.length; i++) rows += moodRowHTML(moodState.ids[i], i + 1, moodState.reasons[i] || []);
+    html += '<ol class="tracks mood-tracks" data-row-ctx="mood">' + rows + '</ol>';
+    moodResult.innerHTML = html;
+    renderTrackStates();
+  }
+  function moodMarkShown(ids) {
+    for (var i = 0; i < ids.length; i++) moodState.shown[ids[i]] = (moodState.shown[ids[i]] || 0) + 1;
+  }
+  function moodRun(q, reshuffle) {
+    if (!moodInput) return;
+    q = String(q == null ? '' : q).trim();
+    if (reshuffle) {
+      if (moodState.mode === 'match' && moodState.list) {
+        var sel2 = moodSelect(moodState.list, moodState.shown, true);
+        moodState.ids = []; moodState.reasons = [];
+        for (var i = 0; i < sel2.length; i++) { moodState.ids.push(sel2[i].i); moodState.reasons.push(sel2[i].reasons); }
+      } else {
+        var rnd = moodRandomPick(moodState.shown);
+        moodState.ids = rnd; moodState.reasons = [];
+        for (var j = 0; j < rnd.length; j++) moodState.reasons.push(['랜덤추천']);
+      }
+      moodMarkShown(moodState.ids);
+      moodRender(true);
+      return;
+    }
+    if (!q) {
+      toast('기분이나 상황을 한 줄 적어 봐! 예: 비 오는 새벽 랩');
+      try { moodInput.focus(); } catch (e) {}
+      return;
+    }
+    var res = moodAnalyze(q);
+    moodState.q = q;
+    moodState.hits = res.parsed.hits;
+    moodState.lits = res.parsed.lits;
+    moodState.shown = {};
+    moodState.ids = []; moodState.reasons = [];
+    if (res.list.length) {
+      moodState.mode = 'match';
+      moodState.list = res.list;
+      var sel = moodSelect(res.list, null, false);
+      for (var a = 0; a < sel.length; a++) { moodState.ids.push(sel[a].i); moodState.reasons.push(sel[a].reasons); }
+    } else {
+      moodState.mode = 'random';
+      moodState.list = null;
+      var ids = moodRandomPick(null);
+      for (var b = 0; b < ids.length; b++) { moodState.ids.push(ids[b]); moodState.reasons.push(['랜덤추천']); }
+    }
+    moodMarkShown(moodState.ids);
+    moodRender(false);
+  }
+  function moodScrollTo() {
+    if (!moodCard) return;
+    try {
+      var mh = document.querySelector('.m-header');
+      var head = (mh && mh.offsetParent !== null) ? mh.offsetHeight : 0;
+      var y = moodCard.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - head - 10;
+      if (y < 0) y = 0;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch (e) {}
+  }
+  function openMoodFromSearch() {
+    navigate('home');
+    setTimeout(function () {
+      moodScrollTo();
+      try { moodInput.focus({ preventScroll: true }); } catch (e2) {}
+      if (moodCard) {
+        moodCard.classList.remove('is-flash');
+        try { void moodCard.offsetWidth; } catch (e3) {}
+        moodCard.classList.add('is-flash');
+        setTimeout(function () { moodCard.classList.remove('is-flash'); }, 1200);
+      }
+    }, 90);
+  }
+  function bindMoodEvents() {
+    if (moodForm) {
+      moodForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        moodRun(moodInput ? moodInput.value : '');
+      });
+    }
+    if (moodInput) {
+      moodInput.addEventListener('input', function () {
+        if (moodClear) moodClear.hidden = !moodInput.value;
+      });
+    }
+    if (moodClear) {
+      moodClear.addEventListener('click', function () {
+        if (!moodInput) return;
+        moodInput.value = '';
+        moodClear.hidden = true;
+        try { moodInput.focus(); } catch (e) {}
+      });
+    }
+    if (moodEntry) moodEntry.addEventListener('click', openMoodFromSearch);
+  }
+
   /* ---------- 가사 ---------- */
   function buildLyricTiming(duration) {
     if (!lyricLines.length) return;
@@ -10340,6 +10950,8 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
       setContext('artist', holder.getAttribute('data-row-key'));
     } else if (ctx === 'search') {
       setContext('custom', null, searchResultIndices, searchResultQuery ? ('“' + searchResultQuery + '” 검색 결과') : '검색 결과');
+    } else if (ctx === 'mood') {
+      setContext('custom', null, moodState.ids, moodLabelOfState());
     }
     if (idx === current) togglePlay();
     else loadTrack(idx, true, 0);
@@ -10733,6 +11345,34 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
       renderSearch();
       return;
     }
+    if ((el = t.closest('[data-mood-chip]'))) {
+      var mq = el.getAttribute('data-mood-chip') || '';
+      if (moodInput) {
+        moodInput.value = mq;
+        if (moodClear) moodClear.hidden = !mq;
+      }
+      moodRun(mq);
+      moodScrollTo();
+      return;
+    }
+    if ((el = t.closest('[data-mood-play]'))) {
+      if (!moodState.ids.length) return;
+      setContext('custom', null, moodState.ids, moodLabelOfState());
+      if (shuffleOn) {
+        var mpick = moodState.ids[Math.floor(Math.random() * moodState.ids.length)];
+        loadTrack(mpick, true, 0);
+        buildShuffleOrder();
+        clearStandby();
+      } else {
+        loadTrack(moodState.ids[0], true, 0);
+      }
+      toast((moodState.mode === 'random' ? '랜덤 플리' : ('“' + moodState.q + '” 무드 플리')) + (shuffleOn ? ' · 셔플 재생' : ' · 전체 재생'));
+      return;
+    }
+    if ((el = t.closest('[data-mood-reshuffle]'))) {
+      moodRun(moodState.q, true);
+      return;
+    }
     if ((el = t.closest('[data-play-search]'))) {
       if (!searchResultIndices.length) return;
       setContext('custom', null, searchResultIndices, searchResultQuery ? ('“' + searchResultQuery + '” 검색 결과') : '검색 결과');
@@ -10954,6 +11594,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     renderArtistsGrid();
     renderSideAlbums();
     renderSearch();
+    bindMoodEvents();
     setRepeat(repeatMode, false);
     setShuffle(shuffleOn, false);
     audio.src = TRACKS[current].src;
