@@ -869,13 +869,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, .lyrics:focus-visibl
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 1fr 1fr;
 }
-.ac-mosaic-14 {
+.ac-mosaic-16 {
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, 1fr);
 }
-.ac-mosaic-14 img { border-radius: 0; }
-.ac-mosaic-14 img:nth-last-child(2),
-.ac-mosaic-14 img:nth-last-child(3) { grid-column: span 2; }
+.ac-mosaic-16 img { border-radius: 0; }
 .ac-all .ac-badge { top: 5px; right: 5px; padding: 1px 6px; font-size: 10px; }
 .ac-all-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
 .ac-all .ac-title { font-size: 18px; letter-spacing: -.02em; color: var(--text); }
@@ -1381,7 +1379,7 @@ textarea.req-lyrics { min-height: 104px; }
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
-          <span class="ac-cover ac-mosaic ac-mosaic-14" aria-hidden="true">
+          <span class="ac-cover ac-mosaic ac-mosaic-16" aria-hidden="true">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-autotune.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
@@ -1396,6 +1394,8 @@ textarea.req-lyrics { min-height: 104px; }
             <img src="./assets/album-fragile.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-mirror2am.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-gini.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <img src="./assets/album-satgati.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <span class="ac-badge album-n">111곡</span>
           </span>
           <span class="ac-all-info">
@@ -1407,7 +1407,7 @@ textarea.req-lyrics { min-height: 104px; }
         <button type="button" class="album-chip" data-album="emo" aria-pressed="false">
           <span class="ac-cover">
             <img src="./assets/album-emo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">4곡</span>
+            <span class="ac-badge album-n">3곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">불 꺼진 방, 03:00</span></span>
         </button>
@@ -1421,7 +1421,7 @@ textarea.req-lyrics { min-height: 104px; }
         <button type="button" class="album-chip" data-album="night" aria-pressed="false">
           <span class="ac-cover">
             <img src="./assets/album-night.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">4곡</span>
+            <span class="ac-badge album-n">1곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">사과가 떨어지던 길</span></span>
         </button>
@@ -1491,7 +1491,7 @@ textarea.req-lyrics { min-height: 104px; }
         <button type="button" class="album-chip" data-album="eve808" aria-pressed="false">
           <span class="ac-cover">
             <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">11곡</span>
+            <span class="ac-badge album-n">10곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">크리스마스 이브 808</span></span>
         </button>
@@ -1501,6 +1501,20 @@ textarea.req-lyrics { min-height: 104px; }
             <span class="ac-badge album-n">10곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">거울 속 새벽 2시</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="gini" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-gini.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">4곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">기니의 공책</span></span>
+        </button>
+        <button type="button" class="album-chip" data-album="satgati" aria-pressed="false">
+          <span class="ac-cover">
+            <img src="./assets/album-satgati.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+            <span class="ac-badge album-n">1곡</span>
+          </span>
+          <span class="ac-meta"><span class="ac-title">밤 감성 로파이 (Single)</span></span>
         </button>
       </div>
       <p class="album-desc" id="albumDesc">전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.</p>
@@ -4395,7 +4409,7 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'all', label: '전체', desc: '전체 앨범 모아 듣기 — 밤 독백부터 회귀 피날레, 힙합·랩 믹스테이프까지 계속 추가되는 우리 노래 전부.' },
     { key: 'emo', label: '불 꺼진 방, 03:00', desc: '불 꺼진 방, 03:00 — 늦은 밤 건조한 저음과 목 긁힘으로 눌러 담은 다크 이모 랩.' },
     { key: 'autotune', label: '슬리퍼 신고 나감', desc: '슬리퍼 신고 나감 — 밤 두 시 걱정 접어 두고 웃으며 뛰는 장난스러운 오토튠 힙합 팝.' },
-    { key: 'night', label: '사과가 떨어지던 길', desc: '사과가 떨어지던 길 — 몽환 동화·밤 감성 발라드와 삿갓이의 로파이 인스트루멘탈.' },
+    { key: 'night', label: '사과가 떨어지던 길', desc: '사과가 떨어지던 길 — 느리고 잔잔한 기타 아르페지오 위로 나른하게 흐르는 슬로우 로파이 발라드 1곡.' },
     { key: 'rewind', label: '되감기, 두 번째 계절', desc: '되감기, 두 번째 계절 — 낯선 부적응의 슬픔(1막)에서 서툰 적응(2막), 신나는 피날레(3막)까지 회귀 10부작.' },
     { key: 'cypher', label: '새벽 4시 옥상 Cypher', desc: '새벽 4시 옥상에서 건조한 저음과 목 긁힘으로 뱉는 다크 이모 랩 · 붐뱁 10곡.' },
     { key: 'arcade', label: '오토튠 오락실 24시', desc: '코인 10개 풀충전하고 밤새 노는 장난스러운 오토튠 트랩 랩 10곡.' },
@@ -4405,8 +4419,10 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' },
     { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' },
     { key: 'fragile', label: '부서진 채로, 자정', desc: '부서진 채로, 자정 — 자정의 방과 젖은 거리, 금 간 마음을 여리고 숨 딸리는 여성 보컬 다크 이모 랩 5곡.' },
-    { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 겨울 808 트랩 랩 11곡.' },
-    { key: 'mirror2am', label: '거울 속 새벽 2시', desc: '거울 속 새벽 2시 — 김 서린 거울과 꺼진 방, 차가운 달빛 속에서 속삭이는 여성 다크 이모 랩 10곡.' }
+    { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 겨울 808 트랩 랩 10곡.' },
+    { key: 'mirror2am', label: '거울 속 새벽 2시', desc: '거울 속 새벽 2시 — 김 서린 거울과 꺼진 방, 차가운 달빛 속에서 속삭이는 여성 다크 이모 랩 10곡.' },
+    { key: 'gini', label: '기니의 공책', desc: '기니의 공책 — 손글씨 가사 노트 위에 피어난 몽환 동화 왈츠부터 다크 이모 랩, 크리스마스 재즈 힙합까지 담은 기니 오리지널 4곡.' },
+    { key: 'satgati', label: '밤 감성 로파이 (Single)', desc: '밤 감성 로파이 (Single) — 비 내리는 창가의 턴테이블 위로 흐르는 삿갓이의 로파이 인스트루멘탈 싱글.' }
   ];
 
   /* ---------- 트랙 목록 ---------- */
@@ -4422,7 +4438,7 @@ textarea.req-lyrics { min-height: 104px; }
       lyrCount: 24, lyrics: VINCE_LYRICS
     },
     {
-      id: 'applecloud', num: '02', album: 'night',
+      id: 'applecloud', num: '02', album: 'gini',
       title: '사과와 구름의 발자국', short: '사과와 구름', artist: '기니',
       mood: '몽환 동화 왈츠',
       desc: '따뜻한 업라이트 피아노와 반짝이는 오르골, 어쿠스틱 기타 위로 은은한 스트링이 펼쳐지는 몽환적인 동화 왈츠. 사과가 떨어진 길을 따라 하늘과 구름을 만나러 걷는 이야기.',
@@ -4432,7 +4448,7 @@ textarea.req-lyrics { min-height: 104px; }
       lyrCount: 26, lyrics: APPLE_LYRICS
     },
     {
-      id: 'nothing', num: '03', album: 'emo',
+      id: 'nothing', num: '03', album: 'gini',
       title: '무로 돌아가는 인생', short: '무로 돌아가는 인생', artist: '기니',
       mood: '다크 이모 랩',
       desc: '미니멀한 피아노 루프와 빗소리, 깊은 808 서브 베이스 위로 건조한 저음과 거친 목 긁힘이 번갈아 얹히는 다크 이모 랩. 인생은 결국 무로 돌아간다는 이야기.',
@@ -4442,7 +4458,7 @@ textarea.req-lyrics { min-height: 104px; }
       lyrCount: 34, lyrics: NOTHING_LYRICS
     },
     {
-      id: 'applecloud_m', num: '04', album: 'night',
+      id: 'applecloud_m', num: '04', album: 'gini',
       title: '사과와 구름의 발자국 (남자 버전)', short: '사과와 구름 (남자)', artist: '기니',
       mood: '몽환 동화 왈츠',
       desc: '맑고 따뜻한 남자 보컬이 동화 화자처럼 다정하게 들려주는 몽환 동화 왈츠. 업라이트 피아노와 반짝이는 오르골, 어쿠스틱 기타 위로 은은한 스트링이 펼쳐지고, 한 글자씩 또박또박 다듬은 발음으로 부르는 버전.',
@@ -4452,7 +4468,7 @@ textarea.req-lyrics { min-height: 104px; }
       lyrCount: 26, lyrics: APPLE_LYRICS
     },
     {
-      id: 'satgati_lofi', num: '05', album: 'night',
+      id: 'satgati_lofi', num: '05', album: 'satgati',
       title: '밤 감성 로파이', short: '밤 감성 로파이', artist: '삿갓이',
       mood: '로파이 인스트루멘탈',
       desc: '나는노래라는시를쓴다시속의나는웃는모습만을반증한다웃음은기쁨에서우러나오는가?눈물이나오는것과같이다른감정에서도나오는가?',
@@ -5513,10 +5529,10 @@ textarea.req-lyrics { min-height: 104px; }
       lyrCount: 16, lyrics: MIRROR2AM_10_LYRICS
     },
     {
-      id: 'warm_xmas', num: '111', album: 'eve808',
+      id: 'warm_xmas', num: '111', album: 'gini',
       title: '따듯한 메리 크리스마스', short: '따듯한 메리 크리스마스', artist: '기니',
       mood: '크리스마스 재즈 힙합 랩',
-      desc: '"저녁에는 나는 오늘을 건너서" — 크리스마스 이브 808 수록곡.',
+      desc: '"저녁에는 나는 오늘을 건너서" — 기니의 공책 수록곡.',
       src: './assets/warm-merry-christmas.mp3',
       art: './assets/art-warm-xmas.png',
       durText: '1:43', durFallback: 103.13, label: '#F2B366',
