@@ -1,12 +1,12 @@
 /* 우리 노래 플레이어 — 가벼운 오프라인 캐시 Service Worker
  *
  * - 앱 셸(html, manifest, 아이콘, 커버 아트)만 미리 캐시한다.
- * - MP3(약 200MB, Range 요청이 오고 가는 대용량 파일)는 Service Worker가 가로채지 않고
+ * - MP3(약 400MB, Range 요청이 오고 가는 대용량 파일)는 Service Worker가 가로채지 않고
  *   브라우저 기본 처리에 그대로 맡긴다. (오프라인에서도 앱 화면은 열린다)
  * - 페이지 이동은 network-first(온라인이면 최신, 오프라인이면 캐시된 셸).
  * - 정적 자산은 cache-first + 백그라운드 갱신.
  */
-var CACHE_NAME = 'wnp-shell-v27';
+var CACHE_NAME = 'wnp-shell-v28';
 var SHELL = [
   './',
   './index.html',
@@ -76,6 +76,16 @@ var SHELL = [
   './assets/album-city-noir.png',
   './assets/album-road-trip.png',
   './assets/album-finale-crown.png',
+  './assets/album-seoul-rain.png',
+  './assets/album-neon-skate.png',
+  './assets/album-velvet-emo.png',
+  './assets/album-retro-boom.png',
+  './assets/album-cyber-auto.png',
+  './assets/album-garage-drill.png',
+  './assets/album-iron-trap.png',
+  './assets/album-tunnel-run.png',
+  './assets/album-pojang-jazz.png',
+  './assets/album-final-cypher.png',
   './assets/art-warm-xmas.png',
   './assets/icon-512.png'
 ];
