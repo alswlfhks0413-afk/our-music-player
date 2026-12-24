@@ -1269,7 +1269,7 @@ textarea.req-lyrics { min-height: 104px; }
       <img class="brand-icon" src="./icon-192.png" alt="" width="42" height="42">
       <div class="brand-text">
         <h1>우리 노래 플레이어</h1>
-        <p class="brand-sub">우리 노래 백열 곡</p>
+        <p class="brand-sub">우리 노래 백열한 곡</p>
       </div>
       <span class="net-badge" id="netBadge" hidden>오프라인</span>
       <button type="button" class="icon-btn" id="installTop" aria-label="홈 화면에 추가하는 방법">
@@ -1319,7 +1319,7 @@ textarea.req-lyrics { min-height: 104px; }
 
       <div class="now">
         <div class="now-head">
-          <span class="now-idx" id="nowIdx">01 / 110</span>
+          <span class="now-idx" id="nowIdx">01 / 111</span>
           <span class="now-mood" id="nowMood">다크 이모 랩</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
@@ -1377,7 +1377,7 @@ textarea.req-lyrics { min-height: 104px; }
     <section class="panel tracks-panel" aria-labelledby="trkTitle">
       <div class="panel-head">
         <h2 id="trkTitle">트랙 목록</h2>
-        <span class="panel-sub">110곡</span>
+        <span class="panel-sub">111곡</span>
       </div>
       <div class="album-bar" id="albumBar" role="group" aria-label="앨범 필터">
         <button type="button" class="album-chip ac-all is-on" data-album="all" aria-pressed="true">
@@ -1396,7 +1396,7 @@ textarea.req-lyrics { min-height: 104px; }
             <img src="./assets/album-fragile.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             <img src="./assets/album-mirror2am.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">110곡</span>
+            <span class="ac-badge album-n">111곡</span>
           </span>
           <span class="ac-all-info">
             <span class="ac-kicker">우리 노래 전부</span>
@@ -1491,7 +1491,7 @@ textarea.req-lyrics { min-height: 104px; }
         <button type="button" class="album-chip" data-album="eve808" aria-pressed="false">
           <span class="ac-cover">
             <img src="./assets/album-eve808.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <span class="ac-badge album-n">10곡</span>
+            <span class="ac-badge album-n">11곡</span>
           </span>
           <span class="ac-meta"><span class="ac-title">크리스마스 이브 808</span></span>
         </button>
@@ -4259,6 +4259,32 @@ textarea.req-lyrics { min-height: 104px; }
     ] }
   ];
 
+  var WARM_XMAS_LYRICS = [
+    { sec: "가사", lines: [
+      "저녁에는 나는 오늘을 건너서",
+      "이 바람을 타며 저기있는",
+      "친구의 어깨를 잡아",
+      "따듯한 한마디를 해주며",
+      "웃으며 핫팩을 주고",
+      "크리스마스를 향해서",
+      "저기 저 멀리 꿈을 꾸는",
+      "우리의 따듯한 트리를 꾸며",
+      "따듯한 메리 크리스마스가 될거야",
+      "저기 저 하늘 만큼 밝은",
+      "우리의 행복한 트리를 꾸며",
+      "행복한 메리 크리스마스가 될거야",
+      "Aya 우리가 따듯하고 행복한 크리스마스를 마지하여 우리가 또 다른 사랑을 찾을거야",
+      "그 사랑은 생각하지도 못할 행복한 나날이 되어 날아버릴거야 우리의 따듯함 그리고 행복 그게 우리의 사랑이고 우정이지",
+      "저기 저 멀리 꿈을 꾸는",
+      "우리의 따듯한 트리를 꾸며",
+      "따듯한 메리 크리스마스가 될거야",
+      "저기 저 하늘 만큼 밝은",
+      "우리의 행복한 트리를 꾸며",
+      "행복한 메리 크리스마스가 될거야",
+      "우리의 사랑을 찾고 우정을 찾으러 그리고 따듯한 행복"
+    ] }
+  ];
+
   var TRANSFER_01_LYRICS = [
     { sec: "가사", lines: [
       "새벽 두 시 버스 창가에 이마를 대",
@@ -4379,7 +4405,7 @@ textarea.req-lyrics { min-height: 104px; }
     { key: 'minkyong', label: '새벽 귀갓길 플레이리스트', desc: '겨울밤 귀갓길부터 학원 끝난 지하철, 잘 자 인사까지 — 민경이 전하는 포근한 인디 10곡.' },
     { key: 'transfer', label: '환승 구간, 그루브', desc: '환승 구간, 그루브 — 밤의 버스 정류장과 네온 골목을 따라 흐르는 로즈 피아노·재즈 붐뱁 랩 5곡.' },
     { key: 'fragile', label: '부서진 채로, 자정', desc: '부서진 채로, 자정 — 자정의 방과 젖은 거리, 금 간 마음을 여리고 숨 딸리는 여성 보컬 다크 이모 랩 5곡.' },
-    { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 남성 겨울 808 트랩 랩 10곡.' },
+    { key: 'eve808', label: '크리스마스 이브 808', desc: '크리스마스 이브 808 — 눈 내리는 이브의 서울 횡단보도와 네온사인, 따뜻한 앰버 불빛 위로 울리는 겨울 808 트랩 랩 11곡.' },
     { key: 'mirror2am', label: '거울 속 새벽 2시', desc: '거울 속 새벽 2시 — 김 서린 거울과 꺼진 방, 차가운 달빛 속에서 속삭이는 여성 다크 이모 랩 10곡.' }
   ];
 
@@ -5485,6 +5511,16 @@ textarea.req-lyrics { min-height: 104px; }
       art: './assets/album-mirror2am.png',
       durText: '1:50', durFallback: 110.06, label: '#A5B4FC',
       lyrCount: 16, lyrics: MIRROR2AM_10_LYRICS
+    },
+    {
+      id: 'warm_xmas', num: '111', album: 'eve808',
+      title: '따듯한 메리 크리스마스', short: '따듯한 메리 크리스마스', artist: '기니',
+      mood: '크리스마스 재즈 힙합 랩',
+      desc: '"저녁에는 나는 오늘을 건너서" — 크리스마스 이브 808 수록곡.',
+      src: './assets/warm-merry-christmas.mp3',
+      art: './assets/art-warm-xmas.png',
+      durText: '1:43', durFallback: 103.13, label: '#F2B366',
+      lyrCount: 21, lyrics: WARM_XMAS_LYRICS
     }
   ];
 
