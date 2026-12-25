@@ -1001,6 +1001,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
 .recent-card:hover .rc-play, .recent-card:active .rc-play { opacity: 1; }
 .recent-title { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .recent-meta { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-head h2 { white-space: nowrap; }
 .sec-actions { display: flex; gap: 6px; align-items: center; }
 .sec-chip {
   height: 30px; padding: 0 11px; border-radius: 999px;
@@ -20042,7 +20043,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
         rows += rowHTML(top[j].idx, pad2(j + 1), 'artist-album', top[j].count + '회');
       }
       topHtml = '<section class="section" aria-labelledby="top10Title">'
-        + '<div class="sec-head"><h2 id="top10Title">🏆 내가 많이 들은 TOP 10</h2><div class="sec-actions"><button type="button" class="sec-chip" data-play-top10>▶ TOP 10 전체 재생</button></div></div>'
+        + '<div class="sec-head"><h2 id="top10Title">🏆 내가 많이 들은 TOP 10</h2><div class="sec-actions"><button type="button" class="sec-chip" data-play-top10 aria-label="내가 많이 들은 TOP 10 전체 재생">▶ 전체 재생</button></div></div>'
         + '<ol class="tracks chart" id="homeTop10" data-row-ctx="top10">' + rows + '</ol>'
         + '</section>';
     }
