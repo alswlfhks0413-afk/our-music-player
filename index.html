@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 /*
-  우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 (wnp-shell-v29)
+  우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 (wnp-shell-v30)
   깊은 다크 서피스(#0b0d10 ~ #14171d) · 또렷한 화이트 타이포 · 에메랄드 그린(#1ed760) 포인트.
   모바일: 컴팩트 헤더 + 미니 플레이어 + 4탭 / 데스크톱: 좌측 사이드바 + 풀와이드 플레이어 바.
 */
@@ -816,6 +816,21 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
 .req-note.is-fail { color: var(--danger); }
 .req-preview { margin-top: 10px; min-height: 120px; font-size: 12.5px; }
 
+.req-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; margin-bottom: 12px; border-radius: 14px; background: #0b0d10; border: 1px solid var(--line-2); }
+.req-tab { min-height: 42px; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--muted); background: transparent; transition: background .15s, color .15s, box-shadow .15s; }
+.req-tab:hover { color: var(--text); }
+.req-tab.is-active, .req-tab[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px rgba(30, 215, 96, .22); }
+.req-pane { padding: 14px; border-radius: 16px; border: 1px solid var(--line-2); background: linear-gradient(180deg, #14171d 0%, #0e1116 100%); }
+.req-desc { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 12px; word-break: keep-all; }
+.req-desc strong { color: var(--text); font-weight: 700; }
+.req-link { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; transition: background .15s, transform .1s; }
+.req-link:hover { background: #27e26b; }
+.req-link:active { transform: scale(.985); }
+.req-foot { margin-top: 12px; font-size: 11.5px; line-height: 1.55; color: var(--dim); text-align: center; word-break: keep-all; }
+@media (max-width: 359px) {
+  .req-tab { font-size: 12px; padding: 8px 6px; }
+}
+
 /* ---------- AI 무드 추천 플리 ---------- */
 .mood-card {
   position: relative;
@@ -1452,35 +1467,20 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
       <h2 id="reqHead"><span class="req-dot" aria-hidden="true"></span>곡 추가 요청</h2>
       <button type="button" class="req-x" id="reqX" aria-label="닫기">✕</button>
     </div>
-    <p class="req-help">여기 적고 복사해서 MP3 파일이랑 같이 피클 채팅에 보내면 레오가 바로 웹 플레이어에 올려 줘!</p>
-    <div class="req-field">
-      <label for="reqTitleInput">곡 제목 <em>필수</em></label>
-      <input type="text" id="reqTitleInput" class="req-input" maxlength="80" autocomplete="off" placeholder="예: 환승 구간 그루브">
-      <p class="req-err" id="reqTitleErr" hidden>곡 제목을 적어 줘!</p>
+    <p class="req-help">새 노래를 신청하거나, 내가 요청해 만든 곡의 수정을 요청할 수 있어요.</p>
+    <div class="req-tabs" role="tablist" aria-label="요청 종류">
+      <button type="button" class="req-tab is-active" id="reqTabNew" role="tab" aria-selected="true" aria-controls="reqPaneNew">🎵 새 노래 요청</button>
+      <button type="button" class="req-tab" id="reqTabEdit" role="tab" aria-selected="false" aria-controls="reqPaneEdit" tabindex="-1">✏️ 내 노래 수정 요청</button>
     </div>
-    <div class="req-field">
-      <label for="reqArtistInput">아티스트 <span>(선택)</span></label>
-      <input type="text" id="reqArtistInput" class="req-input" maxlength="40" autocomplete="off" placeholder="아티스트명 (예: 닉네임)">
+    <div class="req-pane" id="reqPaneNew" role="tabpanel" aria-labelledby="reqTabNew">
+      <p class="req-desc">원하는 분위기·주제 + 본인용 <strong>4자리 수정 코드</strong>를 남기면, <strong>관리자 승인 후</strong> 제작해서 올려 드려요.</p>
+      <a class="req-link" id="reqLinkNew" href="https://docs.google.com/forms/d/e/1FAIpQLSeQG00bTSBzoqSbYmoUAtaod9DemRCTl1Vw867qjxRPT8HVBg/viewform" target="_blank" rel="noopener noreferrer">새 노래 요청 폼 열기 <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="req-field">
-      <label for="reqAlbumSelect">앨범</label>
-      <select id="reqAlbumSelect" class="req-input"></select>
-      <input type="text" id="reqAlbumNew" class="req-input req-sub" maxlength="60" autocomplete="off" placeholder="새 앨범 이름을 적어 줘" hidden>
+    <div class="req-pane" id="reqPaneEdit" role="tabpanel" aria-labelledby="reqTabEdit" hidden>
+      <p class="req-desc"><strong>본인이 요청해 만든 곡만</strong> 수정할 수 있어요. 신청할 때 적은 <strong>4자리 수정 코드</strong>가 맞아야 관리자 확인 후 반영됩니다.</p>
+      <a class="req-link" id="reqLinkEdit" href="https://docs.google.com/forms/d/e/1FAIpQLSd8uT1eCJC4C5VKYvYYx_1Vl1h1Npi5S3bhyf48-X3piHpVMQ/viewform" target="_blank" rel="noopener noreferrer">내 노래 수정 폼 열기 <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="req-field">
-      <label for="reqMemoInput">분위기 · 요청 메모 <span>(선택)</span></label>
-      <textarea id="reqMemoInput" class="req-input" rows="2" maxlength="300" placeholder="예: 새벽 감성 로파이 재즈 랩, 남자 랩 보컬, 1분 50초"></textarea>
-    </div>
-    <div class="req-field">
-      <label for="reqLyricsInput">가사 <span>(선택)</span></label>
-      <textarea id="reqLyricsInput" class="req-input req-lyrics" rows="5" maxlength="4000" placeholder="가사가 있으면 여기에 적어 줘 (없으면 비워 둬도 돼)"></textarea>
-    </div>
-    <div class="req-actions">
-      <button type="button" class="req-copy" id="reqCopy">요청 내용 복사하기</button>
-      <button type="button" class="req-close" id="reqClose">닫기</button>
-    </div>
-    <p class="req-note" id="reqNote" role="status" aria-live="polite" hidden></p>
-    <textarea id="reqPreview" class="req-input req-preview" readonly hidden aria-label="복사할 요청 내용"></textarea>
+    <p class="req-foot">수정 코드는 본인만 알고 계세요 · 모든 요청은 관리자 확인 후 순차 제작됩니다.</p>
   </div>
 </div>
 
@@ -17016,7 +17016,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   ];
 
   /* ============================================================
-     우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 앱 로직 (wnp-shell-v29)
+     우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 앱 로직 (wnp-shell-v30)
      위쪽 데이터 블록(VINCE_LYRICS … ALBUMS … TRACKS)은 그대로 보존된다.
      ============================================================ */
 
@@ -17104,17 +17104,6 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   var reqOpen = $('reqOpen');
   var reqModal = $('reqModal');
   var reqX = $('reqX');
-  var reqClose = $('reqClose');
-  var reqTitleInput = $('reqTitleInput');
-  var reqArtistInput = $('reqArtistInput');
-  var reqAlbumSelect = $('reqAlbumSelect');
-  var reqAlbumNew = $('reqAlbumNew');
-  var reqMemoInput = $('reqMemoInput');
-  var reqLyricsInput = $('reqLyricsInput');
-  var reqCopy = $('reqCopy');
-  var reqNote = $('reqNote');
-  var reqPreview = $('reqPreview');
-  var reqTitleErr = $('reqTitleErr');
 
   var playBtns = [pbPlay, npPlay];
   var repeatBtns = [pbRepeat, npRepeat];
@@ -19236,120 +19225,47 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     });
   }
 
-  /* ---------- 이벤트: 곡 추가 요청 ---------- */
-  function fillReqAlbums() {
-    if (!reqAlbumSelect) return;
-    var html = '<option value="">앨범 선택 안 함</option>';
-    for (var i = 0; i < ALBUMS.length; i++) {
-      if (ALBUMS[i].key === 'all') continue;
-      var lab = String(ALBUMS[i].label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-      html += '<option value="' + lab + '">' + lab + '</option>';
-    }
-    html += '<option value="__new__">+ 새 앨범 직접 입력</option>';
-    reqAlbumSelect.innerHTML = html;
-  }
-  function reqMessage() {
-    var title = reqTitleInput.value.trim();
-    var artist = reqArtistInput.value.trim() || '미입력';
-    var album = reqAlbumSelect.value === '__new__'
-      ? (reqAlbumNew.value.trim() || '새 앨범')
-      : (reqAlbumSelect.value || '(안 골랐어 — 정해 줘)');
-    var memo = reqMemoInput.value.trim() || '없음';
-    var lyrics = reqLyricsInput.value.trim();
-    var out = '[웹 플레이어 곡 추가 요청]';
-    out += '\n제목: ' + title;
-    out += '\n아티스트: ' + artist;
-    out += '\n앨범: ' + album;
-    out += '\n메모: ' + memo;
-    out += '\n가사:\n' + (lyrics || '없음');
-    return out;
-  }
-  function legacyCopyText(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    ta.style.left = '0';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    var ok = false;
-    try {
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      ok = document.execCommand('copy');
-    } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function reqShowResult(ok, text) {
-    if (ok) {
-      reqNote.textContent = '복사됐어! 피클 채팅에 MP3 파일이랑 같이 보내 줘 🎵';
-      reqNote.className = 'req-note is-ok';
-      reqNote.hidden = false;
-      reqPreview.hidden = true;
-      toast('복사됐어! 피클 채팅에 MP3 파일이랑 같이 보내 줘 🎵');
-    } else {
-      reqNote.textContent = '자동 복사가 안 됐어. 아래 상자의 내용을 길게 눌러서 직접 복사해 줘!';
-      reqNote.className = 'req-note is-fail';
-      reqNote.hidden = false;
-      reqPreview.value = text;
-      reqPreview.hidden = false;
-      try { reqPreview.focus(); reqPreview.select(); } catch (e) {}
-    }
-  }
-  function copyReqText() {
-    var title = reqTitleInput.value.trim();
-    if (!title) {
-      reqTitleErr.hidden = false;
-      reqTitleInput.setAttribute('aria-invalid', 'true');
-      reqTitleInput.focus();
-      return;
-    }
-    reqTitleErr.hidden = true;
-    reqTitleInput.removeAttribute('aria-invalid');
-    var text = reqMessage();
-    reqNote.hidden = true;
-    reqPreview.hidden = true;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        reqShowResult(true, text);
-      }).catch(function () {
-        reqShowResult(legacyCopyText(text), text);
-      });
-    } else {
-      reqShowResult(legacyCopyText(text), text);
+  /* ---------- 이벤트: 곡 추가 요청 (새 노래 / 내 노래 수정 폼 연결) ---------- */
+  var reqTabBtns = reqModal ? Array.prototype.slice.call(reqModal.querySelectorAll('[role="tab"]')) : [];
+  function selectReqTab(tab) {
+    if (!tab) return;
+    for (var i = 0; i < reqTabBtns.length; i++) {
+      var b = reqTabBtns[i];
+      var on = b === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var pane = document.getElementById(b.getAttribute('aria-controls'));
+      if (pane) pane.hidden = !on;
     }
   }
   function openReqModal() {
     if (!reqModal) return;
-    reqNote.hidden = true;
-    reqPreview.hidden = true;
-    reqTitleErr.hidden = true;
     reqModal.hidden = false;
-    setTimeout(function () { try { reqTitleInput.focus(); } catch (e) {} }, 30);
+    var firstTab = reqTabBtns[0] || null;
+    if (firstTab) {
+      selectReqTab(firstTab);
+      setTimeout(function () { try { firstTab.focus(); } catch (e) {} }, 30);
+    }
   }
   function closeReqModal() {
     if (!reqModal || reqModal.hidden) return;
     reqModal.hidden = true;
   }
-  fillReqAlbums();
-  reqX.addEventListener('click', closeReqModal);
-  reqClose.addEventListener('click', closeReqModal);
-  reqModal.addEventListener('click', function (e) { if (e.target === reqModal) closeReqModal(); });
-  reqAlbumSelect.addEventListener('change', function () {
-    var isNew = reqAlbumSelect.value === '__new__';
-    reqAlbumNew.hidden = !isNew;
-    if (isNew) { try { reqAlbumNew.focus(); } catch (e) {} }
-  });
-  reqTitleInput.addEventListener('input', function () {
-    if (reqTitleInput.value.trim()) {
-      reqTitleErr.hidden = true;
-      reqTitleInput.removeAttribute('aria-invalid');
-    }
-  });
-  reqCopy.addEventListener('click', copyReqText);
+  if (reqModal && reqX) {
+    reqX.addEventListener('click', closeReqModal);
+    reqModal.addEventListener('click', function (e) { if (e.target === reqModal) closeReqModal(); });
+    reqTabBtns.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () { selectReqTab(btn); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = reqTabBtns[(idx + (e.key === 'ArrowRight' ? 1 : reqTabBtns.length - 1)) % reqTabBtns.length];
+        selectReqTab(next);
+        try { next.focus(); } catch (err) {}
+      });
+    });
+  }
 
   /* ---------- 이벤트: 설치 ---------- */
   installTop.addEventListener('click', triggerInstall);
