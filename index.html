@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 /*
-  우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 + 보관함/최근·TOP10 + 비주얼라이저·EQ + 취침 타이머·배속 (wnp-shell-v32)
+  우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 + 보관함/최근·TOP10 + 비주얼라이저·EQ + 취침 타이머·배속 + 모바일 설치 버튼 (wnp-shell-v33)
   깊은 다크 서피스(#0b0d10 ~ #14171d) · 또렷한 화이트 타이포 · 에메랄드 그린(#1ed760) 포인트.
   모바일: 컴팩트 헤더 + 미니 플레이어 + 5탭(홈·앨범·아티스트·보관함·검색) / 데스크톱: 좌측 사이드바 + 풀와이드 플레이어 바.
 */
@@ -133,10 +133,19 @@ ol, ul { padding: 0; list-style: none; }
   box-shadow: 0 4px 14px rgba(30, 215, 96, .3);
 }
 .brand-mark .ic { width: 18px; height: 18px; }
-.brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
-.m-actions { display: flex; align-items: center; gap: 6px; }
+.brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.m-brand { flex: none; }
+.m-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
 .icon-btn:hover, .icon-btn:active { color: #fff; background: rgba(255, 255, 255, .08); }
+/* [v33] 모바일 헤더 설치 버튼 — 에메랄드 포인트로 눈에 띄게 */
+#mInstallBtn {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(30, 215, 96, .32);
+}
+#mInstallBtn:hover, #mInstallBtn:active { color: var(--accent); background: rgba(30, 215, 96, .24); }
+#mInstallBtn .ic { width: 21px; height: 21px; }
 .chip-btn {
   display: inline-flex; align-items: center; gap: 4px;
   height: 36px; padding: 0 12px;
@@ -148,6 +157,14 @@ ol, ul { padding: 0; list-style: none; }
   white-space: nowrap;
 }
 .chip-btn .plus { font-size: 15px; line-height: 1; font-weight: 800; }
+@media (max-width: 359px) {
+  .m-header { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .m-brand { gap: 6px; padding: 0; }
+  .brand-name { font-size: 16.5px; }
+  .m-actions { gap: 4px; }
+  .m-actions .icon-btn { width: 38px; height: 38px; }
+  .m-actions .chip-btn { padding: 0 10px; font-size: 12px; }
+}
 
 /* ---------- 메인 스크롤 영역 ---------- */
 .main {
@@ -1838,6 +1855,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
       <span class="brand-name">우리 노래</span>
     </button>
     <div class="m-actions">
+      <button type="button" class="icon-btn" id="mInstallBtn" aria-label="앱 설치 / 홈 화면에 추가" title="앱 설치" aria-controls="installBanner"><svg class="ic"><use href="#i-install"></use></svg></button>
       <button type="button" class="icon-btn" id="siteShare" data-site-share aria-label="우리 노래 사이트 공유"><svg class="ic"><use href="#i-share"></use></svg></button>
       <button type="button" class="chip-btn" id="reqOpen" data-req-open aria-haspopup="dialog" aria-controls="reqModal"><span class="plus" aria-hidden="true">+</span>곡 추가</button>
     </div>
@@ -17747,7 +17765,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   ];
 
   /* ============================================================
-     우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 앱 로직 (wnp-shell-v32)
+     우리 노래 플레이어 — 스트리밍 리디자인 + AI 무드 추천 앱 로직 (wnp-shell-v33)
      위쪽 데이터 블록(VINCE_LYRICS … ALBUMS … TRACKS)은 그대로 보존된다.
      ============================================================ */
 
@@ -17770,6 +17788,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   var installBtn = $('installBtn');
   var installClose = $('installClose');
   var installHelp = $('installHelp');
+  var mInstallBtn = $('mInstallBtn');
   var heroEl = $('hero');
   var homeRail = $('homeRail');
   var homeChart = $('homeChart');
@@ -19588,6 +19607,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
           if (choice && choice.outcome === 'accepted') {
             hideInstallBanner();
             installTop.hidden = true;
+            if (mInstallBtn) mInstallBtn.hidden = true;
             toast('홈 화면에 추가됐어! 이제 앱처럼 열려.');
           }
         }).catch(function () {});
@@ -19598,20 +19618,35 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
       try { installHelp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     }
   }
+  /* [v33] 모바일 헤더 설치 버튼 — 네이티브 프롬프트가 없으면 홈의 설치 안내를 강제로 펼쳐 보여 준다 */
+  function revealInstallGuide() {
+    if (currentView !== 'home') navigate('home');
+    installBanner.hidden = false;
+    installHelp.hidden = false;
+    setTimeout(function () {
+      try { installBanner.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { try { installBanner.scrollIntoView(); } catch (e2) {} }
+    }, 60);
+  }
+  function triggerMobileInstall() {
+    if (deferredPrompt) { triggerInstall(); return; }
+    revealInstallGuide();
+  }
   function setupInstall() {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua);
+    installSub.textContent = isIOS
+      ? '공유 버튼 → “홈 화면에 추가”를 누르면 앱처럼 열려! 화면을 꺼도 노래가 계속 나와.'
+      : '화면을 꺼도 노래가 계속 흘러. 한 번 추가하면 앱처럼 열려!';
     if (isStandalone()) {
       installTop.hidden = true;
+      if (mInstallBtn) mInstallBtn.hidden = true;
       return;
     }
     var dismissed = false;
     try { dismissed = localStorage.getItem(STORE_INSTALL) === 'dismissed'; } catch (e) {}
     if (dismissed) return;
     installBanner.hidden = false;
-    var ua = navigator.userAgent || '';
-    var isIOS = /iPad|iPhone|iPod/.test(ua);
-    installSub.textContent = isIOS
-      ? '공유 버튼 → “홈 화면에 추가”를 누르면 앱처럼 열려! 화면을 꺼도 노래가 계속 나와.'
-      : '화면을 꺼도 노래가 계속 흘러. 한 번 추가하면 앱처럼 열려!';
   }
 
   /* ---------- 서비스 워커 ---------- */
@@ -20094,6 +20129,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
   /* ---------- 이벤트: 설치 ---------- */
   installTop.addEventListener('click', triggerInstall);
   installBtn.addEventListener('click', triggerInstall);
+  if (mInstallBtn) mInstallBtn.addEventListener('click', triggerMobileInstall);
   installClose.addEventListener('click', function () {
     hideInstallBanner();
     try { localStorage.setItem(STORE_INSTALL, 'dismissed'); } catch (e) {}
@@ -20107,6 +20143,7 @@ select.req-input { background-image: linear-gradient(45deg, transparent 50%, var
     deferredPrompt = null;
     hideInstallBanner();
     installTop.hidden = true;
+    if (mInstallBtn) mInstallBtn.hidden = true;
     toast('홈 화면에 추가됐어! 이제 앱처럼 열려.');
   });
 
